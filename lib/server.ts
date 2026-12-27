@@ -2,9 +2,12 @@ import { createClient } from "@supabase/supabase-js";
 import crypto from "crypto";
 
 export function db() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim()
+    .replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "");
+  const key = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   if (!url || !key) throw new Error("Supabase não configurado: confira as variáveis de ambiente.");
+  if (key.startsWith("sb_publishable_"))
+    throw new Error("SUPABASE_SERVICE_ROLE_KEY está com a chave publicável. Troque pela chave secreta (sb_secret_...) ou service_role do Supabase e faça redeploy.");
   return createClient(url, key, { auth: { persistSession: false } });
 }
 
