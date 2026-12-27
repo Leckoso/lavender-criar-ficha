@@ -1,0 +1,4452 @@
+{
+  "races": [
+    {
+      "name": "Humano",
+      "continent": "Todos os continentes",
+      "description": "Povo versátil presente em toda parte: +1 perícia e afinidade com todas as armas e magias, exceto Sombra."
+    },
+    {
+      "name": "Anão",
+      "continent": "Baberyon",
+      "description": "Filho da pedra dos clãs das montanhas: visão no escuro e leitura de pedra e minas."
+    },
+    {
+      "name": "Meio-orc",
+      "continent": "Baberyon",
+      "description": "Facção das fronteiras, forte e leal ao bando; implacável, fica com 1 de Vida ao cair."
+    },
+    {
+      "name": "Pequenino",
+      "continent": "Baberyon",
+      "description": "Povo dos vales e das caravanas, rico e difícil de enganar; sua sorte pequena repete um teste falho."
+    },
+    {
+      "name": "Filho da Cinza",
+      "continent": "Baberyon",
+      "description": "Demi-humano de sangue infernal de Cinzalta: resiste a fogo e usa magia sombria menor."
+    },
+    {
+      "name": "Demônio Exilado",
+      "continent": "Cinzalta e Lavender",
+      "description": "Exilado do plano perdido, de aura sombria forte e asas, com Sombra e fogo sem custo dobrado."
+    },
+    {
+      "name": "Vesskar",
+      "continent": "Glacital",
+      "description": "Semi-tritão anfíbio das profundezas sob o gelo: respira no ar e debaixo d'água."
+    },
+    {
+      "name": "Elfo",
+      "continent": "Ucrias",
+      "description": "Povo antigo sob Yggdrasil, de sentidos aguçados e versatilidade em armas e magias, exceto Sombra."
+    },
+    {
+      "name": "Fada",
+      "continent": "Ucrias",
+      "description": "Povo feérico de asas translúcidas, com voo e luz à vontade."
+    },
+    {
+      "name": "Gnomo",
+      "continent": "Ucrias",
+      "description": "Inventor engenhoso, dado a engenhocas, ilusão menor e alquimia."
+    },
+    {
+      "name": "Feel",
+      "continent": "Ucrias",
+      "description": "Povo de coração aberto, que sente emoções e mentiras."
+    },
+    {
+      "name": "Demi-humano Felino",
+      "continent": "Pompex",
+      "description": "Demi-humano felino de graça, sentidos e reflexos impossíveis."
+    },
+    {
+      "name": "Demi-humano Lobo",
+      "continent": "Pompex",
+      "description": "Demi-humano lobo de matilha, rastreio e lealdade."
+    },
+    {
+      "name": "Demi-humano Ave",
+      "continent": "Pompex",
+      "description": "Demi-humano ave de voo e olhos que enxergam a quilômetros."
+    },
+    {
+      "name": "Demi-humano Dragão",
+      "continent": "Pompex",
+      "description": "Demi-humano dragão de escamas, com magia e sagrado em equilíbrio."
+    }
+  ],
+  "classes": [
+    {
+      "name": "Lâmina Errante",
+      "description": "Duelista de estrada que mistura espada e instinto.",
+      "vidaBonus": 4,
+      "manaBonus": 3,
+      "special": "Dança das Lâminas: gaste 6 Mana para atacar todos os inimigos corpo a corpo uma vez."
+    },
+    {
+      "name": "Mago Sombrio",
+      "description": "Conjurador que negocia com a sombra das ruínas.",
+      "vidaBonus": 0,
+      "manaBonus": 7,
+      "special": "Devorar Luz: gaste 6 Mana; apague luzes próximas e cause 2d6 de dano sombrio a um alvo perto."
+    },
+    {
+      "name": "Caçador de Relíquias",
+      "description": "Explorador de tumbas, armadilhas e línguas mortas.",
+      "vidaBonus": 3,
+      "manaBonus": 4,
+      "special": "Saída Impossível: gaste 4 Mana para escapar de uma armadilha ou prisão já acionada."
+    },
+    {
+      "name": "Guardião da Guilda",
+      "description": "O escudo do grupo e a voz da guilda.",
+      "vidaBonus": 6,
+      "manaBonus": 2,
+      "special": "Muralha Viva: gaste 6 Mana; por uma rodada, dano contra você e aliados perto cai pela metade."
+    },
+    {
+      "name": "Alquimista Arcano",
+      "description": "Transforma pedra, veneno e fogo em ferramentas.",
+      "vidaBonus": 3,
+      "manaBonus": 4,
+      "special": "Transmutação: gaste 6 Mana para transformar um material comum em outro por uma cena."
+    },
+    {
+      "name": "Oráculo",
+      "description": "Lê presságios no vento, nas estrelas e nos selos dos portões.",
+      "vidaBonus": 2,
+      "manaBonus": 5,
+      "special": "Visão do Amanhã: gaste 6 Mana e faça uma pergunta ao Mestre sobre o perigo imediato; ele responde com verdade parcial."
+    },
+    {
+      "name": "Tecelão de Ossos",
+      "description": "Ergue e comanda mortos e fala com espíritos; cada uso forte cobra Corrupção.",
+      "vidaBonus": 1,
+      "manaBonus": 6,
+      "special": "Legião Silenciosa: gaste 10 Mana e Corrupção +2; erga até 3 servos de uma vez por uma cena."
+    },
+    {
+      "name": "Juramentado do Amanhecer",
+      "description": "Guerreiro sagrado de juramento, luz e proteção.",
+      "vidaBonus": 5,
+      "manaBonus": 3,
+      "special": "Aurora Interior: gaste 8 Mana; luz sagrada cega inimigos sombrios e cura aliados perto em 1d8."
+    },
+    {
+      "name": "Guardião das Terras Vivas",
+      "description": "Guardião da natureza viva: florestas de Ucrias, rios, animais e tempestades.",
+      "vidaBonus": 4,
+      "manaBonus": 4,
+      "special": "Fúria da Tempestade: gaste 8 Mana; tempestade de vento e terra cega e fere inimigos em área (2d8)."
+    },
+    {
+      "name": "Voz dos Ancestrais",
+      "description": "Curandeiro e porta-voz dos que vieram antes.",
+      "vidaBonus": 2,
+      "manaBonus": 6,
+      "special": "Cor dos Ancestrais: gaste 8 Mana; cure todos os aliados perto em 2d6 e remova uma condição de cada."
+    },
+    {
+      "name": "Pactuário da Sombra",
+      "description": "Poder emprestado de uma entidade antiga, anterior aos quatro impérios — sempre com um preço cobrado depois.",
+      "vidaBonus": 2,
+      "manaBonus": 6,
+      "special": "Cobrança Invertida: gaste 8 Mana e Corrupção +1; a entidade age por você por um turno devastador."
+    },
+    {
+      "name": "Fúria Primordial",
+      "description": "Força bruta e resistência de quem sobreviveu ao pior de qualquer continente na base da fúria.",
+      "vidaBonus": 7,
+      "manaBonus": 1,
+      "special": "Terremoto Humano: gaste 6 Mana; todos os inimigos corpo a corpo caem e sofrem 1d10."
+    },
+    {
+      "name": "Sombra do Mercado",
+      "description": "Furtividade, truques e o golpe que ninguém vê chegando.",
+      "vidaBonus": 3,
+      "manaBonus": 4,
+      "special": "Sumir na Multidão: gaste 4 Mana; desapareça de vista em lugar movimentado ou escuro."
+    },
+    {
+      "name": "Contador de Histórias",
+      "description": "Música e palavras de poder que inspiram aliados e confundem inimigos.",
+      "vidaBonus": 2,
+      "manaBonus": 5,
+      "special": "Canção da Guilda: gaste 8 Mana; aliados perto recuperam 2d6 de Vida e removem medo."
+    },
+    {
+      "name": "Rastreador Selvagem",
+      "description": "Rastreia, caça e sobrevive onde outros se perdem; raramente anda sozinho.",
+      "vidaBonus": 4,
+      "manaBonus": 3,
+      "special": "Emboscada Perfeita: prepare o terreno; o grupo ataca com vantagem na primeira rodada."
+    },
+    {
+      "name": "Punho do Vento",
+      "description": "Artes marciais, disciplina e velocidade dos templos de montanha e das academias de Lavender.",
+      "vidaBonus": 4,
+      "manaBonus": 4,
+      "special": "Tempestade de Golpes: gaste 6 Mana; faça três ataques desarmados em um turno."
+    },
+    {
+      "name": "Herdeiro da Tempestade",
+      "description": "Magia inata de sangue arcano: poderosa, instável e impossível de esconder por muito tempo.",
+      "vidaBonus": 1,
+      "manaBonus": 7,
+      "special": "Descarga Primordial: gaste 10 Mana; explosão arcana causa 3d10 em área — inclusive, talvez, em você."
+    },
+    {
+      "name": "Mestre das Escolas",
+      "description": "O mago estudioso clássico: poder vem de estudo — torres, bibliotecas e templos-academias.",
+      "vidaBonus": 0,
+      "manaBonus": 7,
+      "special": "Memória Perfeita de Magias: vantagem em Arcano/Magia e para identificar magias e runas; 1x/dia, conjure uma magia conhecida não preparada."
+    },
+    {
+      "name": "Lâmina do Pacto",
+      "description": "Espadachim que canaliza.",
+      "vidaBonus": 3,
+      "manaBonus": 4,
+      "special": "Fusão de Aura e Mana: ao usar uma técnica ou magia, pague metade do custo em Mana e o resto forçando a Aura: role 2d10 + Espírito — em falha, a aura escapa do controle e complica a cena; se a aura for sombria, marque Corrupção +1."
+    },
+    {
+      "name": "Cavaleiro dos Portões",
+      "description": "Defensor juramentado de Lavender e das estradas entre continentes; segura a linha para que os outros atravessem.",
+      "vidaBonus": 6,
+      "manaBonus": 2,
+      "special": "Cinco Portões, Uma Linha: gaste 8 Mana; por uma cena, aliados perto ganham +2 de Defesa e não podem ser empurrados ou derrubados."
+    },
+    {
+      "name": "Xamã dos Espíritos",
+      "description": "Negociador entre vivos, ancestrais, animais e espíritos dos lugares. Não comanda o invisível: faz acordos.",
+      "vidaBonus": 2,
+      "manaBonus": 6,
+      "special": "Conselho dos Mortos: gaste 10 Mana e faça um ritual curto; três espíritos respondem a uma pergunta cada, com verdades incompletas."
+    },
+    {
+      "name": "Invocador de Bestas",
+      "description": "Chama animais reais e espíritos-bestiais ligados por pacto, nome e respeito.",
+      "vidaBonus": 3,
+      "manaBonus": 5,
+      "special": "Matilha do Pacto: gaste 10 Mana; invoque até 3 bestas espirituais por uma cena ou fortaleça o companheiro com +2d6 de dano e +10 de Vida temporária."
+    },
+    {
+      "name": "Ilusionista dos Véus",
+      "description": "Artista da percepção: esconde, desvia e revela apenas o que escolhe.",
+      "vidaBonus": 1,
+      "manaBonus": 7,
+      "special": "Palco Impossível: gaste 10 Mana; transforme uma área perto numa cena ilusória completa por uma rodada — portas falsas, multidão, incêndio ou abismo."
+    },
+    {
+      "name": "Duelista das Lâminas Gêmeas",
+      "description": "Lutador de duas armas curtas que transforma defesa em contra-ataque.",
+      "vidaBonus": 4,
+      "manaBonus": 3,
+      "special": "Dança do Espelho: gaste 8 Mana; faça três ataques leves, podendo trocar de alvo entre eles e mover-se uma faixa."
+    },
+    {
+      "name": "Arqueiro Arcano",
+      "description": "Arqueiro que prende magia na flecha e escolhe o alvo antes de soltar a corda.",
+      "vidaBonus": 3,
+      "manaBonus": 5,
+      "special": "Chuva de Estrelas: gaste 10 Mana; atinja até 4 alvos visíveis com flechas arcanas de 2d6 cada."
+    },
+    {
+      "name": "Engenheiro de Guerra",
+      "description": "Constrói, repara e sabota máquinas, armadilhas e defesas onde a batalha acontece.",
+      "vidaBonus": 5,
+      "manaBonus": 3,
+      "special": "Fortaleza em Minutos: gaste 10 Mana e materiais; erga defesa de campo que dá +2 de Defesa ao grupo numa posição por uma cena."
+    },
+    {
+      "name": "Curandeiro de Batalha",
+      "description": "Entra onde a luta está pior para tirar aliados vivos dela.",
+      "vidaBonus": 4,
+      "manaBonus": 4,
+      "special": "Ninguém Cai Hoje: gaste 10 Mana; aliados perto recuperam 3d6 de Vida e removem medo ou atordoamento."
+    },
+    {
+      "name": "Sábio das Runas",
+      "description": "Escreve poder em pedra, metal, madeira e pele; a magia espera o momento certo para acordar.",
+      "vidaBonus": 2,
+      "manaBonus": 6,
+      "special": "Círculo que Responde: gaste 10 Mana; ative até três runas preparadas de uma vez, mesmo fora do seu turno."
+    },
+    {
+      "name": "Caçador de Demônios",
+      "description": "Rastreia demônios hostis, cultos dos Opostos e fendas — sem confundir demônio exilado com inimigo.",
+      "vidaBonus": 5,
+      "manaBonus": 3,
+      "special": "Sentença do Exílio: gaste 10 Mana; expulse um demônio menor ou cause 4d8 de Luz a um demônio maior e quebre seu disfarce."
+    },
+    {
+      "name": "Guardião do Inferno Selado",
+      "description": "Vigia selos, fendas e lugares onde o Inferno encosta no mundo; sua força é impedir a abertura, não abrir.",
+      "vidaBonus": 5,
+      "manaBonus": 3,
+      "special": "Fechar o Inferno: gaste 12 Mana e marque Corrupção +1; sele uma fenda ativa por um dia ou expulse uma entidade que a esteja atravessando."
+    }
+  ],
+  "skills": [
+    {
+      "name": "Atletismo",
+      "attribute": "Força",
+      "description": "Correr, saltar, esforço bruto."
+    },
+    {
+      "name": "Escalar",
+      "attribute": "Força",
+      "description": "Muros, penhascos, cordas."
+    },
+    {
+      "name": "Nadar",
+      "attribute": "Força",
+      "description": "Rios, mar, correnteza."
+    },
+    {
+      "name": "Luta Corporal",
+      "attribute": "Força",
+      "description": "Socos, agarrões, derrubar."
+    },
+    {
+      "name": "Intimidação Física",
+      "attribute": "Força",
+      "description": "Impor respeito pelo corpo."
+    },
+    {
+      "name": "Armas Pesadas",
+      "attribute": "Força",
+      "description": "Machados, martelos e lâminas grandes."
+    },
+    {
+      "name": "Arrombar",
+      "attribute": "Força",
+      "description": "Forçar portas, grades e barreiras."
+    },
+    {
+      "name": "Furtividade",
+      "attribute": "Agilidade",
+      "description": "Mover-se sem ser visto/ouvido."
+    },
+    {
+      "name": "Acrobacia",
+      "attribute": "Agilidade",
+      "description": "Equilíbrio, quedas, piruetas."
+    },
+    {
+      "name": "Prestidigitação",
+      "attribute": "Agilidade",
+      "description": "Truques de mão, furtar bolsos."
+    },
+    {
+      "name": "Abrir Fechaduras",
+      "attribute": "Agilidade",
+      "description": "Fechaduras e cadeados."
+    },
+    {
+      "name": "Cavalgar/Montaria",
+      "attribute": "Agilidade",
+      "description": "Montar e conduzir animais."
+    },
+    {
+      "name": "Arquearia",
+      "attribute": "Agilidade",
+      "description": "Arcos e bestas."
+    },
+    {
+      "name": "Esquiva",
+      "attribute": "Agilidade",
+      "description": "Desviar de golpes e projéteis."
+    },
+    {
+      "name": "Armas Leves",
+      "attribute": "Agilidade",
+      "description": "Adagas, floretes e lâminas curtas."
+    },
+    {
+      "name": "Arremesso",
+      "attribute": "Agilidade",
+      "description": "Facas, pedras, lanças curtas."
+    },
+    {
+      "name": "Desarmar Armadilhas",
+      "attribute": "Agilidade",
+      "description": "Achar e neutralizar armadilhas."
+    },
+    {
+      "name": "Resistência",
+      "attribute": "Vigor",
+      "description": "Aguentar dor, frio, calor, fôlego."
+    },
+    {
+      "name": "Sobrevivência",
+      "attribute": "Vigor",
+      "description": "Abrigo, água, comida, orientação."
+    },
+    {
+      "name": "Marcha Longa",
+      "attribute": "Vigor",
+      "description": "Viajar longe sem quebrar."
+    },
+    {
+      "name": "Tolerância a Veneno/Doença",
+      "attribute": "Vigor",
+      "description": "Resistir a toxinas e males."
+    },
+    {
+      "name": "Privação",
+      "attribute": "Vigor",
+      "description": "Fome, sede, sono e exaustão."
+    },
+    {
+      "name": "Trabalho Braçal",
+      "attribute": "Vigor",
+      "description": "Cavar, carregar, remar, labor pesado."
+    },
+    {
+      "name": "Investigação",
+      "attribute": "Mente",
+      "description": "Pistas, busca, dedução."
+    },
+    {
+      "name": "História Antiga",
+      "attribute": "Mente",
+      "description": "Impérios, ruínas, lendas."
+    },
+    {
+      "name": "Línguas",
+      "attribute": "Mente",
+      "description": "Ler/falar línguas e códigos simples."
+    },
+    {
+      "name": "Medicina",
+      "attribute": "Mente",
+      "description": "Curar, diagnosticar, estabilizar."
+    },
+    {
+      "name": "Alquimia",
+      "attribute": "Mente",
+      "description": "Poções, reagentes, transmutação."
+    },
+    {
+      "name": "Natureza",
+      "attribute": "Mente",
+      "description": "Plantas, animais, clima."
+    },
+    {
+      "name": "Religião e Pactos",
+      "attribute": "Mente",
+      "description": "Deuses, juramentos, cultos."
+    },
+    {
+      "name": "Arcano/Magia",
+      "attribute": "Mente",
+      "description": "Teoria mágica, grimórios, runas."
+    },
+    {
+      "name": "Estratégia",
+      "attribute": "Mente",
+      "description": "Planos, batalhas, jogos de guerra."
+    },
+    {
+      "name": "Percepção",
+      "attribute": "Mente",
+      "description": "Notar detalhes, emboscadas."
+    },
+    {
+      "name": "Ler Mapas/Cartografia",
+      "attribute": "Mente",
+      "description": "Mapas, rotas, desenhar o caminho."
+    },
+    {
+      "name": "Engenharia",
+      "attribute": "Mente",
+      "description": "Construções, máquinas, estruturas."
+    },
+    {
+      "name": "Ocultismo",
+      "attribute": "Mente",
+      "description": "Selos, maldições, entidades e tabus."
+    },
+    {
+      "name": "Geografia",
+      "attribute": "Mente",
+      "description": "Continentes, rotas, povos e climas."
+    },
+    {
+      "name": "Heráldica e Linhagens",
+      "attribute": "Mente",
+      "description": "Brasões, casas, herdeiros e títulos."
+    },
+    {
+      "name": "Decifrar Códigos",
+      "attribute": "Mente",
+      "description": "Cifras, mensagens secretas, símbolos."
+    },
+    {
+      "name": "Persuasão",
+      "attribute": "Presença",
+      "description": "Convencer com argumentos."
+    },
+    {
+      "name": "Enganação",
+      "attribute": "Presença",
+      "description": "Mentir, disfarçar intenções."
+    },
+    {
+      "name": "Intimidação",
+      "attribute": "Presença",
+      "description": "Ameaçar com palavras e postura."
+    },
+    {
+      "name": "Liderança",
+      "attribute": "Presença",
+      "description": "Comandar e inspirar grupo."
+    },
+    {
+      "name": "Negociação",
+      "attribute": "Presença",
+      "description": "Preços, tratados, acordos."
+    },
+    {
+      "name": "Performance/Música",
+      "attribute": "Presença",
+      "description": "Tocar, cantar, encenar."
+    },
+    {
+      "name": "Etiqueta da Corte",
+      "attribute": "Presença",
+      "description": "Nobres, cerimônias, protocolo."
+    },
+    {
+      "name": "Empatia",
+      "attribute": "Presença",
+      "description": "Ler sentimentos e consolar."
+    },
+    {
+      "name": "Oratória",
+      "attribute": "Presença",
+      "description": "Discursos, multidões, proclamações."
+    },
+    {
+      "name": "Disfarce",
+      "attribute": "Presença",
+      "description": "Aparência, voz e identidade falsa."
+    },
+    {
+      "name": "Meditação",
+      "attribute": "Espírito",
+      "description": "Acalmar a mente, recuperar foco."
+    },
+    {
+      "name": "Controle de Aura",
+      "attribute": "Espírito",
+      "description": "Manifestar e moldar a aura."
+    },
+    {
+      "name": "Sentir Aura",
+      "attribute": "Espírito",
+      "description": "Perceber presenças e auras."
+    },
+    {
+      "name": "Rituais",
+      "attribute": "Espírito",
+      "description": "Cerimônias, pactos, purificação."
+    },
+    {
+      "name": "Resistência Mental",
+      "attribute": "Espírito",
+      "description": "Medo, ilusão, controle mental."
+    },
+    {
+      "name": "Domar Animais",
+      "attribute": "Espírito",
+      "description": "Acalmar e treinar feras."
+    },
+    {
+      "name": "Sonhos e Presságios",
+      "attribute": "Espírito",
+      "description": "Ler sonhos, sinais e pressentimentos."
+    },
+    {
+      "name": "Comunhão com Espíritos",
+      "attribute": "Espírito",
+      "description": "Ouvir e negociar com espíritos."
+    },
+    {
+      "name": "Purificação",
+      "attribute": "Espírito",
+      "description": "Limpar Corrupção leve, lugares e objetos."
+    },
+    {
+      "name": "Forja",
+      "attribute": "Ofícios e Vocação",
+      "description": "Armas, armaduras, metal."
+    },
+    {
+      "name": "Mineração",
+      "attribute": "Ofícios e Vocação",
+      "description": "Extrair e reconhecer minérios."
+    },
+    {
+      "name": "Culinária",
+      "attribute": "Ofícios e Vocação",
+      "description": "Refeições que restauram."
+    },
+    {
+      "name": "Comércio",
+      "attribute": "Ofícios e Vocação",
+      "description": "Mercados, preços, rotas de venda."
+    },
+    {
+      "name": "Herbalismo",
+      "attribute": "Ofícios e Vocação",
+      "description": "Ervas, remédios, venenos naturais."
+    },
+    {
+      "name": "Navegação",
+      "attribute": "Ofícios e Vocação",
+      "description": "Barcos, rios e mares."
+    },
+    {
+      "name": "Pesca/Caça",
+      "attribute": "Ofícios e Vocação",
+      "description": "Rastrear, pescar, caçar."
+    },
+    {
+      "name": "Carpintaria",
+      "attribute": "Ofícios e Vocação",
+      "description": "Madeira, reparos, construções leves."
+    },
+    {
+      "name": "Joalheria",
+      "attribute": "Ofícios e Vocação",
+      "description": "Gemas, metais preciosos, lapidação."
+    },
+    {
+      "name": "Costura e Couro",
+      "attribute": "Ofícios e Vocação",
+      "description": "Roupas, armaduras leves, arreios."
+    },
+    {
+      "name": "Construção em Pedra",
+      "attribute": "Ofícios e Vocação",
+      "description": "Muros, pontes, fortificações."
+    },
+    {
+      "name": "Agricultura",
+      "attribute": "Ofícios e Vocação",
+      "description": "Plantio, colheita, estações."
+    },
+    {
+      "name": "Escriba e Caligrafia",
+      "attribute": "Ofícios e Vocação",
+      "description": "Copiar, registrar, falsificar letra."
+    },
+    {
+      "name": "Tatuagem Ritual",
+      "attribute": "Ofícios e Vocação",
+      "description": "Tintas, selos corporais, marcas de guilda."
+    }
+  ],
+  "vocations": [
+    {
+      "name": "Forjador",
+      "category": "Artesanato e forja",
+      "description": "Reparar armas e armaduras em uma pausa; reconhecer qualidade de metal."
+    },
+    {
+      "name": "Mercador",
+      "category": "Comércio e estrada",
+      "description": "Avaliar itens e detectar falsificações; rede de contatos em mercados."
+    },
+    {
+      "name": "Minerador",
+      "category": "Natureza e campo",
+      "description": "Conhecer cavernas, túneis e estruturas que podem desabar."
+    },
+    {
+      "name": "Cozinheiro",
+      "category": "Cuidado e serviço",
+      "description": "Refeições que curam 1d6 e dão +1 temporário em um atributo por uma cena."
+    },
+    {
+      "name": "Estudioso",
+      "category": "Conhecimento",
+      "description": "Pesquisar, traduzir línguas antigas e identificar magia e relíquias."
+    },
+    {
+      "name": "Cartógrafo",
+      "category": "Conhecimento",
+      "description": "Ler e desenhar mapas dos quatro continentes; navegar rotas, rios e os portões de Lavender sem se perder."
+    },
+    {
+      "name": "Cronista dos Impérios",
+      "category": "Conhecimento",
+      "description": "Reconhecer símbolos, dinastias e lendas dos quatro impérios; saber quem foi quem na história antiga."
+    },
+    {
+      "name": "Herbalista",
+      "category": "Natureza e campo",
+      "description": "Preparar remédios, antídotos e venenos; achar plantas medicinais em qualquer continente."
+    },
+    {
+      "name": "Domador",
+      "category": "Natureza e campo",
+      "description": "Acalmar, treinar e montar animais de qualquer continente; entender o que eles sentem."
+    },
+    {
+      "name": "Mergulhador de Relíquias",
+      "category": "Mar e rio",
+      "description": "Fôlego dobrado, nadar com vantagem e explorar ruínas submersas."
+    },
+    {
+      "name": "Boticário",
+      "category": "Artesanato e forja",
+      "description": "Preparar poções, antídotos e reagentes; reconhecer substâncias pelo cheiro e pela cor."
+    },
+    {
+      "name": "Joalheiro e Lapidador",
+      "category": "Artesanato e forja",
+      "description": "Avaliar gemas e metais preciosos; engastar pedras em armas, selos e joias."
+    },
+    {
+      "name": "Construtor e Pedreiro",
+      "category": "Artesanato e forja",
+      "description": "Erguer muros e abrigos, escorar ruínas e achar pontos fracos de fortificações."
+    },
+    {
+      "name": "Marinheiro",
+      "category": "Mar e rio",
+      "description": "Conduzir barcos, ler ventos e marés e manter a tripulação viva em tempestade."
+    },
+    {
+      "name": "Caçador e Rastreador",
+      "category": "Natureza e campo",
+      "description": "Seguir rastros, montar armadilhas e saber o que vive (e o que caça) na região."
+    },
+    {
+      "name": "Fazendeiro e Criador",
+      "category": "Natureza e campo",
+      "description": "Cultivar comida em qualquer estação razoável e cuidar de animais de criação."
+    },
+    {
+      "name": "Artista e Menestrel",
+      "category": "Arte e corte",
+      "description": "Entreter, emocionar e espalhar (ou enterrar) reputações com uma canção."
+    },
+    {
+      "name": "Escriba e Tradutor",
+      "category": "Conhecimento",
+      "description": "Copiar documentos, traduzir textos e reconhecer falsificações de letra e selo."
+    },
+    {
+      "name": "Guarda e Vigia",
+      "category": "Cuidado e serviço",
+      "description": "Vigiar acampamentos e caravanas, notar emboscadas e manter a ordem sem sacar a arma."
+    },
+    {
+      "name": "Contrabandista",
+      "category": "Sombra e risco",
+      "description": "Mover mercadoria sem ser notado, achar rotas fora dos portões vigiados."
+    },
+    {
+      "name": "Cuidador e Curandeiro",
+      "category": "Cuidado e serviço",
+      "description": "Cuidar de feridos, doentes, crianças e idosos; manter o grupo de pé no dia a dia."
+    },
+    {
+      "name": "Explorador de Ruínas",
+      "category": "Comércio e estrada",
+      "description": "Mapear ruínas, achar câmaras ocultas e sair vivo de armadilhas antigas."
+    },
+    {
+      "name": "Tatuador Ritual",
+      "category": "Arte e corte",
+      "description": "Marcar pele com símbolos de guilda, luto, juramento e proteção menor."
+    },
+    {
+      "name": "Mensageiro dos Portões",
+      "category": "Comércio e estrada",
+      "description": "Levar cartas e recados entre cidades e continentes sem se perder nem atrasar."
+    },
+    {
+      "name": "Carpinteiro",
+      "category": "Artesanato e forja",
+      "description": "Trabalha madeira para móveis, carroças, pontes leves e reparos de viagem."
+    },
+    {
+      "name": "Costureiro e Tecelão",
+      "category": "Artesanato e forja",
+      "description": "Tece, costura e remenda roupas, mantos, tendas e arreios de couro leve."
+    },
+    {
+      "name": "Taverneiro",
+      "category": "Cuidado e serviço",
+      "description": "Mantém taverna ou estalagem, ouvindo rumores e abrigando viajantes de todos os portões."
+    },
+    {
+      "name": "Apicultor",
+      "category": "Natureza e campo",
+      "description": "Cuida de colmeias e colhe mel, cera e própolis para comida, velas e remédios."
+    },
+    {
+      "name": "Pescador",
+      "category": "Mar e rio",
+      "description": "Pesca em rios, lagos e costa, conhece marés, redes e os peixes de cada estação."
+    },
+    {
+      "name": "Lenhador",
+      "category": "Natureza e campo",
+      "description": "Corta e transporta madeira, conhece matas, trilhas e o que vive entre as árvores."
+    },
+    {
+      "name": "Vidreiro",
+      "category": "Artesanato e forja",
+      "description": "Sopra e molda vidro para frascos, lentes, janelas e ornamentos de templo."
+    },
+    {
+      "name": "Curtidor e Sapateiro",
+      "category": "Artesanato e forja",
+      "description": "Curte couro e faz botas, cintos, bolsas e armaduras leves sob medida."
+    },
+    {
+      "name": "Moleiro e Padeiro",
+      "category": "Cuidado e serviço",
+      "description": "Mói grãos e assa pães e provisões que sustentam vilas e caravanas."
+    },
+    {
+      "name": "Carroceiro",
+      "category": "Comércio e estrada",
+      "description": "Conduz carroças e animais de carga entre cidades, feiras e portões."
+    },
+    {
+      "name": "Coveiro",
+      "category": "Cuidado e serviço",
+      "description": "Cuida de cemitérios e sepultamentos, guardando nomes e ritos dos mortos."
+    },
+    {
+      "name": "Acólito de Templo",
+      "category": "Sagrado",
+      "description": "Serve em templo ou templo-academia, cuidando de ritos, peregrinos e oferendas."
+    },
+    {
+      "name": "Bibliotecário e Arquivista",
+      "category": "Conhecimento",
+      "description": "Organiza livros, registros e arquivos de guildas, torres e templos-academias."
+    },
+    {
+      "name": "Relojoeiro e Mecânico",
+      "category": "Artesanato e forja",
+      "description": "Monta e conserta relógios, fechaduras finas e mecanismos de engrenagem."
+    },
+    {
+      "name": "Calafate e Construtor de Barcos",
+      "category": "Mar e rio",
+      "description": "Constrói e repara barcos e cascos, vedando tábuas contra água e gelo."
+    }
+  ],
+  "spells": [
+    {
+      "name": "Aura que Aquece",
+      "rank": 0,
+      "school": "Aura",
+      "cost": 4,
+      "description": "Sua aura aquece, seca roupa e afasta frio comum do grupo perto."
+    },
+    {
+      "name": "Brasa Amiga",
+      "rank": 0,
+      "school": "Fogo",
+      "cost": 4,
+      "description": "Uma brasa que não queima você acende fogueira, vela e forja pequena."
+    },
+    {
+      "name": "Brotar",
+      "rank": 0,
+      "school": "Natureza",
+      "cost": 4,
+      "description": "Plantas crescem rápido: corda de cipó, cobertura, fruta simples."
+    },
+    {
+      "name": "Bênção Menor",
+      "rank": 0,
+      "school": "Luz",
+      "cost": 4,
+      "description": "Aliado ganha +1 no próximo teste ligado ao seu juramento."
+    },
+    {
+      "name": "Chama Serena",
+      "rank": 0,
+      "school": "Luz",
+      "cost": 4,
+      "description": "Luz quente que ilumina, aquece e afasta bestas menores."
+    },
+    {
+      "name": "Chamado do Nome",
+      "rank": 0,
+      "school": "Natureza",
+      "cost": 4,
+      "description": "Chama uma besta aliada pelo nome; ela sabe onde você está e vem se puder."
+    },
+    {
+      "name": "Eco de Pensamento",
+      "rank": 0,
+      "school": "Mente",
+      "cost": 4,
+      "description": "Ouça o pensamento mais alto de um alvo distraído, uma frase só."
+    },
+    {
+      "name": "Escudo Pequeno",
+      "rank": 0,
+      "school": "Aura",
+      "cost": 4,
+      "description": "+2 Defesa contra o próximo ataque."
+    },
+    {
+      "name": "Fagulha da Forja",
+      "rank": 0,
+      "school": "Fogo",
+      "cost": 4,
+      "description": "1d8+Espírito de dano de fogo; acende material inflamável."
+    },
+    {
+      "name": "Faro de Enxofre",
+      "rank": 0,
+      "school": "Aura",
+      "cost": 4,
+      "description": "Sente demônios, Corrupção ativa e rituais dos Opostos pelo cheiro de enxofre."
+    },
+    {
+      "name": "Faísca Arcana",
+      "rank": 0,
+      "school": "Aura",
+      "cost": 4,
+      "description": "1d8+Espírito de dano de energia pura."
+    },
+    {
+      "name": "Flecha Marcada",
+      "rank": 0,
+      "school": "Aura",
+      "cost": 4,
+      "description": "Marca um alvo visível; seu próximo tiro nele tem vantagem e conta como mágico."
+    },
+    {
+      "name": "Folha que Escuta",
+      "rank": 0,
+      "school": "Natureza",
+      "cost": 4,
+      "description": "Plantas perto contam quem passou, com cheiro, peso e direção."
+    },
+    {
+      "name": "Fumaça Cinzenta",
+      "rank": 0,
+      "school": "Sombra",
+      "cost": 4,
+      "description": "Nuvem escura pequena cobre sua fuga ou esconde um objeto."
+    },
+    {
+      "name": "Gota e Gelo",
+      "rank": 0,
+      "school": "Gelo/Água",
+      "cost": 4,
+      "description": "Cria água potável ou congela uma superfície pequena."
+    },
+    {
+      "name": "Gota que Lembra",
+      "rank": 0,
+      "school": "Gelo/Água",
+      "cost": 4,
+      "description": "Uma gota guarda sabor, veneno ou recado e mostra onde a água esteve."
+    },
+    {
+      "name": "Leitura da Guarda",
+      "rank": 0,
+      "school": "Mente",
+      "cost": 4,
+      "description": "Lê a guarda do oponente: sabe seu próximo movimento provável e ganha +1 Defesa contra ele."
+    },
+    {
+      "name": "Ler Aura",
+      "rank": 0,
+      "school": "Aura",
+      "cost": 4,
+      "description": "Sente a natureza da aura e emoções fortes de um ser."
+    },
+    {
+      "name": "Luz do Limiar",
+      "rank": 0,
+      "school": "Luz",
+      "cost": 4,
+      "description": "Sua presença marca um limiar: aliados perto ganham +1 Defesa enquanto você guardar a passagem."
+    },
+    {
+      "name": "Lâmina de Terra",
+      "rank": 0,
+      "school": "Terra",
+      "cost": 4,
+      "description": "1d10+Espírito de dano cortante de pedra afiada."
+    },
+    {
+      "name": "Mão Sombria",
+      "rank": 0,
+      "school": "Sombra",
+      "cost": 4,
+      "description": "1d8+Espírito de dano sombrio; aura negra envolve a mão. Corrupção +1."
+    },
+    {
+      "name": "Mão que Alivia",
+      "rank": 0,
+      "school": "Luz",
+      "cost": 4,
+      "description": "Cura 1d6+Espírito, estanca sangramento e remove 1 de Fadiga; 1× por alvo por dia."
+    },
+    {
+      "name": "Mãos que Fecham",
+      "rank": 0,
+      "school": "Luz",
+      "cost": 4,
+      "description": "Fecha ferimento aberto: um aliado recupera 1d6 + Espírito de Vida e para de sangrar."
+    },
+    {
+      "name": "Ouvir o Lugar",
+      "rank": 0,
+      "school": "Mente",
+      "cost": 4,
+      "description": "Sente o humor de um lugar e se um espírito o habita, guarda ou assombra."
+    },
+    {
+      "name": "Passo Leve",
+      "rank": 0,
+      "school": "Natureza",
+      "cost": 4,
+      "description": "Não deixa rastros e move-se em silêncio na natureza."
+    },
+    {
+      "name": "Pedra no Bolso",
+      "rank": 0,
+      "school": "Terra",
+      "cost": 4,
+      "description": "Uma pedra guarda um recado, calor ou peso de âncora para cordas e armadilhas."
+    },
+    {
+      "name": "Poeira nos Olhos",
+      "rank": 0,
+      "school": "Terra",
+      "cost": 4,
+      "description": "Alvo fica cego por uma rodada se falhar em Agilidade."
+    },
+    {
+      "name": "Punho de Aura",
+      "rank": 0,
+      "school": "Aura",
+      "cost": 4,
+      "description": "Soco envolto em aura: +1d6 conforme a natureza dela."
+    },
+    {
+      "name": "Pé Preso",
+      "rank": 0,
+      "school": "Natureza",
+      "cost": 4,
+      "description": "Raízes seguram um alvo no lugar por uma rodada."
+    },
+    {
+      "name": "Runa Menor",
+      "rank": 0,
+      "school": "Terra",
+      "cost": 4,
+      "description": "Grava uma runa menor de luz, alarme ou proteção (+1 contra um dano) num objeto."
+    },
+    {
+      "name": "Runa de Oficina",
+      "rank": 0,
+      "school": "Terra",
+      "cost": 4,
+      "description": "Marca uma ferramenta ou máquina: vantagem para reparar e ela não quebra por acidente."
+    },
+    {
+      "name": "Sentir a Fenda",
+      "rank": 0,
+      "school": "Aura",
+      "cost": 4,
+      "description": "Percebe selos enfraquecidos, possessão recente e Corrupção concentrada num lugar."
+    },
+    {
+      "name": "Sussurro Frio",
+      "rank": 0,
+      "school": "Sombra",
+      "cost": 4,
+      "description": "Um sussurro gela a nuca do alvo: desvantagem no próximo teste de coragem."
+    },
+    {
+      "name": "Sussurro Mental",
+      "rank": 0,
+      "school": "Mente",
+      "cost": 4,
+      "description": "Fale mentalmente com um aliado ou plante sugestão simples."
+    },
+    {
+      "name": "Toque Gelado",
+      "rank": 0,
+      "school": "Gelo/Água",
+      "cost": 4,
+      "description": "1d8 de dano de gelo; alvo fica lento por uma rodada."
+    },
+    {
+      "name": "Vela Interior",
+      "rank": 0,
+      "school": "Luz",
+      "cost": 4,
+      "description": "Uma luz calma em você: ilumina perto e acalma quem estiver assustado."
+    },
+    {
+      "name": "Voz Longe",
+      "rank": 0,
+      "school": "Mente",
+      "cost": 4,
+      "description": "Sua voz chega clara a quem você enxerga."
+    },
+    {
+      "name": "Voz de Comando",
+      "rank": 0,
+      "school": "Mente",
+      "cost": 4,
+      "description": "Uma ordem curta que o alvo hesita em desobedecer (Espírito)."
+    },
+    {
+      "name": "Véu de Rosto",
+      "rank": 0,
+      "school": "Mente",
+      "cost": 4,
+      "description": "Seu rosto fica difícil de lembrar; vantagem para passar despercebido sem atacar."
+    },
+    {
+      "name": "Armadura de Aura",
+      "rank": 1,
+      "school": "Aura",
+      "cost": 6,
+      "description": "Aura endurece: reduz 2 de dano e brilha na sua cor."
+    },
+    {
+      "name": "Aço Consagrado",
+      "rank": 1,
+      "school": "Luz",
+      "cost": 6,
+      "description": "Consagra uma arma: +1d6 de Luz contra demônios e sombras por uma cena."
+    },
+    {
+      "name": "Chamado da Fera",
+      "rank": 1,
+      "school": "Natureza",
+      "cost": 7,
+      "description": "Um animal próximo ajuda: farejar, vigiar ou atacar."
+    },
+    {
+      "name": "Corte Arcano",
+      "rank": 1,
+      "school": "Aura",
+      "cost": 6,
+      "description": "Golpe de energia à distância: 2d6+Espírito."
+    },
+    {
+      "name": "Cópia que Dança",
+      "rank": 1,
+      "school": "Mente",
+      "cost": 6,
+      "description": "Uma cópia ilusória dança ao seu lado; o próximo ataque contra você tem desvantagem."
+    },
+    {
+      "name": "Escudo de Triagem",
+      "rank": 1,
+      "school": "Luz",
+      "cost": 6,
+      "description": "Um escudo de luz reduz em 1d8 o dano contra um aliado perto, na hora do golpe."
+    },
+    {
+      "name": "Escudo do Amanhecer",
+      "rank": 1,
+      "school": "Luz",
+      "cost": 6,
+      "description": "Aliado ganha +2 Defesa e vantagem contra medo por uma cena (concentração; não empilha com outro bônus de Defesa de magia)."
+    },
+    {
+      "name": "Faísca de Forja",
+      "rank": 1,
+      "school": "Fogo",
+      "cost": 6,
+      "description": "Faísca de forja acende, solda ou fere: 2d6 de Fogo e pode fundir fechadura fraca."
+    },
+    {
+      "name": "Flecha de Brasa",
+      "rank": 1,
+      "school": "Fogo",
+      "cost": 6,
+      "description": "A flecha pega fogo no voo: +2d6 de Fogo e acende material inflamável."
+    },
+    {
+      "name": "Fôlego do Rio",
+      "rank": 1,
+      "school": "Natureza",
+      "cost": 6,
+      "description": "Respire debaixo d'água e nade com vantagem."
+    },
+    {
+      "name": "Honra Visível",
+      "rank": 1,
+      "school": "Aura",
+      "cost": 6,
+      "description": "Sua postura impõe respeito: vantagem em duelos formais e para exigir rendição honrosa."
+    },
+    {
+      "name": "Juramento Visível",
+      "rank": 1,
+      "school": "Aura",
+      "cost": 6,
+      "description": "O juramento brilha na arma ou escudo: +1d6 de Luz contra quem atacar um aliado protegido."
+    },
+    {
+      "name": "Labareda",
+      "rank": 1,
+      "school": "Fogo",
+      "cost": 7,
+      "description": "Cone de fogo: 2d6 de dano a quem estiver na frente (área)."
+    },
+    {
+      "name": "Lança de Gelo",
+      "rank": 1,
+      "school": "Gelo/Água",
+      "cost": 7,
+      "description": "2d8+Espírito de dano de gelo; pode prender ao chão."
+    },
+    {
+      "name": "Leitura de Ecos",
+      "rank": 1,
+      "school": "Mente",
+      "cost": 6,
+      "description": "Objeto ou lugar revela uma memória recente dele."
+    },
+    {
+      "name": "Luz Curativa",
+      "rank": 1,
+      "school": "Luz",
+      "cost": 7,
+      "description": "Recupera 2d6+Espírito de Vida e estanca sangramento."
+    },
+    {
+      "name": "Lâmina Espelho",
+      "rank": 1,
+      "school": "Aura",
+      "cost": 6,
+      "description": "A segunda lâmina reflete luz e aura: o próximo aparar causa 2d6 de volta ao atacante (reação)."
+    },
+    {
+      "name": "Miragem",
+      "rank": 1,
+      "school": "Mente",
+      "cost": 7,
+      "description": "Ilusão visual convincente por uma cena."
+    },
+    {
+      "name": "Muralha de Terra",
+      "rank": 1,
+      "school": "Terra",
+      "cost": 7,
+      "description": "Parede de pedra protege o grupo (+3 Defesa atrás dela)."
+    },
+    {
+      "name": "Mão de Aura",
+      "rank": 1,
+      "school": "Aura",
+      "cost": 6,
+      "description": "Toque de aura empurra, segura ou causa 2d6 do elemento da sua aura."
+    },
+    {
+      "name": "Mão de Forja",
+      "rank": 1,
+      "school": "Fogo",
+      "cost": 6,
+      "description": "Mãos de forja moldam metal quente e soldam sem ferramenta."
+    },
+    {
+      "name": "Olhos do Falcão",
+      "rank": 1,
+      "school": "Aura",
+      "cost": 6,
+      "description": "Enxerga pelos olhos do companheiro voador ou ganha visão de longe por uma cena."
+    },
+    {
+      "name": "Olhos na Escuridão",
+      "rank": 1,
+      "school": "Sombra",
+      "cost": 6,
+      "description": "Enxerga no escuro comum e percebe vultos onde a sombra foi mexida."
+    },
+    {
+      "name": "Onda Curta",
+      "rank": 1,
+      "school": "Gelo/Água",
+      "cost": 6,
+      "description": "Onda empurra inimigos e apaga chamas comuns."
+    },
+    {
+      "name": "Passo Firme",
+      "rank": 1,
+      "school": "Terra",
+      "cost": 6,
+      "description": "Não escorrega, não afunda e não é derrubado por terreno comum."
+    },
+    {
+      "name": "Pedido Pequeno",
+      "rank": 1,
+      "school": "Natureza",
+      "cost": 6,
+      "description": "Pede um favor pequeno a um espírito do lugar: pista, vento, distração ou proteção breve."
+    },
+    {
+      "name": "Pele de Casca",
+      "rank": 1,
+      "school": "Natureza",
+      "cost": 6,
+      "description": "Pele dura como casca: reduz 2 de dano."
+    },
+    {
+      "name": "Pele de Pedra",
+      "rank": 1,
+      "school": "Terra",
+      "cost": 6,
+      "description": "Reduz 2 de dano de cada golpe por uma cena (concentração; não empilha com armadura — vale a maior redução)."
+    },
+    {
+      "name": "Pele de Rio",
+      "rank": 1,
+      "school": "Gelo/Água",
+      "cost": 6,
+      "description": "Nade como peixe, respire sob água rasa e não escorregue no gelo."
+    },
+    {
+      "name": "Raiz Rápida",
+      "rank": 1,
+      "school": "Natureza",
+      "cost": 6,
+      "description": "Raízes prendem os pés de um inimigo por uma rodada."
+    },
+    {
+      "name": "Raízes Profundas",
+      "rank": 1,
+      "school": "Natureza",
+      "cost": 6,
+      "description": "Raízes prendem inimigos no chão por uma cena. Controle em área: sobretaxa de metade do custo base (+3; custo total 9). Saída: Força ou Agilidade contra 11 no fim do turno."
+    },
+    {
+      "name": "Rosto Amigo",
+      "rank": 1,
+      "school": "Mente",
+      "cost": 6,
+      "description": "Pareça alguém conhecido e inofensivo para quem não te conhece bem."
+    },
+    {
+      "name": "Salto do Vento",
+      "rank": 1,
+      "school": "Terra",
+      "cost": 6,
+      "description": "Salte o triplo do normal, sem se machucar."
+    },
+    {
+      "name": "Selo Menor",
+      "rank": 1,
+      "school": "Terra",
+      "cost": 6,
+      "description": "Reforça uma porta, círculo ou objeto contra passagem sombria por um dia."
+    },
+    {
+      "name": "Selo de Bolso",
+      "rank": 1,
+      "school": "Aura",
+      "cost": 6,
+      "description": "Um selo portátil guarda uma magia Rank 0–1 conhecida para ativar depois sem custo extra. Conta nas magias preparadas enquanto guarda a magia; ativar é uma ação (ou a reação, se o gatilho foi declarado ao preparar)."
+    },
+    {
+      "name": "Setinhas de Luz",
+      "rank": 1,
+      "school": "Luz",
+      "cost": 7,
+      "description": "Três setas de luz: 1d6+1 cada, com teste de ataque normal por seta contra a Defesa (errar por até 2 = metade do dano da seta)."
+    },
+    {
+      "name": "Sono Leve",
+      "rank": 1,
+      "school": "Mente",
+      "cost": 6,
+      "description": "Alvo sonolento dorme se falhar em Espírito. Saída: Espírito contra 11 no fim do turno do alvo."
+    },
+    {
+      "name": "Toque do Medo",
+      "rank": 1,
+      "school": "Sombra",
+      "cost": 6,
+      "description": "Alvo amedrontado por uma cena se falhar em Espírito. Saída: Espírito contra 11 no fim do turno do alvo."
+    },
+    {
+      "name": "Toque que Limpa",
+      "rank": 1,
+      "school": "Luz",
+      "cost": 6,
+      "description": "Limpe veneno menor, sujeira de corrupção ou uma ferida infeccionada."
+    },
+    {
+      "name": "Veneno Lento",
+      "rank": 1,
+      "school": "Natureza",
+      "cost": 6,
+      "description": "Alvo envenenado; dano extra se continuar lutando."
+    },
+    {
+      "name": "Voz dos Mortos",
+      "rank": 1,
+      "school": "Sombra",
+      "cost": 7,
+      "description": "Cadáver recente responde uma pergunta com verdade fragmentada."
+    },
+    {
+      "name": "Véu de Trevas",
+      "rank": 1,
+      "school": "Sombra",
+      "cost": 6,
+      "description": "Escuridão mágica; você enxerga nela, inimigos não."
+    },
+    {
+      "name": "Armadilha Acordada",
+      "rank": 2,
+      "school": "Terra",
+      "cost": 10,
+      "description": "Uma armadilha preparada acorda sozinha quando o alvo certo passa: prende ou causa 3d6. Saída: Força ou Agilidade contra 12 no fim do turno do alvo."
+    },
+    {
+      "name": "Asas de Vento",
+      "rank": 2,
+      "school": "Terra",
+      "cost": 10,
+      "description": "Voe devagar por uma cena; vento forte atrapalha."
+    },
+    {
+      "name": "Chama que Julga",
+      "rank": 2,
+      "school": "Fogo",
+      "cost": 10,
+      "description": "Chama que julga atos, não sangue: 3d6 de Fogo, o dobro em demônio hostil."
+    },
+    {
+      "name": "Chuva Breve",
+      "rank": 2,
+      "school": "Natureza",
+      "cost": 10,
+      "description": "Chuva curta apaga fogo comum, lava veneno do ar e enche cantis."
+    },
+    {
+      "name": "Clarão Purificador",
+      "rank": 2,
+      "school": "Luz",
+      "cost": 9,
+      "description": "2d8 a criaturas sombrias; remove 1 Corrupção de aliado (conta no teto de 1 por semana do alvo)."
+    },
+    {
+      "name": "Coração da Tempestade",
+      "rank": 2,
+      "school": "Terra",
+      "cost": 11,
+      "description": "Tempestade de terra e vento: inimigos 2d8 e cegos."
+    },
+    {
+      "name": "Correntes do Abismo",
+      "rank": 2,
+      "school": "Sombra",
+      "cost": 9,
+      "description": "Alvo preso sofre 1d8/rodada até se soltar. Saída: Força ou Agilidade contra 12 no fim do turno."
+    },
+    {
+      "name": "Cura da Seiva",
+      "rank": 2,
+      "school": "Natureza",
+      "cost": 9,
+      "description": "Recupera 3d6 de Vida; veneno comum é neutralizado."
+    },
+    {
+      "name": "Drenar Vida",
+      "rank": 2,
+      "school": "Sombra",
+      "cost": 9,
+      "description": "2d8 de dano; você recupera metade como Vida."
+    },
+    {
+      "name": "Esfera de Chamas",
+      "rank": 2,
+      "school": "Fogo",
+      "cost": 11,
+      "description": "Bola de fogo que explode: 2d8 em área pequena."
+    },
+    {
+      "name": "Espelho de Cristal",
+      "rank": 2,
+      "school": "Mente",
+      "cost": 9,
+      "description": "Cópias ilusórias: ataques contra você com desvantagem."
+    },
+    {
+      "name": "Flecha de Gelo",
+      "rank": 2,
+      "school": "Gelo/Água",
+      "cost": 10,
+      "description": "A flecha congela o impacto: 2d8 de Gelo e o alvo fica lento por uma rodada."
+    },
+    {
+      "name": "Floresta Viva",
+      "rank": 2,
+      "school": "Natureza",
+      "cost": 10,
+      "description": "Árvores e cipós lutam e bloqueiam o caminho."
+    },
+    {
+      "name": "Forma de Aura",
+      "rank": 2,
+      "school": "Aura",
+      "cost": 9,
+      "description": "Aura vira garras/asas/escudo: +2 Defesa ou voo curto."
+    },
+    {
+      "name": "Lança do Céu",
+      "rank": 2,
+      "school": "Terra",
+      "cost": 11,
+      "description": "Raio do céu: 3d10 num alvo; metal atrai o raio."
+    },
+    {
+      "name": "Linha dos Cinco",
+      "rank": 2,
+      "school": "Luz",
+      "cost": 10,
+      "description": "Traça uma linha de luz no chão; inimigos que a cruzam sofrem 2d6 de Luz e param."
+    },
+    {
+      "name": "Manto de Ninguém",
+      "rank": 2,
+      "school": "Mente",
+      "cost": 10,
+      "description": "Invisível enquanto não atacar nem conjurar. Saída: Espírito contra 12 no fim do turno do alvo."
+    },
+    {
+      "name": "Matilha Breve",
+      "rank": 2,
+      "school": "Natureza",
+      "cost": 10,
+      "description": "Invoca até 3 bestas espirituais menores que distraem, rastreiam ou mordem (1d6). Cada besta usa a ficha de invocação de Rank 1 (Vida 12, Defesa 11, ataque +2; mordida 1d6, como escrito) e conta no teto de corpos."
+    },
+    {
+      "name": "Memória Emprestada",
+      "rank": 2,
+      "school": "Mente",
+      "cost": 10,
+      "description": "Empreste uma lembrança simples: um caminho, um nome, um rosto."
+    },
+    {
+      "name": "Muralha de Chamas",
+      "rank": 2,
+      "school": "Fogo",
+      "cost": 10,
+      "description": "Parede de fogo: atravessar causa 2d8 de dano; dura 3 rodadas (concentração)."
+    },
+    {
+      "name": "Mão da Alvorada",
+      "rank": 2,
+      "school": "Luz",
+      "cost": 10,
+      "description": "Recupera 3d6+Espírito de Vida."
+    },
+    {
+      "name": "Mão que Puxa",
+      "rank": 2,
+      "school": "Sombra",
+      "cost": 10,
+      "description": "Uma mão de sombra puxa um objeto leve ou desequilibra um inimigo."
+    },
+    {
+      "name": "Parede Breve",
+      "rank": 2,
+      "school": "Terra",
+      "cost": 10,
+      "description": "Levante uma parede de terra de um movimento de largura como cobertura."
+    },
+    {
+      "name": "Parede de Chamas",
+      "rank": 2,
+      "school": "Fogo",
+      "cost": 10,
+      "description": "Parede de fogo fecha passagem e causa 2d6 em quem atravessar; dura uma cena (concentração)."
+    },
+    {
+      "name": "Parede de Gelo",
+      "rank": 2,
+      "school": "Gelo/Água",
+      "cost": 10,
+      "description": "Parede de gelo como cobertura; derrete com fogo forte ou no fim da cena."
+    },
+    {
+      "name": "Passo da Sombra",
+      "rank": 2,
+      "school": "Sombra",
+      "cost": 10,
+      "description": "Teleporte-se entre sombras que você enxerga."
+    },
+    {
+      "name": "Passo do Duelo",
+      "rank": 2,
+      "school": "Aura",
+      "cost": 10,
+      "description": "Troca de posição com um passo de aura, saindo de cerco ou entrando no alcance ideal."
+    },
+    {
+      "name": "Pedra que Lembra",
+      "rank": 2,
+      "school": "Mente",
+      "cost": 10,
+      "description": "Lê a memória de uma pedra, porta ou arma: o último uso importante aparece em imagem."
+    },
+    {
+      "name": "Porta de Pedra",
+      "rank": 2,
+      "school": "Terra",
+      "cost": 9,
+      "description": "Abre ou fecha passagem em pedra e muralha."
+    },
+    {
+      "name": "Porta que Não Existe",
+      "rank": 2,
+      "school": "Mente",
+      "cost": 10,
+      "description": "Cria uma porta, escada ou saída ilusória convincente até ser tocada ou desacreditada."
+    },
+    {
+      "name": "Postura do Limiar",
+      "rank": 2,
+      "school": "Aura",
+      "cost": 10,
+      "description": "Defendendo porta, ponte ou círculo: +2 Defesa e sombras têm desvantagem para passar."
+    },
+    {
+      "name": "Presença que Pesa",
+      "rank": 2,
+      "school": "Aura",
+      "cost": 10,
+      "description": "Sua presença pesa: vantagem social para impor respeito sem ameaçar."
+    },
+    {
+      "name": "Prisão de Gelo",
+      "rank": 2,
+      "school": "Gelo/Água",
+      "cost": 10,
+      "description": "Alvo preso em gelo sofre 1d8 de frio por rodada; no fim do turno, Força ou Agilidade contra 12 para sair. Saída: Força ou Agilidade contra 12 no fim do turno do alvo."
+    },
+    {
+      "name": "Raiz que Estanca",
+      "rank": 2,
+      "school": "Natureza",
+      "cost": 10,
+      "description": "Raízes e ervas seguram o corpo: estabiliza caído, remove veneno menor e cura 2d8+Espírito. Saída: Força ou Agilidade contra 12 no fim do turno do alvo."
+    },
+    {
+      "name": "Redemoinho",
+      "rank": 2,
+      "school": "Terra",
+      "cost": 10,
+      "description": "Inimigos em área caem e ficam cegos por uma rodada."
+    },
+    {
+      "name": "Ressurgir",
+      "rank": 2,
+      "school": "Luz",
+      "cost": 11,
+      "description": "Aliado caído levanta com metade da Vida, sem sangrar; 1× por dia por alvo."
+    },
+    {
+      "name": "Sonho Invasor",
+      "rank": 2,
+      "school": "Mente",
+      "cost": 10,
+      "description": "Entre no sonho de quem dorme: conversa ou pesadelo. Saída: Espírito contra 12 no fim do turno do alvo."
+    },
+    {
+      "name": "Tambor dos Ancestrais",
+      "rank": 2,
+      "school": "Luz",
+      "cost": 10,
+      "description": "O tambor chama os ancestrais: aliados perto recuperam 2d6 de Vida e perdem o medo."
+    },
+    {
+      "name": "Alvorada",
+      "rank": 3,
+      "school": "Luz",
+      "cost": 13,
+      "description": "Luz sagrada: sombras recuam, aliados curam 2d6 e perdem medo."
+    },
+    {
+      "name": "Andar na Água",
+      "rank": 3,
+      "school": "Gelo/Água",
+      "cost": 13,
+      "description": "O grupo anda sobre água como se fosse chão."
+    },
+    {
+      "name": "Arma Viva",
+      "rank": 3,
+      "school": "Aura",
+      "cost": 14,
+      "description": "Sua arma ganha vontade breve: volta à mão e avisa de emboscada."
+    },
+    {
+      "name": "Arma de Chamas",
+      "rank": 3,
+      "school": "Fogo",
+      "cost": 13,
+      "description": "Arma pega fogo mágico: +1d8 de dano de fogo."
+    },
+    {
+      "name": "Chuva de Pedras",
+      "rank": 3,
+      "school": "Terra",
+      "cost": 14,
+      "description": "Pedras caem numa área: 2d8 e cobertura destruída."
+    },
+    {
+      "name": "Conselho de Espíritos",
+      "rank": 3,
+      "school": "Mente",
+      "cost": 14,
+      "description": "Três espíritos respondem a uma pergunta cada, com verdades incompletas e preço claro."
+    },
+    {
+      "name": "Coração de Brasa",
+      "rank": 3,
+      "school": "Fogo",
+      "cost": 14,
+      "description": "Corpo em chamas controladas: toque queima, fogo comum não fere."
+    },
+    {
+      "name": "Coração de Vulcão",
+      "rank": 3,
+      "school": "Fogo",
+      "cost": 14,
+      "description": "Resista a fogo e calor extremo; seu toque ferve água e derrete gelo."
+    },
+    {
+      "name": "Corrente de Luz",
+      "rank": 3,
+      "school": "Luz",
+      "cost": 14,
+      "description": "Correntes de luz prendem criatura sombria até ela vencer teste de Espírito. Saída: Espírito contra 13 no fim do turno do alvo."
+    },
+    {
+      "name": "Corte que Responde",
+      "rank": 3,
+      "school": "Aura",
+      "cost": 14,
+      "description": "Contra-ataque de aura após aparar: 3d6 + Agilidade, como reação (consome a reação da rodada)."
+    },
+    {
+      "name": "Cura de Todos",
+      "rank": 3,
+      "school": "Luz",
+      "cost": 15,
+      "description": "Todos os aliados perto recuperam 2d6 de Vida."
+    },
+    {
+      "name": "Círculo que Responde",
+      "rank": 3,
+      "school": "Aura",
+      "cost": 14,
+      "description": "Ativa até três runas preparadas de uma vez, mesmo fora do seu turno. Consome a reação da rodada e as três runas preparadas."
+    },
+    {
+      "name": "Desfazer Encanto",
+      "rank": 3,
+      "school": "Aura",
+      "cost": 14,
+      "description": "Encerra uma magia ou maldição menor em curso."
+    },
+    {
+      "name": "Domínio da Fera",
+      "rank": 3,
+      "school": "Natureza",
+      "cost": 13,
+      "description": "Comande uma fera grande ou enxame por uma cena."
+    },
+    {
+      "name": "Eclipse Pessoal",
+      "rank": 3,
+      "school": "Sombra",
+      "cost": 14,
+      "description": "Trevas vivas ao seu redor: inimigos amedrontados, você invisível nelas. Saída: Força ou Agilidade contra 13 no fim do turno do alvo."
+    },
+    {
+      "name": "Esfera de Gelo",
+      "rank": 3,
+      "school": "Gelo/Água",
+      "cost": 15,
+      "description": "Explosão de gelo: 3d8 em área e chão escorregadio."
+    },
+    {
+      "name": "Exército de Ossos",
+      "rank": 3,
+      "school": "Sombra",
+      "cost": 15,
+      "description": "Ergue até 3 servos de ossos que lutam por você. Cada servo usa a ficha de invocação de Rank 2 (Vida 18, Defesa 12, ataque +3, dano 1d8+2) e conta no teto de corpos."
+    },
+    {
+      "name": "Fera de Aura",
+      "rank": 3,
+      "school": "Aura",
+      "cost": 14,
+      "description": "O companheiro ganha corpo de aura: +10 Vida temporária e +1d8 de dano elemental."
+    },
+    {
+      "name": "Flecha que Procura",
+      "rank": 3,
+      "school": "Aura",
+      "cost": 14,
+      "description": "A flecha curva atrás de cobertura leve e procura o alvo marcado: 3d8 de Aura."
+    },
+    {
+      "name": "Forma de Besta Menor",
+      "rank": 3,
+      "school": "Natureza",
+      "cost": 14,
+      "description": "Vire um animal pequeno conhecido: gato, corvo, lontra, raposa."
+    },
+    {
+      "name": "Forma de Fera",
+      "rank": 3,
+      "school": "Natureza",
+      "cost": 14,
+      "description": "Vire um animal comum: lobo, águia, urso pequeno."
+    },
+    {
+      "name": "Medo de Todos",
+      "rank": 3,
+      "school": "Sombra",
+      "cost": 14,
+      "description": "Inimigos perto fogem de medo se falharem em Espírito. Controle em área: sobretaxa de metade do custo base (+7; custo total 21). Saída: Espírito contra 13 no fim do turno."
+    },
+    {
+      "name": "Mente Aberta",
+      "rank": 3,
+      "school": "Mente",
+      "cost": 14,
+      "description": "Leia pensamentos superficiais e detecte mentiras."
+    },
+    {
+      "name": "Muralha Improvisada",
+      "rank": 3,
+      "school": "Terra",
+      "cost": 14,
+      "description": "Ergue defesa de campo com o que houver: +2 Defesa ao grupo numa posição."
+    },
+    {
+      "name": "Ninguém Cai",
+      "rank": 3,
+      "school": "Luz",
+      "cost": 14,
+      "description": "Aliados perto recuperam 3d6 de Vida e removem medo ou atordoamento."
+    },
+    {
+      "name": "Olho Distante",
+      "rank": 3,
+      "school": "Mente",
+      "cost": 13,
+      "description": "Veja e ouça um lugar conhecido, como se estivesse lá."
+    },
+    {
+      "name": "Palavra que Levanta",
+      "rank": 3,
+      "school": "Luz",
+      "cost": 14,
+      "description": "Um aliado caído levanta com 3d6+Espírito de Vida e sem medo."
+    },
+    {
+      "name": "Palco de Luz",
+      "rank": 3,
+      "school": "Luz",
+      "cost": 14,
+      "description": "Luz de palco revela o que você quer e esconde o resto: vantagem social e contra furtividade."
+    },
+    {
+      "name": "Passo Longo",
+      "rank": 3,
+      "school": "Mente",
+      "cost": 15,
+      "description": "Teleporte curto para lugar que você conhece."
+    },
+    {
+      "name": "Portão que Protege",
+      "rank": 3,
+      "school": "Aura",
+      "cost": 14,
+      "description": "Um portão de aura cobre você e aliados perto: +3 Defesa contra ataques à distância."
+    },
+    {
+      "name": "Reforçar o Selo",
+      "rank": 3,
+      "school": "Luz",
+      "cost": 14,
+      "description": "Fecha uma abertura menor ou atrasa uma maior por uma cena, com testemunha."
+    },
+    {
+      "name": "Rio que Sobe",
+      "rank": 3,
+      "school": "Gelo/Água",
+      "cost": 15,
+      "description": "Inunde uma área ou congele um trecho de rio/mar."
+    },
+    {
+      "name": "Sonho Dirigido",
+      "rank": 3,
+      "school": "Mente",
+      "cost": 14,
+      "description": "Entre no sonho de quem dorme perto e converse, avise ou assuste. Saída: Espírito contra 13 no fim do turno do alvo."
+    },
+    {
+      "name": "Terremoto Menor",
+      "rank": 3,
+      "school": "Terra",
+      "cost": 14,
+      "description": "Chão racha: área inteira cai, estruturas sofrem dano."
+    },
+    {
+      "name": "Voz da Maré",
+      "rank": 3,
+      "school": "Gelo/Água",
+      "cost": 14,
+      "description": "A maré traz recado, objeto perdido ou aviso de tempestade."
+    },
+    {
+      "name": "Voz da Pedra",
+      "rank": 3,
+      "school": "Terra",
+      "cost": 14,
+      "description": "Pergunte a uma construção onde ela é fraca, oca ou foi mexida."
+    },
+    {
+      "name": "Véu do Carrasco",
+      "rank": 3,
+      "school": "Sombra",
+      "cost": 14,
+      "description": "O medo veste você: inimigos fracos hesitam em te atacar primeiro. Saída: Força ou Agilidade contra 13 no fim do turno do alvo."
+    },
+    {
+      "name": "Aura de Grupo",
+      "rank": 4,
+      "school": "Aura",
+      "cost": 20,
+      "description": "Ligue as auras do grupo: +2 Defesa ao grupo por uma cena (concentração; não empilha com outro bônus de Defesa de magia)."
+    },
+    {
+      "name": "Avatar de Aura",
+      "rank": 4,
+      "school": "Aura",
+      "cost": 18,
+      "description": "Aura gigante ao redor do corpo: força e presença divinas menores."
+    },
+    {
+      "name": "Chuva de Brasas",
+      "rank": 4,
+      "school": "Fogo",
+      "cost": 20,
+      "description": "Brasas caem numa área perto: 3d6 de Fogo e fogo em material seco."
+    },
+    {
+      "name": "Chuva de Estrelas",
+      "rank": 4,
+      "school": "Aura",
+      "cost": 20,
+      "description": "Quatro flechas arcanas caem como estrelas: 2d6 de Aura em até 4 alvos visíveis."
+    },
+    {
+      "name": "Chuva de Fogo",
+      "rank": 4,
+      "school": "Fogo",
+      "cost": 22,
+      "description": "Fogo cai numa área grande: 3d8 por rodada, por 2 rodadas (concentração)."
+    },
+    {
+      "name": "Corpo Novo",
+      "rank": 4,
+      "school": "Luz",
+      "cost": 20,
+      "description": "Cura até 38 de Vida e remove veneno e doença."
+    },
+    {
+      "name": "Corpo de Pedra",
+      "rank": 4,
+      "school": "Terra",
+      "cost": 19,
+      "description": "Pele de pedra viva: reduz 4 de dano de cada golpe e anda devagar, por uma cena (concentração; não empilha com armadura)."
+    },
+    {
+      "name": "Círculo de Vigília",
+      "rank": 4,
+      "school": "Luz",
+      "cost": 20,
+      "description": "Um círculo de luz guarda o descanso: sombras e pesadelos não entram."
+    },
+    {
+      "name": "Dança dos Dois Espelhos",
+      "rank": 4,
+      "school": "Mente",
+      "cost": 20,
+      "description": "Duas imagens suas duelam com você; inimigos erram o alvo real metade das vezes."
+    },
+    {
+      "name": "Escudo de Todos",
+      "rank": 4,
+      "school": "Aura",
+      "cost": 18,
+      "description": "Bolha de aura protege o grupo: +3 Defesa."
+    },
+    {
+      "name": "Estrada Segura",
+      "rank": 4,
+      "school": "Luz",
+      "cost": 20,
+      "description": "A estrada sob sua guarda fica segura: vantagem contra emboscada, medo e Corrupção em viagem."
+    },
+    {
+      "name": "Estrada que Abre",
+      "rank": 4,
+      "school": "Terra",
+      "cost": 20,
+      "description": "O terreno abre caminho: atalho, rampa ou passagem em entulho e mata fechada."
+    },
+    {
+      "name": "Forno de Guerra",
+      "rank": 4,
+      "school": "Fogo",
+      "cost": 20,
+      "description": "Forno portátil de batalha: reforja arma, funde metal e causa 4d6 de Fogo em área perto."
+    },
+    {
+      "name": "Jardim de Guerra",
+      "rank": 4,
+      "school": "Natureza",
+      "cost": 20,
+      "description": "Espinhos, cipós e flores de veneno defendem uma posição do grupo."
+    },
+    {
+      "name": "Milagre da Raiz",
+      "rank": 4,
+      "school": "Natureza",
+      "cost": 18,
+      "description": "Cura ferimento grave, doença ou maldição menor; purifica 1 Corrupção (conta no teto de 1 por semana do alvo)."
+    },
+    {
+      "name": "Muralha de Gelo",
+      "rank": 4,
+      "school": "Gelo/Água",
+      "cost": 19,
+      "description": "Parede de gelo grosso bloqueia caminho e ataques."
+    },
+    {
+      "name": "Ninguém Vê o Grupo",
+      "rank": 4,
+      "school": "Mente",
+      "cost": 20,
+      "description": "Grupo invisível enquanto andar devagar e calado. Saída: Espírito contra 14 no fim do turno do alvo."
+    },
+    {
+      "name": "Noite sem Lua",
+      "rank": 4,
+      "school": "Sombra",
+      "cost": 20,
+      "description": "Escuridão total numa área grande; só você e os seus enxergam."
+    },
+    {
+      "name": "Porta para Longe",
+      "rank": 4,
+      "school": "Mente",
+      "cost": 21,
+      "description": "Teleporte com o grupo para cidade conhecida."
+    },
+    {
+      "name": "Rio em Pé",
+      "rank": 4,
+      "school": "Gelo/Água",
+      "cost": 20,
+      "description": "Muralha de água segura rio, mar ou exército."
+    },
+    {
+      "name": "Sentença do Exílio",
+      "rank": 4,
+      "school": "Luz",
+      "cost": 20,
+      "description": "Expulsa um demônio menor ou causa 4d8 de Luz a um maior e quebra seu disfarce."
+    },
+    {
+      "name": "Servo Maior",
+      "rank": 4,
+      "school": "Sombra",
+      "cost": 21,
+      "description": "Ergue um morto forte que obedece por um dia. Ficha de invocação de Rank 4: Vida 36, Defesa 14, ataque +5, dano 2d8+3. Conta no teto de corpos."
+    },
+    {
+      "name": "Tempestade Chamado",
+      "rank": 4,
+      "school": "Terra",
+      "cost": 21,
+      "description": "Chuva, vento e raios castigam uma área grande."
+    },
+    {
+      "name": "Troca de Sombras",
+      "rank": 4,
+      "school": "Sombra",
+      "cost": 20,
+      "description": "Troque de lugar com sua sombra projetada ou com um aliado na penumbra."
+    },
+    {
+      "name": "Verdade no Olhar",
+      "rank": 4,
+      "school": "Mente",
+      "cost": 20,
+      "description": "Perceba mentira dita olhando nos seus olhos; a verdade completa ainda se esconde."
+    },
+    {
+      "name": "Voo de Verdade",
+      "rank": 4,
+      "school": "Terra",
+      "cost": 18,
+      "description": "Voe rápido o dia todo, levando uma pessoa."
+    },
+    {
+      "name": "Voz do Destino",
+      "rank": 4,
+      "school": "Mente",
+      "cost": 19,
+      "description": "Uma pergunta ao destino, resposta verdadeira e enigmática."
+    },
+    {
+      "name": "Voz que Manda",
+      "rank": 4,
+      "school": "Mente",
+      "cost": 20,
+      "description": "Alvo obedece uma ordem difícil se falhar em Espírito. Saída: Espírito contra 14 no fim do turno do alvo."
+    },
+    {
+      "name": "Caminho sobre o Mar",
+      "rank": 5,
+      "school": "Gelo/Água",
+      "cost": 27,
+      "description": "Ande sobre a água com o grupo enquanto mantiver o passo e a calma."
+    },
+    {
+      "name": "Campo de Cura",
+      "rank": 5,
+      "school": "Natureza",
+      "cost": 27,
+      "description": "O chão vira hospital de campanha: aliados no campo recuperam 1d6 por rodada."
+    },
+    {
+      "name": "Chão que Abre",
+      "rank": 5,
+      "school": "Terra",
+      "cost": 26,
+      "description": "Terremoto forte: fendas engolem rua e muralha."
+    },
+    {
+      "name": "Cidade que Sonha Comigo",
+      "rank": 5,
+      "school": "Mente",
+      "cost": 27,
+      "description": "Semeie um sonho igual numa rua ou aldeia: rumor, aviso ou esperança."
+    },
+    {
+      "name": "Coração de Cinza",
+      "rank": 5,
+      "school": "Sombra",
+      "cost": 27,
+      "description": "Esfrie emoções de um alvo: imune a medo e fúria, mas frio com aliados; Corrupção +1."
+    },
+    {
+      "name": "Corpo de Aura",
+      "rank": 5,
+      "school": "Aura",
+      "cost": 27,
+      "description": "O corpo vira aura sólida: atravesse grade, água e fogo comum sem dano."
+    },
+    {
+      "name": "Exército de Ossos Maior",
+      "rank": 5,
+      "school": "Sombra",
+      "cost": 26,
+      "description": "Ergue uma tropa de mortos por um dia. Cada servo usa a ficha de invocação de Rank 3 (Vida 26, Defesa 13, ataque +4, dano 2d6+2) e conta no teto de corpos."
+    },
+    {
+      "name": "Forma de Dragão",
+      "rank": 5,
+      "school": "Natureza",
+      "cost": 28,
+      "description": "Vire um dragão jovem: voo, garras e sopro."
+    },
+    {
+      "name": "Fortaleza de Ferro",
+      "rank": 5,
+      "school": "Terra",
+      "cost": 27,
+      "description": "Monta uma fortaleza de campo com portão, torre e armadilhas em minutos, com materiais."
+    },
+    {
+      "name": "Fênix Breve",
+      "rank": 5,
+      "school": "Fogo",
+      "cost": 27,
+      "description": "Ao cair, exploda em chamas e levante com metade da Vida, uma vez por dia."
+    },
+    {
+      "name": "Grande Companheiro",
+      "rank": 5,
+      "school": "Natureza",
+      "cost": 27,
+      "description": "Invoca uma besta grande do pacto (urso, cervo-rei, serpente) que luta ao seu lado. Ficha de invocação de Rank 5: Vida 48, Defesa 15, ataque +6, dano 3d8+3. Conta no teto de corpos."
+    },
+    {
+      "name": "Mar que Sobe",
+      "rank": 5,
+      "school": "Gelo/Água",
+      "cost": 27,
+      "description": "Onda gigante avança sobre costa ou exército."
+    },
+    {
+      "name": "Mente de Todos",
+      "rank": 5,
+      "school": "Mente",
+      "cost": 25,
+      "description": "Leia e fale com todas as mentes perto de você."
+    },
+    {
+      "name": "Multidão Impossível",
+      "rank": 5,
+      "school": "Mente",
+      "cost": 27,
+      "description": "Uma multidão ilusória enche o lugar: esconde o grupo, confunde guardas ou simula um exército."
+    },
+    {
+      "name": "Nuvem da Morte",
+      "rank": 5,
+      "school": "Sombra",
+      "cost": 27,
+      "description": "Nuvem negra mata planta, bicho e gente fraca."
+    },
+    {
+      "name": "Pedido ao Mundo",
+      "rank": 5,
+      "school": "Aura",
+      "cost": 30,
+      "description": "Um pedido pequeno e claro se realiza — com preço."
+    },
+    {
+      "name": "Pedras do Céu",
+      "rank": 5,
+      "school": "Terra",
+      "cost": 27,
+      "description": "Meteoros caem: 5d8 numa área grande."
+    },
+    {
+      "name": "Pele de Montanha",
+      "rank": 5,
+      "school": "Terra",
+      "cost": 27,
+      "description": "Pele de pedra viva: +3 Defesa e resistência a queda e esmagamento."
+    },
+    {
+      "name": "Porta Fechada",
+      "rank": 5,
+      "school": "Terra",
+      "cost": 27,
+      "description": "Sela uma passagem contra o Inferno por um dia; abrir à força pede ritual e preço."
+    },
+    {
+      "name": "Portão Entreaberto",
+      "rank": 5,
+      "school": "Sombra",
+      "cost": 28,
+      "description": "Abra uma fresta para o plano dos exilados — e negocie com o que olhar de volta."
+    },
+    {
+      "name": "Presença do Guardião",
+      "rank": 5,
+      "school": "Luz",
+      "cost": 30,
+      "description": "Seu Deus Guardião se manifesta através de você por instantes (Pacto Lv 9–10)."
+    },
+    {
+      "name": "Primavera de Yggdrasil",
+      "rank": 5,
+      "school": "Natureza",
+      "cost": 26,
+      "description": "Terra morta floresce; mortos recentes em paz podem voltar."
+    },
+    {
+      "name": "Rio que Lembra",
+      "rank": 5,
+      "school": "Natureza",
+      "cost": 27,
+      "description": "O rio mostra o que viu: reveja uma cena passada nas margens, sem som."
+    },
+    {
+      "name": "Runa de Montanha",
+      "rank": 5,
+      "school": "Terra",
+      "cost": 27,
+      "description": "Runa maior em pedra ou portão: fecha passagem, sustenta teto ou guarda um tesouro."
+    },
+    {
+      "name": "Sol Pequeno",
+      "rank": 5,
+      "school": "Fogo",
+      "cost": 28,
+      "description": "Um sol pequeno queima e ilumina como meio-dia."
+    },
+    {
+      "name": "Sol na Palma",
+      "rank": 5,
+      "school": "Luz",
+      "cost": 27,
+      "description": "Um sol pequeno cega inimigos perto e causa 4d6 de Luz em sombras."
+    },
+    {
+      "name": "Tempo Parado",
+      "rank": 5,
+      "school": "Aura",
+      "cost": 29,
+      "description": "O tempo para para todos, menos você, por instantes."
+    },
+    {
+      "name": "Voltar da Morte",
+      "rank": 5,
+      "school": "Luz",
+      "cost": 28,
+      "description": "Morto recente volta à vida, fraco e confuso."
+    },
+    {
+      "name": "Árvore que Anda Comigo",
+      "rank": 5,
+      "school": "Natureza",
+      "cost": 27,
+      "description": "Uma árvore grande anda com você, carrega peso e luta como guardiã."
+    },
+    {
+      "name": "Abrir o Céu",
+      "rank": 6,
+      "school": "Terra",
+      "cost": 36,
+      "description": "Muda o tempo de uma região por um dia inteiro."
+    },
+    {
+      "name": "Acordar a Montanha",
+      "rank": 6,
+      "school": "Terra",
+      "cost": 38,
+      "description": "A montanha treme, cospe pedra e fecha passagens."
+    },
+    {
+      "name": "Aura que Cura o Lugar",
+      "rank": 6,
+      "school": "Aura",
+      "cost": 36,
+      "description": "Sua aura limpa Corrupção menor de um lugar e acalma espíritos."
+    },
+    {
+      "name": "Cidade de Gelo",
+      "rank": 6,
+      "school": "Gelo/Água",
+      "cost": 36,
+      "description": "Congela porto, lago ou bairro inteiro em gelo."
+    },
+    {
+      "name": "Corpo de Aura Pura",
+      "rank": 6,
+      "school": "Aura",
+      "cost": 33,
+      "description": "Seu corpo vira aura viva: quase nada te fere."
+    },
+    {
+      "name": "Cura da Terra Ferida",
+      "rank": 6,
+      "school": "Natureza",
+      "cost": 34,
+      "description": "Terra envenenada e morta volta a dar vida."
+    },
+    {
+      "name": "Exército de Vultos",
+      "rank": 6,
+      "school": "Sombra",
+      "cost": 36,
+      "description": "Vultos lutam como soldados fracos e somem ao primeiro golpe de luz; Corrupção +1."
+    },
+    {
+      "name": "Flecha do Horizonte",
+      "rank": 6,
+      "school": "Aura",
+      "cost": 36,
+      "description": "Um tiro além do alcance comum, guiado pelo pacto: 8d8+Espírito e atravessa muralha fraca."
+    },
+    {
+      "name": "Floresta que Anda",
+      "rank": 6,
+      "school": "Natureza",
+      "cost": 35,
+      "description": "Árvores andam e lutam como um exército verde."
+    },
+    {
+      "name": "Fogo que Não Apaga",
+      "rank": 6,
+      "school": "Fogo",
+      "cost": 35,
+      "description": "Chama mágica que água e vento não apagam."
+    },
+    {
+      "name": "Forja do Mundo",
+      "rank": 6,
+      "school": "Fogo",
+      "cost": 36,
+      "description": "Uma forja lendária temporária: crie ou reforce item maior com materiais."
+    },
+    {
+      "name": "Mente Presa",
+      "rank": 6,
+      "school": "Mente",
+      "cost": 34,
+      "description": "Prende uma mente num sonho do qual ela não acorda. Saída: Espírito contra 16 no fim do turno do alvo."
+    },
+    {
+      "name": "Mente de Colmeia",
+      "rank": 6,
+      "school": "Mente",
+      "cost": 36,
+      "description": "O grupo pensa junto: comunicação silenciosa e vantagem em planos combinados."
+    },
+    {
+      "name": "Milagre da Aldeia",
+      "rank": 6,
+      "school": "Luz",
+      "cost": 36,
+      "description": "Cure doença comum, purifique água e abençoe colheita de uma aldeia."
+    },
+    {
+      "name": "Mudar o Rio",
+      "rank": 6,
+      "school": "Gelo/Água",
+      "cost": 34,
+      "description": "Desvia um rio de verdade, para sempre."
+    },
+    {
+      "name": "Muralha do Amanhecer",
+      "rank": 6,
+      "school": "Luz",
+      "cost": 36,
+      "description": "Muralha de luz de amanhecer fecha uma passagem inteira; sombras e demônios não a cruzam."
+    },
+    {
+      "name": "Noite que Não Acaba",
+      "rank": 6,
+      "school": "Sombra",
+      "cost": 37,
+      "description": "Escuridão cobre uma região por um dia inteiro."
+    },
+    {
+      "name": "Porta para Outro Mundo",
+      "rank": 6,
+      "school": "Sombra",
+      "cost": 40,
+      "description": "Porta aberta para o plano dos exilados, ida e volta."
+    },
+    {
+      "name": "Primavera Fora de Época",
+      "rank": 6,
+      "school": "Natureza",
+      "cost": 36,
+      "description": "Faça florescer e frutificar uma região fora da estação, com custo ao solo."
+    },
+    {
+      "name": "Sol contra o Inferno",
+      "rank": 6,
+      "school": "Fogo",
+      "cost": 36,
+      "description": "Um sol pequeno sobre o campo: demônios e sombras têm desvantagem e sofrem 2d6 por rodada."
+    },
+    {
+      "name": "Tempestade Chamada",
+      "rank": 6,
+      "school": "Gelo/Água",
+      "cost": 36,
+      "description": "Chame tempestade de mar ou montanha: vento, chuva e raios sobre uma área."
+    },
+    {
+      "name": "Terremoto Dirigido",
+      "rank": 6,
+      "school": "Terra",
+      "cost": 36,
+      "description": "Trema só onde você mandar: derrube fileiras, rache muralha fraca, poupe aliados."
+    },
+    {
+      "name": "Voltar da Morte Antiga",
+      "rank": 6,
+      "school": "Luz",
+      "cost": 39,
+      "description": "Morto de anos volta, se a alma aceitar."
+    },
+    {
+      "name": "Apagar um Dia da Memória",
+      "rank": 7,
+      "school": "Mente",
+      "cost": 47,
+      "description": "Apague um dia da memória de um alvo; o vazio deixa marca social e moral."
+    },
+    {
+      "name": "Aura de Lenda",
+      "rank": 7,
+      "school": "Aura",
+      "cost": 44,
+      "description": "Sua aura vira lenda visível: exércitos hesitam."
+    },
+    {
+      "name": "Cidade Dormindo",
+      "rank": 7,
+      "school": "Mente",
+      "cost": 47,
+      "description": "Uma cidade inteira dorme e sonha o mesmo sonho. Contra personagem de mesa atingido: Espírito contra 17 no fim do turno para acordar. Multidão não rola saída por turno."
+    },
+    {
+      "name": "Cidade de Pedra Viva",
+      "rank": 7,
+      "school": "Terra",
+      "cost": 47,
+      "description": "Erga abrigos, muros e pontes de pedra para um acampamento ou aldeia."
+    },
+    {
+      "name": "Dragão Chamado",
+      "rank": 7,
+      "school": "Natureza",
+      "cost": 50,
+      "description": "Um dragão adulto vem negociar — ou lutar. Negociação ou luta de escala narrativa, não servo comum; se lutar em mesa sob seu comando direto, use a ficha de invocação R7+ e o teto de corpos."
+    },
+    {
+      "name": "Exército da Floresta",
+      "rank": 7,
+      "school": "Natureza",
+      "cost": 46,
+      "description": "Feras e árvores de uma floresta lutam por você. Exército narrativo; corpos sob comando direto usam a ficha de invocação R7+ e contam no teto de corpos."
+    },
+    {
+      "name": "Fechar o Inferno",
+      "rank": 7,
+      "school": "Luz",
+      "cost": 47,
+      "description": "Sela uma fenda ativa por um dia ou expulsa a entidade que a atravessa; Corrupção +1."
+    },
+    {
+      "name": "Floresta dos Mortos Bons",
+      "rank": 7,
+      "school": "Luz",
+      "cost": 47,
+      "description": "Ancestrais guardam uma floresta ou aldeia por um dia: nenhum mal entra sem ser anunciado."
+    },
+    {
+      "name": "Luz que Cura a Cidade",
+      "rank": 7,
+      "school": "Luz",
+      "cost": 48,
+      "description": "Luz sagrada cura doentes de um bairro inteiro. Em mesa: um aliado cura 38; o bairro cura doença e ferimento comum, sem número."
+    },
+    {
+      "name": "Mar em Pé",
+      "rank": 7,
+      "school": "Gelo/Água",
+      "cost": 48,
+      "description": "O mar se levanta como muralha e guarda a costa."
+    },
+    {
+      "name": "Mar que Obedece",
+      "rank": 7,
+      "school": "Gelo/Água",
+      "cost": 47,
+      "description": "O mar abre passagem, empurra navios ou guarda uma costa por uma cena."
+    },
+    {
+      "name": "Montanha que Anda",
+      "rank": 7,
+      "school": "Terra",
+      "cost": 51,
+      "description": "Um gigante de pedra do tamanho de uma colina obedece. Escala narrativa; se lutar em mesa sob seu comando direto, use a ficha de invocação R7+ e o teto de corpos."
+    },
+    {
+      "name": "Mortos que Marcham",
+      "rank": 7,
+      "school": "Sombra",
+      "cost": 49,
+      "description": "Um campo de batalha inteiro se levanta e marcha. Exército narrativo; corpos sob comando direto usam a ficha de invocação R7+ e contam no teto de corpos."
+    },
+    {
+      "name": "Noite que Anda",
+      "rank": 7,
+      "school": "Sombra",
+      "cost": 47,
+      "description": "Uma noite pessoal anda com o grupo: invisíveis a olhos comuns fora de combate."
+    },
+    {
+      "name": "Nome Verdadeiro",
+      "rank": 7,
+      "school": "Mente",
+      "cost": 45,
+      "description": "Descobre o nome verdadeiro de um ser — poder sobre ele."
+    },
+    {
+      "name": "Portão de Luz",
+      "rank": 7,
+      "school": "Luz",
+      "cost": 47,
+      "description": "Abra um portão de luz entre dois lugares sagrados conhecidos."
+    },
+    {
+      "name": "Presença de Lenda",
+      "rank": 7,
+      "school": "Aura",
+      "cost": 47,
+      "description": "Quem te vê sabe que uma lenda chegou: multidões param, exércitos hesitam."
+    },
+    {
+      "name": "Rei das Bestas",
+      "rank": 7,
+      "school": "Natureza",
+      "cost": 47,
+      "description": "As bestas da região reconhecem seu chamado: param de atacar, abrem caminho ou caçam seu alvo."
+    },
+    {
+      "name": "Rio de Lava",
+      "rank": 7,
+      "school": "Fogo",
+      "cost": 47,
+      "description": "Abra um rio de lava curto que muda o campo de batalha. Em mesa: 48 de dano (8d8+9+Espírito) num alvo, ou 29 em cada alvo em área; contra estrutura, 480."
+    },
+    {
+      "name": "Rio de Volta",
+      "rank": 7,
+      "school": "Natureza",
+      "cost": 47,
+      "description": "Faça um rio voltar ao leito antigo ou correr contra a corrente por uma cena."
+    },
+    {
+      "name": "Tempo Lento",
+      "rank": 7,
+      "school": "Aura",
+      "cost": 46,
+      "description": "O tempo anda devagar para todos, menos seu grupo."
+    },
+    {
+      "name": "Vulcão Chamado",
+      "rank": 7,
+      "school": "Fogo",
+      "cost": 50,
+      "description": "A terra abre e cospe lava onde você mandar. Em mesa: 48 de dano (8d8+9+Espírito) num alvo, ou 29 em cada alvo em área; contra estrutura, 480."
+    },
+    {
+      "name": "Almas Chamadas",
+      "rank": 8,
+      "school": "Sombra",
+      "cost": 63,
+      "description": "Todas as almas de um lugar respondem a você."
+    },
+    {
+      "name": "Amanhecer dos Feridos",
+      "rank": 8,
+      "school": "Luz",
+      "cost": 62,
+      "description": "Um amanhecer de cura sobre o campo: todos os aliados visíveis voltam a lutar. Em mesa: cada aliado visível cura 29 (área: 60% da cura-alvo de Rank 8) e volta a lutar."
+    },
+    {
+      "name": "Apagar uma Montanha",
+      "rank": 8,
+      "school": "Terra",
+      "cost": 64,
+      "description": "Uma montanha some do mapa, com estrondo de mundo. Em mesa: 60 de dano (8d8+21+Espírito) num alvo, ou 36 em cada alvo em área; contra estrutura, 600."
+    },
+    {
+      "name": "Aura do Portão",
+      "rank": 8,
+      "school": "Aura",
+      "cost": 62,
+      "description": "Sua aura vira um portão guardado: só passa quem você deixar."
+    },
+    {
+      "name": "Cidade de Véus",
+      "rank": 8,
+      "school": "Mente",
+      "cost": 62,
+      "description": "Uma cidade inteira vê a cena que você teceu por um dia; desfazer pede verdade pública."
+    },
+    {
+      "name": "Conselho dos Reis Mortos",
+      "rank": 8,
+      "school": "Mente",
+      "cost": 62,
+      "description": "Reis e mestres mortos aconselham com a sabedoria e os vícios que tinham."
+    },
+    {
+      "name": "Corpo que Não Morre",
+      "rank": 8,
+      "school": "Aura",
+      "cost": 57,
+      "description": "Por um dia, nada consegue te matar de verdade."
+    },
+    {
+      "name": "Devorar a Luz",
+      "rank": 8,
+      "school": "Sombra",
+      "cost": 62,
+      "description": "Apague a luz de um lugar inteiro por um dia; só fogo de pacto e Luz forte resistem."
+    },
+    {
+      "name": "Dia que Não Acaba",
+      "rank": 8,
+      "school": "Luz",
+      "cost": 62,
+      "description": "Segure o amanhecer sobre um lugar: a noite e a Corrupção recuam por um dia."
+    },
+    {
+      "name": "Escrita do Mundo",
+      "rank": 8,
+      "school": "Mente",
+      "cost": 62,
+      "description": "Escreve uma lei pequena no lugar: quem entra aceita uma regra clara, com preço e saída."
+    },
+    {
+      "name": "Floresta Mãe",
+      "rank": 8,
+      "school": "Natureza",
+      "cost": 62,
+      "description": "A floresta inteira protege quem você nomear e expulsa quem você banir."
+    },
+    {
+      "name": "Inverno numa Cidade",
+      "rank": 8,
+      "school": "Gelo/Água",
+      "cost": 62,
+      "description": "Inverno fechado sobre uma cidade: ruas param, exércitos congelam no lugar. Em mesa: 60 de dano (8d8+21+Espírito) num alvo, ou 36 em cada alvo em área; personagem de mesa preso no frio rola Espírito contra 18 no fim do turno para agir livre."
+    },
+    {
+      "name": "Mar que Engole",
+      "rank": 8,
+      "school": "Gelo/Água",
+      "cost": 62,
+      "description": "O mar avança e toma terra, porto e exército. Em mesa: 60 de dano (8d8+21+Espírito) num alvo, ou 36 em cada alvo em área; contra estrutura, 600. Contra tropa, cada 10 de dano-alvo tira 10% de combate."
+    },
+    {
+      "name": "Mente do Mundo",
+      "rank": 8,
+      "school": "Mente",
+      "cost": 59,
+      "description": "Ouça os pensamentos de uma cidade inteira de uma vez."
+    },
+    {
+      "name": "Milagre da Cidade",
+      "rank": 8,
+      "school": "Luz",
+      "cost": 61,
+      "description": "Mortos recentes de uma praça inteira voltam à vida."
+    },
+    {
+      "name": "Montanha que se Move",
+      "rank": 8,
+      "school": "Terra",
+      "cost": 62,
+      "description": "Desloque uma encosta: feche vale, desvie exército, enterre uma estrada."
+    },
+    {
+      "name": "Porta para Qualquer Lugar",
+      "rank": 8,
+      "school": "Aura",
+      "cost": 58,
+      "description": "Porta aberta para qualquer lugar que você já viu."
+    },
+    {
+      "name": "Sol de Guerra",
+      "rank": 8,
+      "school": "Fogo",
+      "cost": 62,
+      "description": "Um sol de guerra sobre o exército inimigo: calor, cegueira e 4d6 por rodada em área de exército, por uma cena (concentração). Contra um alvo único de mesa, use a expressão de Rank 8: 8d8+21+Espírito."
+    },
+    {
+      "name": "Sol que Cai",
+      "rank": 8,
+      "school": "Fogo",
+      "cost": 66,
+      "description": "Fogo do céu apaga uma fortaleza inteira. Contra criatura de mesa: 60 de dano (8d8+21+Espírito); contra estrutura, 600 — uma fortaleza (500) cai."
+    },
+    {
+      "name": "Vida de Novo",
+      "rank": 8,
+      "school": "Natureza",
+      "cost": 60,
+      "description": "Deserto vira floresta; terra morta floresce de vez."
+    },
+    {
+      "name": "Rank 9 pede ritual longo, feito de pacto ou mestre** que ensine e autorize — ter Mana não basta.\n\n**Apagar um Vulcão",
+      "rank": 9,
+      "school": "Fogo",
+      "cost": 82,
+      "description": "Apague ou acorde um vulcão, com preço pago à terra e aos espíritos."
+    },
+    {
+      "name": "Desfazer o Mar",
+      "rank": 9,
+      "school": "Gelo/Água",
+      "cost": 82,
+      "description": "Afaste o mar de um ponto e revele o fundo, ruínas e o que foi afogado."
+    },
+    {
+      "name": "Deus que Escuta",
+      "rank": 9,
+      "school": "Luz",
+      "cost": 82,
+      "description": "Seu Deus Guardião responde e age por instantes (Pacto Lv 9+)."
+    },
+    {
+      "name": "Extinção Desfeita",
+      "rank": 9,
+      "school": "Natureza",
+      "cost": 82,
+      "description": "Traga de volta uma espécie ou bosque extinto num lugar, devagar."
+    },
+    {
+      "name": "Fogo do Fim",
+      "rank": 9,
+      "school": "Fogo",
+      "cost": 88,
+      "description": "Fogo que queima até pedra, gelo e magia. Em mesa: 75 de dano (8d8+36+Espírito) num alvo, ou 45 em cada alvo em área; contra estrutura, 750."
+    },
+    {
+      "name": "Mortos de um Reino",
+      "rank": 9,
+      "school": "Sombra",
+      "cost": 87,
+      "description": "Os mortos de um reino se levantam sob sua voz. Exército narrativo; corpos sob comando direto usam a ficha de invocação R7+ e contam no teto de corpos."
+    },
+    {
+      "name": "Mudar a História Pequena",
+      "rank": 9,
+      "school": "Mente",
+      "cost": 80,
+      "description": "Um fato pequeno do passado muda — e o presente junto."
+    },
+    {
+      "name": "Mudar uma Lembrança do Mundo",
+      "rank": 9,
+      "school": "Mente",
+      "cost": 82,
+      "description": "Mude como um fato pequeno é lembrado por todos que o viveram."
+    },
+    {
+      "name": "Mundo Sem Estrada",
+      "rank": 9,
+      "school": "Terra",
+      "cost": 82,
+      "description": "Apague caminhos de uma região: só quem conhece a terra acha passagem."
+    },
+    {
+      "name": "Mundo de Gelo",
+      "rank": 9,
+      "school": "Gelo/Água",
+      "cost": 86,
+      "description": "Inverno mágico cobre um continente por uma estação. Escala de continente; em mesa: 75 de dano (8d8+36+Espírito) num alvo, ou 45 em cada alvo em área."
+    },
+    {
+      "name": "Nome que Ecoa",
+      "rank": 9,
+      "school": "Aura",
+      "cost": 82,
+      "description": "Seu nome ecoa nos quatro continentes: aliados sabem que você chamou."
+    },
+    {
+      "name": "Porta do Inferno Entreaberta",
+      "rank": 9,
+      "school": "Sombra",
+      "cost": 82,
+      "description": "Entreabra uma fenda controlada: algo responde do outro lado; Corrupção +2."
+    },
+    {
+      "name": "Ressurreição Maior",
+      "rank": 9,
+      "school": "Luz",
+      "cost": 82,
+      "description": "Traga de volta quem morreu há dias, com preço, testemunha e mudança."
+    },
+    {
+      "name": "Vida Criada",
+      "rank": 9,
+      "school": "Natureza",
+      "cost": 81,
+      "description": "Cria uma espécie nova de planta ou bicho, de verdade."
+    },
+    {
+      "name": "Voltar um Dia",
+      "rank": 9,
+      "school": "Aura",
+      "cost": 84,
+      "description": "O dia recomeça; só você lembra do que aconteceu."
+    },
+    {
+      "name": "Rank 10 pede ritual maior e um feito reconhecido**, além do custo e do Pacto 10. Trate como evento de campanha, não como botão: ritual longo, lugar de poder, preço claro e consequência que muda o mundo. Nem Kyōraku, governante de Lavender, usa Rank 10 à toa: quando ele age, os cinco portões tremem.\n\n**A Sombra de Kyōraku",
+      "rank": 10,
+      "school": "Sombra",
+      "cost": 110,
+      "description": "A sombra do governante cobre Lavender: todo conflito na Cidadela para e escuta."
+    },
+    {
+      "name": "A Verdade de Todos",
+      "rank": 10,
+      "school": "Mente",
+      "cost": 110,
+      "description": "Todos num lugar ouvem a verdade que mais temem, dita pela própria voz."
+    },
+    {
+      "name": "Apagar um Nome",
+      "rank": 10,
+      "school": "Sombra",
+      "cost": 112,
+      "description": "Um ser é esquecido pelo mundo inteiro, para sempre."
+    },
+    {
+      "name": "Aura de Kyōraku",
+      "rank": 10,
+      "school": "Aura",
+      "cost": 110,
+      "description": "Por uma cena, sua presença tem o peso da ordem de Lavender; preço lendário."
+    },
+    {
+      "name": "Deus na Terra",
+      "rank": 10,
+      "school": "Luz",
+      "cost": 118,
+      "description": "Manifestação quase completa do Deus Guardião (Pacto Lv 10)."
+    },
+    {
+      "name": "Nova Estrela",
+      "rank": 10,
+      "school": "Fogo",
+      "cost": 120,
+      "description": "Acende uma estrela nova no céu — todos os continentes veem."
+    },
+    {
+      "name": "O Oceano Primeiro",
+      "rank": 10,
+      "school": "Gelo/Água",
+      "cost": 110,
+      "description": "O oceano original cobre o campo: navios, exércitos e lendas são julgados. Em mesa: 95 de dano (8d8+56+Espírito) num alvo, ou 57 em cada alvo em área; contra estrutura, 950. Contra tropa, cada 10 de dano-alvo tira 10% de combate."
+    },
+    {
+      "name": "O Primeiro Amanhecer",
+      "rank": 10,
+      "school": "Luz",
+      "cost": 110,
+      "description": "O amanhecer original sobre o campo: toda sombra hostil é julgada e expulsa."
+    },
+    {
+      "name": "O Primeiro Fogo",
+      "rank": 10,
+      "school": "Fogo",
+      "cost": 110,
+      "description": "O primeiro fogo do mundo julga o campo: só fica de pé o que não deve queimar. Em mesa: 95 de dano (8d8+56+Espírito) num alvo, ou 57 em cada alvo em área; contra estrutura, 950."
+    },
+    {
+      "name": "Pedido Verdadeiro",
+      "rank": 10,
+      "school": "Aura",
+      "cost": 115,
+      "description": "O desejo absoluto: peça com palavras claras — o mundo cobra o preço."
+    },
+    {
+      "name": "Refazer o Continente",
+      "rank": 10,
+      "school": "Terra",
+      "cost": 110,
+      "description": "Mova costa, rio e montanha num ponto do mapa; evento de campanha."
+    },
+    {
+      "name": "Refazer um Lugar",
+      "rank": 10,
+      "school": "Terra",
+      "cost": 110,
+      "description": "Cidade, floresta ou costa refeita como você imaginar."
+    },
+    {
+      "name": "Yggdrasil Escuta",
+      "rank": 10,
+      "school": "Natureza",
+      "cost": 110,
+      "description": "A Árvore do Mundo responde: um caminho entre continentes se abre sob as raízes."
+    }
+  ],
+  "techniques": [
+    {
+      "name": "Corte Certo",
+      "family": "Espada longa",
+      "cost": "F1",
+      "description": "Ataque com +2 para acertar."
+    },
+    {
+      "name": "Guarda Alta",
+      "family": "Espada longa",
+      "cost": "F1",
+      "description": "+2 Defesa até sua próxima ação."
+    },
+    {
+      "name": "Corte em Arco",
+      "family": "Espada longa",
+      "cost": "F2",
+      "description": "Acerte dois inimigos lado a lado."
+    },
+    {
+      "name": "Corte de Guarda",
+      "family": "Espada longa",
+      "cost": "F1",
+      "description": "Ataque defendendo um aliado perto."
+    },
+    {
+      "name": "Lâmina de Aura",
+      "family": "Espada longa",
+      "cost": "M14",
+      "description": "Espada envolta em aura: +1d8 do elemento dela."
+    },
+    {
+      "name": "Estocada de Aura",
+      "family": "Espada longa",
+      "cost": "M19",
+      "description": "Estocada que atravessa escudo leve com aura."
+    },
+    {
+      "name": "Corte que Parte o Vento",
+      "family": "Espada longa",
+      "cost": "M26",
+      "description": "Onda cortante à distância: 3d8 em linha."
+    },
+    {
+      "name": "Corte dos Cinco Portões",
+      "family": "Espada longa",
+      "cost": "M47",
+      "description": "Cinco cortes em cinco direções, dano menor em cada."
+    },
+    {
+      "name": "Corte de Kyōraku",
+      "family": "Espada longa",
+      "cost": "M105",
+      "description": "Um corte que parte portão, muralha ou lenda — 1x/campanha."
+    },
+    {
+      "name": "Estocada Rápida",
+      "family": "Espada curta",
+      "cost": "F1",
+      "description": "Ataque rápido; se acertar, ande um passo."
+    },
+    {
+      "name": "Dois Cortes",
+      "family": "Espada curta",
+      "cost": "F2",
+      "description": "Dois ataques fracos no mesmo alvo."
+    },
+    {
+      "name": "Corte Baixo",
+      "family": "Espada curta",
+      "cost": "F2",
+      "description": "Alvo fica lento por uma rodada."
+    },
+    {
+      "name": "Corte de Fuga",
+      "family": "Espada curta",
+      "cost": "F1",
+      "description": "Corte e passo para fora do alcance."
+    },
+    {
+      "name": "Lâmina que Some",
+      "family": "Espada curta",
+      "cost": "M13",
+      "description": "Ataque vindo do nada: vantagem se não te viram."
+    },
+    {
+      "name": "Lâmina Dupla Breve",
+      "family": "Espada curta",
+      "cost": "F2",
+      "description": "Dois ataques leves no mesmo alvo."
+    },
+    {
+      "name": "Dança de Lâminas",
+      "family": "Espada curta",
+      "cost": "F3",
+      "description": "Ataque todos os inimigos ao redor, uma vez."
+    },
+    {
+      "name": "Corte que Não Sangra",
+      "family": "Espada curta",
+      "cost": "M35",
+      "description": "Corte preciso que desarma e marca, sem matar."
+    },
+    {
+      "name": "Mil Cortes",
+      "family": "Espada curta",
+      "cost": "M60",
+      "description": "Chuva de cortes num alvo: 6d8, ignora escudo."
+    },
+    {
+      "name": "Ponta Escondida",
+      "family": "Adaga",
+      "cost": "F1",
+      "description": "Saque e ataque na mesma ação."
+    },
+    {
+      "name": "Corte no Tendão",
+      "family": "Adaga",
+      "cost": "F1",
+      "description": "Alvo não corre por uma cena."
+    },
+    {
+      "name": "Ponta de Aviso",
+      "family": "Adaga",
+      "cost": "F1",
+      "description": "Ferimento leve que impõe respeito e abre negociação."
+    },
+    {
+      "name": "Arremesso Certo",
+      "family": "Adaga",
+      "cost": "F1",
+      "description": "Arremesse sem perder a adaga de vista: volta à mão."
+    },
+    {
+      "name": "Veneno na Lâmina",
+      "family": "Adaga",
+      "cost": "F2",
+      "description": "Próximo acerto envenena (Resistência evita)."
+    },
+    {
+      "name": "Golpe nas Costas",
+      "family": "Adaga",
+      "cost": "F2",
+      "description": "Alvo distraído: +3d6 de dano."
+    },
+    {
+      "name": "Adaga que Volta",
+      "family": "Adaga",
+      "cost": "M26",
+      "description": "Arremesse e a adaga volta à mão pela aura."
+    },
+    {
+      "name": "Corte da Garganta do Medo",
+      "family": "Adaga",
+      "cost": "F3",
+      "description": "Alvo marcado perde a voz e a coragem por uma cena."
+    },
+    {
+      "name": "Adaga do Silêncio",
+      "family": "Adaga",
+      "cost": "M44",
+      "description": "Acerto não faz som nem deixa o alvo gritar."
+    },
+    {
+      "name": "Machadada Pesada",
+      "family": "Machado",
+      "cost": "F1",
+      "description": "+1d6 de dano, mas você fica exposto."
+    },
+    {
+      "name": "Quebra-Escudo",
+      "family": "Machado",
+      "cost": "F2",
+      "description": "Destrói ou arranca o escudo do alvo."
+    },
+    {
+      "name": "Machado de Lenha e Guerra",
+      "family": "Machado",
+      "cost": "F1",
+      "description": "Derrube porta, árvore ou escudo com o mesmo golpe."
+    },
+    {
+      "name": "Giro do Lenhador",
+      "family": "Machado",
+      "cost": "F2",
+      "description": "Acerte todos ao redor com dano menor."
+    },
+    {
+      "name": "Giro de Fúria",
+      "family": "Machado",
+      "cost": "F2",
+      "description": "Giro que atinge todos corpo a corpo, aliados incluídos se descuidar."
+    },
+    {
+      "name": "Machado que Volta",
+      "family": "Machado",
+      "cost": "M19",
+      "description": "Arremesse longe; o machado volta voando à mão."
+    },
+    {
+      "name": "Corta a Árvore e o Homem",
+      "family": "Machado",
+      "cost": "F3",
+      "description": "Ignore armadura leve e cobertura de madeira."
+    },
+    {
+      "name": "Machado do Inverno",
+      "family": "Machado",
+      "cost": "M46",
+      "description": "Golpe de gelo e ferro que racha armadura e chão."
+    },
+    {
+      "name": "Machado da Montanha",
+      "family": "Machado",
+      "cost": "M62",
+      "description": "Golpe que racha o chão: inimigos ao redor caem."
+    },
+    {
+      "name": "Batida Seca",
+      "family": "Martelo de guerra",
+      "cost": "F1",
+      "description": "Alvo perde o fôlego: desvantagem na próxima ação."
+    },
+    {
+      "name": "Batida de Sino",
+      "family": "Martelo de guerra",
+      "cost": "F1",
+      "description": "O som atordoa quem estiver perto sem proteção."
+    },
+    {
+      "name": "Amassa Armadura",
+      "family": "Martelo de guerra",
+      "cost": "F2",
+      "description": "Armadura do alvo vale −2 Defesa na cena."
+    },
+    {
+      "name": "Chão que Treme",
+      "family": "Martelo de guerra",
+      "cost": "F2",
+      "description": "Inimigos perto testam Agilidade ou caem."
+    },
+    {
+      "name": "Martelo do Trovão",
+      "family": "Martelo de guerra",
+      "cost": "M20",
+      "description": "Batida com trovão: 2d8 e surdez breve em área."
+    },
+    {
+      "name": "Martelo que Crava",
+      "family": "Martelo de guerra",
+      "cost": "M26",
+      "description": "Crave estaca, selo ou inimigo no chão com um golpe."
+    },
+    {
+      "name": "Quebra-Portão",
+      "family": "Martelo de guerra",
+      "cost": "F3",
+      "description": "Destrói porta, grade ou muro fraco num golpe."
+    },
+    {
+      "name": "Terremoto de Um Homem",
+      "family": "Martelo de guerra",
+      "cost": "M47",
+      "description": "O chão treme em volta: todos perto testam para ficar de pé."
+    },
+    {
+      "name": "Martelo de Thorgrim",
+      "family": "Martelo de guerra",
+      "cost": "M80",
+      "description": "Batida lendária: terremoto pequeno e 5d8 em área."
+    },
+    {
+      "name": "Batida Sagrada",
+      "family": "Maça",
+      "cost": "M4",
+      "description": "Contra mortos e sombras: +1d6 de dano de Luz."
+    },
+    {
+      "name": "Giro da Maça",
+      "family": "Maça",
+      "cost": "F1",
+      "description": "Acerte dois inimigos perto com dano menor."
+    },
+    {
+      "name": "Batida que Acalma",
+      "family": "Maça",
+      "cost": "M6",
+      "description": "Golpe de luz que acalma fera, possuído ou aliado em fúria."
+    },
+    {
+      "name": "Peso da Fé",
+      "family": "Maça",
+      "cost": "M10",
+      "description": "Próximo golpe empurra o alvo para longe."
+    },
+    {
+      "name": "Maça que Brilha",
+      "family": "Maça",
+      "cost": "M13",
+      "description": "Luz sagrada: sombras recuam, aliados sem medo."
+    },
+    {
+      "name": "Maça de Triagem",
+      "family": "Maça",
+      "cost": "M19",
+      "description": "Afaste inimigos de um caído e cure 1d6 dele."
+    },
+    {
+      "name": "Julgar o Mal",
+      "family": "Maça",
+      "cost": "M25",
+      "description": "Criatura sombria sofre 4d8 e perde a aura."
+    },
+    {
+      "name": "Julgamento do",
+      "family": "Maça",
+      "cost": "M47",
+      "description": "Luz do amanhecer na maça: sombras e demônios recuam ou sofrem."
+    },
+    {
+      "name": "Maça do Amanhecer",
+      "family": "Maça",
+      "cost": "M58",
+      "description": "Golpe de sol nascente: 5d8 de Luz em área."
+    },
+    {
+      "name": "Ponta Firme",
+      "family": "Lança",
+      "cost": "F1",
+      "description": "Inimigo que avança em você sofre ataque grátis."
+    },
+    {
+      "name": "Estocada Longa",
+      "family": "Lança",
+      "cost": "F1",
+      "description": "Acerte além do alcance normal da arma."
+    },
+    {
+      "name": "Lança de Caça",
+      "family": "Lança",
+      "cost": "F1",
+      "description": "Vantagem contra besta grande ou alvo montado."
+    },
+    {
+      "name": "Lança Arremessada",
+      "family": "Lança",
+      "cost": "F1",
+      "description": "Arremesso longe com +2 para acertar."
+    },
+    {
+      "name": "Muralha de Pontas",
+      "family": "Lança",
+      "cost": "F2",
+      "description": "Aliados atrás de você ganham +2 Defesa."
+    },
+    {
+      "name": "Lança de Gelo",
+      "family": "Lança",
+      "cost": "M19",
+      "description": "Ponta de gelo: +1d8 e alvo fica lento."
+    },
+    {
+      "name": "Estocada em Salto",
+      "family": "Lança",
+      "cost": "F2",
+      "description": "Salte e estocada de cima: dano dobrado se acertar."
+    },
+    {
+      "name": "Lança do Portão",
+      "family": "Lança",
+      "cost": "M35",
+      "description": "Segure uma passagem sozinho: ninguém passa sem te derrubar."
+    },
+    {
+      "name": "Lança que Atravessa Tudo",
+      "family": "Lança",
+      "cost": "M48",
+      "description": "Atravessa escudo, armadura e o que estiver atrás."
+    },
+    {
+      "name": "Corte de Longe",
+      "family": "Alabarda e armas de haste",
+      "cost": "F1",
+      "description": "Ataque com alcance maior que espada."
+    },
+    {
+      "name": "Gancho que Puxa",
+      "family": "Alabarda e armas de haste",
+      "cost": "F1",
+      "description": "Puxe cavaleiro ou escudo para perto."
+    },
+    {
+      "name": "Giro da Haste",
+      "family": "Alabarda e armas de haste",
+      "cost": "F2",
+      "description": "Inimigos ao redor recuam ou sofrem dano."
+    },
+    {
+      "name": "Gancho de Cavaleiro",
+      "family": "Alabarda e armas de haste",
+      "cost": "F2",
+      "description": "Puxe cavaleiro ou voador baixo para o chão."
+    },
+    {
+      "name": "Parede de Hastes",
+      "family": "Alabarda e armas de haste",
+      "cost": "F2",
+      "description": "Grupo em formação: +3 Defesa contra carga."
+    },
+    {
+      "name": "Haste que Gira o Campo",
+      "family": "Alabarda e armas de haste",
+      "cost": "F2",
+      "description": "Gire a haste e empurre todos perto uma faixa."
+    },
+    {
+      "name": "Corta o Céu",
+      "family": "Alabarda e armas de haste",
+      "cost": "M24",
+      "description": "Corte alto que atinge quem voa baixo."
+    },
+    {
+      "name": "Corta a Bandeira",
+      "family": "Alabarda e armas de haste",
+      "cost": "M35",
+      "description": "Corte bandeira, corda ou moral: o grupo inimigo hesita."
+    },
+    {
+      "name": "Haste da Legião",
+      "family": "Alabarda e armas de haste",
+      "cost": "M45",
+      "description": "Sua formação luta como um só: aliados +2 ataque."
+    },
+    {
+      "name": "Tiro Certo",
+      "family": "Arco",
+      "cost": "F1",
+      "description": "+2 para acertar alvo parado ou distraído."
+    },
+    {
+      "name": "Tiro Rápido",
+      "family": "Arco",
+      "cost": "F2",
+      "description": "Dois tiros fracos na mesma ação."
+    },
+    {
+      "name": "Flecha de Recado",
+      "family": "Arco",
+      "cost": "F1",
+      "description": "Entregue recado, corda ou frasco a distância com precisão."
+    },
+    {
+      "name": "Flecha que Prende",
+      "family": "Arco",
+      "cost": "F1",
+      "description": "Flecha prende roupa/armadura ao chão ou parede."
+    },
+    {
+      "name": "Chuva de Flechas",
+      "family": "Arco",
+      "cost": "F2",
+      "description": "Flechas em área pequena: dano menor em todos."
+    },
+    {
+      "name": "Flecha de Aura",
+      "family": "Arco",
+      "cost": "M18",
+      "description": "Flecha de energia: ignora armadura comum."
+    },
+    {
+      "name": "Tiro no Escuro",
+      "family": "Arco",
+      "cost": "M19",
+      "description": "Atire em alvo ouvido, não visto, guiado pela aura."
+    },
+    {
+      "name": "Chuva que Escolhe",
+      "family": "Arco",
+      "cost": "F3",
+      "description": "Chuva de flechas que poupa aliados marcados."
+    },
+    {
+      "name": "Flecha que Nunca Erra",
+      "family": "Arco",
+      "cost": "M78",
+      "description": "Um tiro lendário acerta o que você enxerga, sem teste."
+    },
+    {
+      "name": "Tiro Pesado",
+      "family": "Besta",
+      "cost": "F1",
+      "description": "+1d6 de dano; recarregar leva a ação."
+    },
+    {
+      "name": "Mira Calma",
+      "family": "Besta",
+      "cost": "F1",
+      "description": "Mirando uma rodada: ignore cobertura."
+    },
+    {
+      "name": "Virote que Fura",
+      "family": "Besta",
+      "cost": "F2",
+      "description": "Ignore escudo e armadura leve."
+    },
+    {
+      "name": "Virote de Rede",
+      "family": "Besta",
+      "cost": "F2",
+      "description": "Virote abre rede pequena e prende um alvo."
+    },
+    {
+      "name": "Besta Repetidora",
+      "family": "Besta",
+      "cost": "F2",
+      "description": "Três virotes seguidos, dano menor cada."
+    },
+    {
+      "name": "Mira de Cerco",
+      "family": "Besta",
+      "cost": "F2",
+      "description": "Prepare um tiro que ignora muralha fraca e cobertura."
+    },
+    {
+      "name": "Virote Explosivo",
+      "family": "Besta",
+      "cost": "M24",
+      "description": "Virote explode em fogo ou gelo: 3d8 em área."
+    },
+    {
+      "name": "Besta que Canta",
+      "family": "Besta",
+      "cost": "M35",
+      "description": "O virote canta no voo: medo em sombras e demônios perto."
+    },
+    {
+      "name": "Tiro de Cerco",
+      "family": "Besta",
+      "cost": "M44",
+      "description": "Fura porta de castelo e quem estiver atrás dela."
+    },
+    {
+      "name": "Batida e Passo",
+      "family": "Cajado e bordão",
+      "cost": "F1",
+      "description": "Ataque e recue sem sofrer contra-ataque."
+    },
+    {
+      "name": "Giro do Bordão",
+      "family": "Cajado e bordão",
+      "cost": "F1",
+      "description": "+2 Defesa contra ataques corpo a corpo na cena."
+    },
+    {
+      "name": "Bordão de Viagem",
+      "family": "Cajado e bordão",
+      "cost": "F1",
+      "description": "Vantagem em terreno difícil, rio e escalada leve."
+    },
+    {
+      "name": "Cajado que Empurra",
+      "family": "Cajado e bordão",
+      "cost": "M9",
+      "description": "Onda de aura empurra inimigos para longe."
+    },
+    {
+      "name": "Raiz no Chão",
+      "family": "Cajado e bordão",
+      "cost": "M13",
+      "description": "Cajado fincado: área vira terreno difícil."
+    },
+    {
+      "name": "Cajado que Segura a Porta",
+      "family": "Cajado e bordão",
+      "cost": "M13",
+      "description": "Trave uma porta ou passagem com o cajado e sua aura."
+    },
+    {
+      "name": "Cajado de Relâmpago",
+      "family": "Cajado e bordão",
+      "cost": "M26",
+      "description": "Raios saltam entre inimigos próximos: 3d8."
+    },
+    {
+      "name": "Cajado de Conselho",
+      "family": "Cajado e bordão",
+      "cost": "M35",
+      "description": "O cajado guarda vozes de mestres: uma pergunta respondida por cena."
+    },
+    {
+      "name": "Cajado da Árvore do Mundo",
+      "family": "Cajado e bordão",
+      "cost": "M82",
+      "description": "Raízes de Yggdrasil prendem um exército pequeno."
+    },
+    {
+      "name": "Corte em Gancho",
+      "family": "Foice",
+      "cost": "F1",
+      "description": "Puxe o alvo um passo para perto."
+    },
+    {
+      "name": "Ceifa Baixa",
+      "family": "Foice",
+      "cost": "F2",
+      "description": "Acerte as pernas: alvo cai se falhar em Agilidade."
+    },
+    {
+      "name": "Ceifa de Ervas",
+      "family": "Foice",
+      "cost": "F1",
+      "description": "Colha erva rara sem estragar e perceba veneno em planta."
+    },
+    {
+      "name": "Giro da Ceifa",
+      "family": "Foice",
+      "cost": "F2",
+      "description": "Corte todos ao redor com dano menor."
+    },
+    {
+      "name": "Foice da Sombra",
+      "family": "Foice",
+      "cost": "M20",
+      "description": "Lâmina de sombra: +2d6 contra vivos, Corrupção +1."
+    },
+    {
+      "name": "Foice que Puxa a Alma",
+      "family": "Foice",
+      "cost": "M26",
+      "description": "Puxe espírito ou possessão para fora do corpo por uma rodada."
+    },
+    {
+      "name": "Colheita de Almas",
+      "family": "Foice",
+      "cost": "M36",
+      "description": "Mortos recentes ao redor respondem ou recuam."
+    },
+    {
+      "name": "Colheita do Inverno",
+      "family": "Foice",
+      "cost": "M46",
+      "description": "Ceife calor e coragem de uma área: inimigos ficam lentos."
+    },
+    {
+      "name": "Ceifa Final",
+      "family": "Foice",
+      "cost": "M64",
+      "description": "Corte que encerra: alvo ferido cai, sem teste de sorte."
+    },
+    {
+      "name": "Estalo que Assusta",
+      "family": "Chicote",
+      "cost": "F1",
+      "description": "Alvo hesita: desvantagem na próxima ação."
+    },
+    {
+      "name": "Chicote que Prende",
+      "family": "Chicote",
+      "cost": "F1",
+      "description": "Prenda braço ou arma do alvo."
+    },
+    {
+      "name": "Estalo de Comando",
+      "family": "Chicote",
+      "cost": "F1",
+      "description": "O estalo organiza animais, guardas ou multidão assustada."
+    },
+    {
+      "name": "Arranca a Arma",
+      "family": "Chicote",
+      "cost": "F2",
+      "description": "Desarme o alvo se ele falhar em Força."
+    },
+    {
+      "name": "Chicote de Fogo",
+      "family": "Chicote",
+      "cost": "M14",
+      "description": "Chicote em chamas: +1d8 e ilumina a cena."
+    },
+    {
+      "name": "Chicote de Resgate",
+      "family": "Chicote",
+      "cost": "F2",
+      "description": "Puxe aliado caído ou objeto de longe para perto."
+    },
+    {
+      "name": "Dança do Chicote",
+      "family": "Chicote",
+      "cost": "F3",
+      "description": "Ninguém chega perto de você por uma cena."
+    },
+    {
+      "name": "Dança dos Nove Estalos",
+      "family": "Chicote",
+      "cost": "F3",
+      "description": "Nove estalos em volta: ninguém entra no seu alcance sem teste."
+    },
+    {
+      "name": "Chicote do Carrasco",
+      "family": "Chicote",
+      "cost": "M43",
+      "description": "Prende e arrasta até criatura grande."
+    },
+    {
+      "name": "Corrente que Gira",
+      "family": "Corrente",
+      "cost": "F1",
+      "description": "+2 Defesa; inimigos pensam duas vezes."
+    },
+    {
+      "name": "Prende o Pé",
+      "family": "Corrente",
+      "cost": "F1",
+      "description": "Alvo cai ou fica preso no lugar."
+    },
+    {
+      "name": "Peso na Ponta",
+      "family": "Corrente",
+      "cost": "F2",
+      "description": "Golpe pesado à distância curta: +1d8."
+    },
+    {
+      "name": "Corrente de Âncora",
+      "family": "Corrente",
+      "cost": "F2",
+      "description": "Ancore barco, porta ou besta grande no lugar."
+    },
+    {
+      "name": "Corrente de Aura",
+      "family": "Corrente",
+      "cost": "M19",
+      "description": "Corrente de energia prende até espírito."
+    },
+    {
+      "name": "Peso que Julga",
+      "family": "Corrente",
+      "cost": "M26",
+      "description": "O peso cai com aura: 4d8 e derruba alvo grande."
+    },
+    {
+      "name": "Redemoinho de Ferro",
+      "family": "Corrente",
+      "cost": "F3",
+      "description": "Todos ao redor sofrem dano e recuam."
+    },
+    {
+      "name": "Corrente dos Portões",
+      "family": "Corrente",
+      "cost": "M47",
+      "description": "Corrente de aura fecha uma passagem como grade viva."
+    },
+    {
+      "name": "Corrente que Prende o Céu",
+      "family": "Corrente",
+      "cost": "M61",
+      "description": "Prende criatura voadora e a traz ao chão."
+    },
+    {
+      "name": "Escudo na Frente",
+      "family": "Escudo",
+      "cost": "F1",
+      "description": "+2 Defesa contra o próximo ataque."
+    },
+    {
+      "name": "Batida de Escudo",
+      "family": "Escudo",
+      "cost": "F1",
+      "description": "Empurre o alvo e abra caminho."
+    },
+    {
+      "name": "Escudo de Chuva",
+      "family": "Escudo",
+      "cost": "F1",
+      "description": "Proteja o grupo de chuva de flechas, pedra ou fogo menor."
+    },
+    {
+      "name": "Parede de Escudos",
+      "family": "Escudo",
+      "cost": "F2",
+      "description": "Você e aliado ao lado: +3 Defesa."
+    },
+    {
+      "name": "Escudo que Volta",
+      "family": "Escudo",
+      "cost": "M13",
+      "description": "Arremesse o escudo; ele volta à sua mão."
+    },
+    {
+      "name": "Escudo que Empurra a Linha",
+      "family": "Escudo",
+      "cost": "F2",
+      "description": "Empurre a linha inimiga uma faixa com o grupo atrás."
+    },
+    {
+      "name": "Muralha Viva",
+      "family": "Escudo",
+      "cost": "F3",
+      "description": "Segure uma porta ou corredor sozinho por uma cena."
+    },
+    {
+      "name": "Muralha de Um Só",
+      "family": "Escudo",
+      "cost": "M35",
+      "description": "Você vira muralha: aliados atrás têm cobertura total por uma cena."
+    },
+    {
+      "name": "Escudo do Guardião",
+      "family": "Escudo",
+      "cost": "M46",
+      "description": "Bolha de aura protege o grupo inteiro de um golpe."
+    },
+    {
+      "name": "Soco Certo",
+      "family": "Punhos e artes marciais",
+      "cost": "F1",
+      "description": "Soco com +2 para acertar."
+    },
+    {
+      "name": "Chute que Gira",
+      "family": "Punhos e artes marciais",
+      "cost": "F2",
+      "description": "Acerte dois inimigos ou um com +1d6."
+    },
+    {
+      "name": "Mão que Acalma",
+      "family": "Punhos e artes marciais",
+      "cost": "F1",
+      "description": "Imobilize sem ferir: segure, acalme ou desarme com as mãos."
+    },
+    {
+      "name": "Mão que Para a Lâmina",
+      "family": "Punhos e artes marciais",
+      "cost": "F2",
+      "description": "Pare um ataque de arma com a mão nua."
+    },
+    {
+      "name": "Punho de Aura",
+      "family": "Punhos e artes marciais",
+      "cost": "M13",
+      "description": "Soco de aura: +2d6 conforme sua natureza."
+    },
+    {
+      "name": "Passo sobre a Água",
+      "family": "Punhos e artes marciais",
+      "cost": "M19",
+      "description": "Corra sobre água, gelo fino ou telha sem quebrar."
+    },
+    {
+      "name": "Mil Mãos",
+      "family": "Punhos e artes marciais",
+      "cost": "F3",
+      "description": "Chuva de golpes: ataque três vezes, dano menor."
+    },
+    {
+      "name": "Punho do Conselho",
+      "family": "Punhos e artes marciais",
+      "cost": "M35",
+      "description": "Golpe que acerta espírito, possessão e sombra como corpo sólido."
+    },
+    {
+      "name": "Punho que Quebra a Montanha",
+      "family": "Punhos e artes marciais",
+      "cost": "M100",
+      "description": "Um soco lendário racha pedra, portão e lenda."
+    },
+    {
+      "name": "Arranhão Rápido",
+      "family": "Garras",
+      "cost": "F1",
+      "description": "Ataque rápido; alvo sangra um pouco."
+    },
+    {
+      "name": "Duas Garras",
+      "family": "Garras",
+      "cost": "F2",
+      "description": "Dois ataques fracos com as duas mãos."
+    },
+    {
+      "name": "Garra de Escalada",
+      "family": "Garras",
+      "cost": "F1",
+      "description": "Escale parede, árvore e casco com as garras."
+    },
+    {
+      "name": "Salto da Fera",
+      "family": "Garras",
+      "cost": "F2",
+      "description": "Salte sobre o alvo e ataque pelas costas."
+    },
+    {
+      "name": "Garras de Aura",
+      "family": "Garras",
+      "cost": "M14",
+      "description": "Garras de energia: cortam armadura leve."
+    },
+    {
+      "name": "Rasgo que Marca",
+      "family": "Garras",
+      "cost": "F2",
+      "description": "Marque o alvo: a matilha sente o cheiro e tem vantagem."
+    },
+    {
+      "name": "Fúria da Matilha",
+      "family": "Garras",
+      "cost": "F3",
+      "description": "Aliados perto atacam com vantagem na rodada."
+    },
+    {
+      "name": "Garras do Dragão Menor",
+      "family": "Garras",
+      "cost": "M35",
+      "description": "Garras de aura dracônica: 4d8 e medo em bestas menores."
+    },
+    {
+      "name": "Garras do Dragão",
+      "family": "Garras",
+      "cost": "M59",
+      "description": "Garras como as de Pyraxis: 5d8 e medo em área."
+    },
+    {
+      "name": "Pedra Certa",
+      "family": "Funda",
+      "cost": "F1",
+      "description": "Pedra na testa: alvo fica atordoado um instante."
+    },
+    {
+      "name": "Giro Rápido",
+      "family": "Funda",
+      "cost": "F1",
+      "description": "Dois arremessos fracos na mesma ação."
+    },
+    {
+      "name": "Pedra de Sinal",
+      "family": "Funda",
+      "cost": "F1",
+      "description": "Pedra que assobia, brilha ou solta fumaça onde cair."
+    },
+    {
+      "name": "Pedra que Quica",
+      "family": "Funda",
+      "cost": "F2",
+      "description": "Pedra acerta dois alvos próximos."
+    },
+    {
+      "name": "Pedra de Fogo",
+      "family": "Funda",
+      "cost": "M13",
+      "description": "Pedra em chamas explode pequena: 2d8."
+    },
+    {
+      "name": "Pedra que Quebra Fechadura",
+      "family": "Funda",
+      "cost": "F2",
+      "description": "Quebre fechadura, corrente ou frasco a distância."
+    },
+    {
+      "name": "Chuva de Pedras da Funda",
+      "family": "Funda",
+      "cost": "F3",
+      "description": "Pedras em área: inimigos se abaixam ou sofrem."
+    },
+    {
+      "name": "Chuva de Pedras Certeiras",
+      "family": "Funda",
+      "cost": "F3",
+      "description": "Três pedras em três alvos, sem atingir aliados."
+    },
+    {
+      "name": "Pedra que Derruba Gigante",
+      "family": "Funda",
+      "cost": "M42",
+      "description": "Um arremesso perfeito derruba criatura enorme."
+    },
+    {
+      "name": "Rede Jogada",
+      "family": "Rede",
+      "cost": "F1",
+      "description": "Alvo preso até se soltar (Força)."
+    },
+    {
+      "name": "Rede com Pesos",
+      "family": "Rede",
+      "cost": "F2",
+      "description": "Alvo preso e caído no chão."
+    },
+    {
+      "name": "Rede de Pesca e Guerra",
+      "family": "Rede",
+      "cost": "F1",
+      "description": "Pesque, segure carga ou prenda besta menor."
+    },
+    {
+      "name": "Rede de Caçador",
+      "family": "Rede",
+      "cost": "F2",
+      "description": "Prenda criatura do tamanho de um cavalo."
+    },
+    {
+      "name": "Rede de Espinhos",
+      "family": "Rede",
+      "cost": "F2",
+      "description": "Rede com espinhos: quem força a saída se fere."
+    },
+    {
+      "name": "Rede de Aura",
+      "family": "Rede",
+      "cost": "M18",
+      "description": "Rede de energia prende até quem voa baixo."
+    },
+    {
+      "name": "Rede do Conselho",
+      "family": "Rede",
+      "cost": "M26",
+      "description": "Rede de aura que prende espírito e sombra como corpo."
+    },
+    {
+      "name": "Rede que Não Rasga",
+      "family": "Rede",
+      "cost": "M34",
+      "description": "Rede mágica que lâmina comum não corta."
+    },
+    {
+      "name": "Rede do Céu",
+      "family": "Rede",
+      "cost": "M57",
+      "description": "Rede gigante cai sobre um grupo inteiro."
+    },
+    {
+      "name": "Leque de Guerra",
+      "family": "Armas exóticas da era",
+      "cost": "F1",
+      "description": "Leque de ferro: defesa e corte escondido."
+    },
+    {
+      "name": "Garra de Três Pontas",
+      "family": "Armas exóticas da era",
+      "cost": "F2",
+      "description": "Prende lâmina inimiga e desarma."
+    },
+    {
+      "name": "Leque que Esconde",
+      "family": "Armas exóticas da era",
+      "cost": "F1",
+      "description": "Esconda rosto, lâmina ou recado atrás do leque de guerra."
+    },
+    {
+      "name": "Espada de Gancho",
+      "family": "Armas exóticas da era",
+      "cost": "F2",
+      "description": "Corta e puxa escudo ou braço."
+    },
+    {
+      "name": "Arma de Corrente e Foice",
+      "family": "Armas exóticas da era",
+      "cost": "F3",
+      "description": "Alcance e corte na mesma arma difícil."
+    },
+    {
+      "name": "Espada de Gancho Duplo",
+      "family": "Armas exóticas da era",
+      "cost": "F3",
+      "description": "Prenda arma e escudo do oponente ao mesmo tempo."
+    },
+    {
+      "name": "Lâmina que Canta",
+      "family": "Armas exóticas da era",
+      "cost": "M35",
+      "description": "Espada fina que vibra: corta pedra e som."
+    },
+    {
+      "name": "Arma que Muda de Forma",
+      "family": "Armas exóticas da era",
+      "cost": "M47",
+      "description": "Sua arma exótica muda de forma uma vez por cena, com história."
+    },
+    {
+      "name": "Arma Sem Nome",
+      "family": "Armas exóticas da era",
+      "cost": "M85",
+      "description": "Arma única de lenda: o Mestre define o feito."
+    },
+    {
+      "name": "Guarda do Portão",
+      "family": "Escudo",
+      "cost": "F1",
+      "description": "+2 Defesa a você e a um aliado atrás do escudo até sua próxima ação."
+    },
+    {
+      "name": "Lança da Linha",
+      "family": "Lança",
+      "cost": "F2",
+      "description": "Segure uma passagem: inimigos que tentam passar sofrem seu ataque com vantagem."
+    },
+    {
+      "name": "Investida dos Portões",
+      "family": "Espada longa",
+      "cost": "M26",
+      "description": "Avance em linha de aura derrubando quem estiver no caminho: 3d8 e empurra."
+    },
+    {
+      "name": "Cinco Portões, Uma Linha",
+      "family": "Escudo",
+      "cost": "M60",
+      "description": "Por uma cena, aliados perto ganham +2 Defesa e não podem ser empurrados nem derrubados."
+    },
+    {
+      "name": "Passo do Tambor",
+      "family": "Cajado e bordão",
+      "cost": "F1",
+      "description": "O ritmo acalma animais e espíritos menores perto de você."
+    },
+    {
+      "name": "Foice que Colhe o Medo",
+      "family": "Foice",
+      "cost": "M10",
+      "description": "Corte que colhe medo: alvo perde efeito de medo ou sofre 2d6 se for espírito hostil."
+    },
+    {
+      "name": "Dança dos Ancestrais",
+      "family": "Cajado e bordão",
+      "cost": "M14",
+      "description": "Ancestrais guiam seus passos: +2 Defesa e vantagem contra possessão por uma cena."
+    },
+    {
+      "name": "Porta do Conselho",
+      "family": "Foice",
+      "cost": "M27",
+      "description": "Abre uma porta breve ao conselho dos mortos para uma pergunta urgente em combate."
+    },
+    {
+      "name": "Sinal da Matilha",
+      "family": "Rede",
+      "cost": "F1",
+      "description": "Marque um alvo para a matilha: bestas aliadas têm vantagem contra ele."
+    },
+    {
+      "name": "Tiro do Falcão",
+      "family": "Arco",
+      "cost": "F2",
+      "description": "Atire guiado pelo falcão: ignore cobertura leve e vento."
+    },
+    {
+      "name": "Lança e Garra",
+      "family": "Lança",
+      "cost": "F2",
+      "description": "Ataque combinado com o companheiro: seu dano + o dano da besta no mesmo alvo."
+    },
+    {
+      "name": "Salto do Rei das Bestas",
+      "family": "Rede",
+      "cost": "M36",
+      "description": "O companheiro grande salta com você e cai sobre o alvo: 4d8 e derruba."
+    },
+    {
+      "name": "Leque de Véus",
+      "family": "Adaga",
+      "cost": "F1",
+      "description": "Véus e lâmina confundem: +2 Defesa contra o próximo ataque corpo a corpo."
+    },
+    {
+      "name": "Chicote que Some",
+      "family": "Chicote",
+      "cost": "M10",
+      "description": "O chicote some e reaparece: desarme ou puxe um objeto de longe."
+    },
+    {
+      "name": "Passo de Palco",
+      "family": "Adaga",
+      "cost": "M14",
+      "description": "Troque de lugar com sua cópia ilusória uma vez por cena."
+    },
+    {
+      "name": "Corte da Cortina",
+      "family": "Chicote",
+      "cost": "M26",
+      "description": "Feche a cortina da cena: inimigos perto perdem você de vista por uma rodada."
+    },
+    {
+      "name": "Duas Guardas",
+      "family": "Espada curta",
+      "cost": "F1",
+      "description": "Uma lâmina ataca, a outra guarda: +1 Defesa até sua próxima ação."
+    },
+    {
+      "name": "Aparo Cruzado",
+      "family": "Espada curta",
+      "cost": "M13",
+      "description": "Reação: apare com as duas lâminas e contra-ataque com 2d6."
+    },
+    {
+      "name": "Dança do Espelho",
+      "family": "Adaga",
+      "cost": "F3",
+      "description": "Três ataques leves trocando de alvo e movendo-se uma faixa entre eles."
+    },
+    {
+      "name": "Duelo Perfeito",
+      "family": "Espada curta",
+      "cost": "M80",
+      "description": "Por uma cena, nenhum duelo justo pode ser vencido contra você sem preço lendário."
+    },
+    {
+      "name": "Flecha de Aviso",
+      "family": "Arco",
+      "cost": "F1",
+      "description": "Desarme, corte corda ou fixe roupa/escudo sem ferir, se acertar."
+    },
+    {
+      "name": "Tiro em Movimento",
+      "family": "Arco",
+      "cost": "F2",
+      "description": "Atire correndo, montado ou caindo sem desvantagem."
+    },
+    {
+      "name": "Flecha Prende-Alma",
+      "family": "Arco",
+      "cost": "M27",
+      "description": "A flecha prende a aura do alvo: ele não teleporta nem fica incorpóreo por uma cena."
+    },
+    {
+      "name": "Tiro que Atravessa o Portão",
+      "family": "Arco",
+      "cost": "M62",
+      "description": "Um tiro que atravessa escudo, muralha fraca e distância: 6d8 no alvo marcado."
+    },
+    {
+      "name": "Martelo de Oficina",
+      "family": "Martelo de guerra",
+      "cost": "F1",
+      "description": "Conserte ou quebra mecanismo com um golpe certo: vantagem em engenharia sob pressão."
+    },
+    {
+      "name": "Rede de Ferro",
+      "family": "Rede",
+      "cost": "F2",
+      "description": "Rede reforçada com pesos e ganchos: alvo preso precisa de teste difícil para sair."
+    },
+    {
+      "name": "Besta de Cerco Portátil",
+      "family": "Besta",
+      "cost": "M20",
+      "description": "Disparo de engenho portátil: 4d8 e ignora cobertura leve."
+    },
+    {
+      "name": "Máquina que Anda",
+      "family": "Martelo de guerra",
+      "cost": "M47",
+      "description": "Ative uma máquina de guerra preparada que luta, carrega ou demole por uma cena."
+    },
+    {
+      "name": "Maça que Afasta",
+      "family": "Maça",
+      "cost": "F1",
+      "description": "Afaste um inimigo de um aliado caído sem feri-lo gravemente."
+    },
+    {
+      "name": "Escudo de Resgate",
+      "family": "Escudo",
+      "cost": "F2",
+      "description": "Cubra um aliado caído: ataques contra ele atingem seu escudo primeiro."
+    },
+    {
+      "name": "Arrastar para Fora",
+      "family": "Cajado e bordão",
+      "cost": "M20",
+      "description": "Mova um aliado caído para segurança sem provocar ataque e estabilize-o."
+    },
+    {
+      "name": "Última Triagem",
+      "family": "Maça",
+      "cost": "M36",
+      "description": "Escolha quem vive: até 3 aliados caídos voltam com 1 de Vida e sem medo."
+    },
+    {
+      "name": "Martelo de Runa",
+      "family": "Martelo de guerra",
+      "cost": "M6",
+      "description": "O golpe grava uma runa breve: +1d6 do elemento da runa."
+    },
+    {
+      "name": "Cajado Assinado",
+      "family": "Cajado e bordão",
+      "cost": "M10",
+      "description": "Seu cajado assinado conta como foco e chave para suas runas preparadas."
+    },
+    {
+      "name": "Pedra que Responde",
+      "family": "Martelo de guerra",
+      "cost": "M14",
+      "description": "Bata na pedra e ela responde: derrube parede fraca ou revele passagem oca."
+    },
+    {
+      "name": "Selo no Chão",
+      "family": "Cajado e bordão",
+      "cost": "M27",
+      "description": "Desenhe um círculo no chão que guarda o grupo: +2 Defesa dentro dele por uma cena."
+    },
+    {
+      "name": "Corrente de Contenção",
+      "family": "Corrente",
+      "cost": "M10",
+      "description": "Prenda uma criatura sombria perto até ela vencer teste de Espírito."
+    },
+    {
+      "name": "Besta Consagrada",
+      "family": "Besta",
+      "cost": "M14",
+      "description": "Virote consagrado: 3d6 de Luz contra demônio e quebra disfarce sombrio."
+    },
+    {
+      "name": "Espada do Julgamento",
+      "family": "Espada longa",
+      "cost": "M27",
+      "description": "Julgue atos, não sangue: 4d8 de Luz em demônio hostil, nada em exilado arrependido."
+    },
+    {
+      "name": "Sentença Final do Exílio",
+      "family": "Corrente",
+      "cost": "M62",
+      "description": "Expulse um demônio maior de volta ao Inferno ou sele-o num círculo até o amanhecer."
+    },
+    {
+      "name": "Escudo do Limiar",
+      "family": "Escudo",
+      "cost": "F2",
+      "description": "Defendendo uma passagem: +3 Defesa e ninguém passa sem te derrubar."
+    },
+    {
+      "name": "Lança que Fecha",
+      "family": "Lança",
+      "cost": "M14",
+      "description": "A lança risca o selo no ar: fenda menor fecha, entidade recua uma faixa."
+    },
+    {
+      "name": "Corrente do Selo",
+      "family": "Corrente",
+      "cost": "M27",
+      "description": "Corrente gravada prende entidade infernal ao círculo do selo por uma cena."
+    },
+    {
+      "name": "Guardião do Inferno Selado",
+      "family": "Espada longa",
+      "cost": "M62",
+      "description": "Por uma cena, você é a porta: nada infernal cruza onde você estiver de pé."
+    }
+  ],
+  "pactGuardians": [
+    {
+      "name": "Aurelion, o Guardião dos Caminhos",
+      "description": "Guardião dos humanos; domínio da versatilidade, das jornadas e das escolhas."
+    },
+    {
+      "name": "Thorgrim, o Pai da Forja",
+      "description": "Guardião dos anões; domínio da pedra, do trabalho, dos clãs e dos juramentos."
+    },
+    {
+      "name": "Thalassa, a Mãe das Profundezas",
+      "description": "Guardiã dos vesskar; domínio do mar gelado, da hierarquia e da memória das águas."
+    },
+    {
+      "name": "Sylvaeris, a Guardiã de Yggdrasil",
+      "description": "Guardiã dos elfos; domínio da floresta, da harmonia e da longevidade."
+    },
+    {
+      "name": "Lumina, a Dançarina do Amanhecer",
+      "description": "Guardiã das fadas; domínio da luz, da alegria e dos sonhos."
+    },
+    {
+      "name": "Tinkor, o Engenho Vivo",
+      "description": "Guardião dos gnomos; domínio da invenção, da curiosidade e da ilusão benigna."
+    },
+    {
+      "name": "Emara, a Que Sente o Mundo",
+      "description": "Guardiã dos feels; domínio das emoções, da empatia e dos laços."
+    },
+    {
+      "name": "Kargath, o Punho que Protege",
+      "description": "Guardião dos meio-orcs; domínio da força com honra e das fronteiras."
+    },
+    {
+      "name": "Mira, a Senhora das Estradas Curtas",
+      "description": "Guardiã dos pequeninos; domínio da sorte, do lar, das refeições e das viagens."
+    },
+    {
+      "name": "Cinzara, a Queimada que Renace",
+      "description": "Guardiã dos Filhos da Cinza; domínio das cinzas, da segunda chance e do fogo controlado."
+    },
+    {
+      "name": "Seraphine, a Olhos de Lua",
+      "description": "Guardiã dos demi-humanos felinos; domínio da graça, dos segredos e da noite serena."
+    },
+    {
+      "name": "Fenril, o Uivo da Matilha",
+      "description": "Guardião dos demi-humanos lobo; domínio da lealdade e da proteção do grupo."
+    },
+    {
+      "name": "Aerion, o Mensageiro dos Céus",
+      "description": "Guardião dos demi-humanos ave; domínio da liberdade, das notícias e da verdade levada longe."
+    },
+    {
+      "name": "Pyraxis, o Coração de Ouro",
+      "description": "Guardião dos demi-humanos dragão; domínio do poder com equilíbrio, da magia e do sagrado."
+    },
+    {
+      "name": "Vesper, o Exilado que Escolheu",
+      "description": "Guardião dos demônios exilados; domínio da redenção, do livre-arbítrio e da sombra dominada."
+    }
+  ],
+  "opposites": [
+    {
+      "name": "Malgorath, o Quebra-Pactos",
+      "description": "Corrompe a união e os cinco portões, sussurrando guerra a generais e facções."
+    },
+    {
+      "name": "Vorath, o Devorador de Mana",
+      "description": "Corrompe a magia e a aura, roubando mana e consumindo aura de conjuradores."
+    },
+    {
+      "name": "Nyxara, a Mãe da Corrupção",
+      "description": "Corrompe o preço da sombra, oferecendo magia sombria sem preço aparente."
+    },
+    {
+      "name": "Tyrannos, o Trono Único",
+      "description": "Corrompe a união entre iguais, querendo um imperador sobre todos."
+    },
+    {
+      "name": "Oblivion, o Apagador de Nomes",
+      "description": "Corrompe memória, história e mapas, apagando nomes, tratados e rotas."
+    },
+    {
+      "name": "Morvane, o Senhor dos Mortos Inquietos",
+      "description": "Corrompe o descanso dos mortos, com necromancia desenfreada."
+    },
+    {
+      "name": "Kaosha, a Tempestade Sem Rumo",
+      "description": "Corrompe planos, sorte e rumo, com caos e sorte cruel."
+    },
+    {
+      "name": "Aurex, o Cofre Faminto",
+      "description": "Corrompe o comércio justo e a partilha, com ganância que escraviza."
+    },
+    {
+      "name": "Mendara, a Língua de Vidro",
+      "description": "Corrompe verdade e reputação, com mentiras e tratados falsos."
+    },
+    {
+      "name": "Famis, a Boca do Inverno",
+      "description": "Corrompe colheita, lar e fartura, com fome e colheitas mortas."
+    },
+    {
+      "name": "Glacius, o Inverno Eterno",
+      "description": "Corrompe o ciclo das estações e do mar, com gelo que nunca derrete."
+    },
+    {
+      "name": "Severin, o Cortador de Laços",
+      "description": "Corrompe laços entre povos, famílias e guildas, separando quem era unido."
+    }
+  ]
+}

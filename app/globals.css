@@ -1,0 +1,20 @@
+*{box-sizing:border-box}body{margin:0;background:#070d1f;color:#dbe7ff;font-family:Georgia,'Times New Roman',serif}
+a{color:#f2cf5a}input,select,textarea{background:#0b1430;color:#e6efff;border:1px solid #3b3566;border-radius:10px;padding:10px 12px;width:100%;font-family:Arial,sans-serif}
+button{cursor:pointer;border-radius:999px;border:1px solid #3b3566;background:#101a3d;color:#dbe7ff;padding:9px 16px;font-family:Arial,sans-serif}
+button.gold{background:#c9a227;color:#14100a;border-color:#c9a227;font-weight:bold}
+button:disabled{opacity:.5;cursor:default}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;background:rgba(7,13,31,.96);border-bottom:1px solid #2b2750;z-index:5}
+.logo{letter-spacing:4px;font-size:26px;color:#f4e9c8}.sub{letter-spacing:3px;font-size:11px;color:#9fb4dd}
+.seal{display:inline-block;margin-top:8px;padding:6px 14px;border:1px solid #c9a227;border-radius:999px;color:#f2cf5a;background:rgba(201,162,39,.12);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button.on{background:#c9a227;color:#14100a;font-weight:bold}
+.card{background:#0b1430;border:1px solid #2b2750;border-radius:16px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#9fb4dd;display:block;margin-bottom:6px}
+h1,h2,h3{color:#f4e9c8;letter-spacing:1px}.gold{color:#f2cf5a}.muted{color:#9fb4dd;font-family:Arial,sans-serif;font-size:14px;line-height:1.6}
+.stat{font-size:34px;color:#c9b8ff;text-align:center}.pill{display:inline-block;padding:3px 10px;border:1px solid #3b3566;border-radius:999px;font-size:12px;margin:2px}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(201,162,39,.15);color:#f2cf5a;border:1px solid #c9a227;font-size:13px}
+table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px}td,th{border-bottom:1px solid #2b2750;padding:8px;text-align:left}
+.diff-add{color:#8fe3a8}.diff-del{color:#ff9c9c}
+@media(max-width:640px){.logo{font-size:20px}.stat{font-size:26px}}
