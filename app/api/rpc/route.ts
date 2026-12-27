@@ -5,24 +5,49 @@ export const dynamic = "force-dynamic";
 const ok = (data: any = {}) => NextResponse.json({ ok: true, ...data });
 const err = (msg: string, status = 400) => NextResponse.json({ ok: false, error: msg }, { status });
 
+function check(error: any, contexto: string) {
+  if (error) throw new Error(`${contexto}: ${error.message || "erro no banco de dados"}`);
+}
+// Lê a configuração do administrador. Se a linha id=1 não existir
+// (schema rodado parcialmente, por exemplo), cria na hora — sem isso o
+// "primeiro acesso" voltava para sempre e a senha nunca era gravada.
+async function adminConfig(supa: any) {
+  const { data, error } = await supa.from("admin_config").select("*").eq("id", 1).maybeSingle();
+  check(error, "Não consegui ler a configuração do administrador");
+  if (data) return data;
+  const { data: created, error: insErr } = await supa.from("admin_config")
+    .upsert({ id: 1 }, { onConflict: "id" }).select().single();
+  check(insErr, "Não consegui criar a configuração do administrador");
+  return created;
+}
 async function accountFrom(req: NextRequest) {
   const token = req.cookies.get("lav_session")?.value;
   if (!token) return null;
-  const { data } = await db().from("sessions").select("*, accounts(*)").eq("token_hash", sha(token)).single();
+  const { data, error } = await db().from("sessions").select("*, accounts(*)").eq("token_hash", sha(token)).maybeSingle();
+  check(error, "Não consegui ler a sessão");
   if (!data || new Date(data.expires_at) < new Date()) return null;
   return data.accounts;
 }
 async function isAdmin(req: NextRequest) {
   const token = req.cookies.get("lav_admin")?.value;
   if (!token) return false;
-  const { data } = await db().from("admin_sessions").select("*").eq("token_hash", sha(token)).single();
+  const { data, error } = await db().from("admin_sessions").select("*").eq("token_hash", sha(token)).maybeSingle();
+  check(error, "Não consegui ler a sessão do administrador");
   return !!data && new Date(data.expires_at) > new Date();
+}
+async function startAdminSession(supa: any) {
+  const token = newToken();
+  const { error } = await supa.from("admin_sessions")
+    .insert({ token_hash: sha(token), expires_at: new Date(Date.now() + 30 * 864e5).toISOString() });
+  check(error, "Não consegui criar a sessão do administrador");
+  return token;
 }
 async function touch(id: string, label: string) {
   await db().from("presence").upsert({ id, label, last_seen: new Date().toISOString() });
 }
 async function sheetOf(accountId: string) {
-  const { data } = await db().from("sheets").select("*").eq("account_id", accountId).maybeSingle();
+  const { data, error } = await db().from("sheets").select("*").eq("account_id", accountId).maybeSingle();
+  check(error, "Não consegui ler a ficha");
   return data;
 }
 const publicAccount = (a: any) => a && ({ id: a.id, name: a.name, username: a.username, approved: a.approved });
@@ -35,7 +60,7 @@ export async function POST(req: NextRequest) {
     if (action === "me") {
       const acc = await accountFrom(req);
       const admin = await isAdmin(req);
-      const { data: cfg } = await supa.from("admin_config").select("password_hash").eq("id", 1).single();
+      const cfg = await adminConfig(supa);
       if (acc) await touch("acc:" + acc.id, acc.name);
       if (admin) await touch("admin", "Mestre");
       const sheet = acc ? await sheetOf(acc.id) : null;
@@ -125,37 +150,41 @@ export async function POST(req: NextRequest) {
       if (acc) await touch("acc:" + acc.id, acc.name);
       if (admin) await touch("admin", "Mestre");
       const since = new Date(Date.now() - 20000).toISOString();
-      const { data: online } = await supa.from("presence").select("*").gte("last_seen", since);
+      const { data: online, error: onlineErr } = await supa.from("presence").select("*").gte("last_seen", since);
+      check(onlineErr, "Não consegui ler a presença");
       const sheet = acc ? await sheetOf(acc.id) : null;
       let pendingCount = 0;
       if (admin) {
         const { count } = await supa.from("sheets").select("*", { count: "exact", head: true }).eq("status", "aguardando_aceite");
         pendingCount = count || 0;
       }
-      return ok({ online: online || [], sheetStatus: sheet?.status, sheetVersion: sheet?.version, pendingCount, at: Date.now() });
+      const cfg = await adminConfig(supa);
+      return ok({ online: online || [], sheetStatus: sheet?.status, sheetVersion: sheet?.version, pendingCount, isAdmin: admin, adminConfigured: !!cfg?.password_hash, at: Date.now() });
     }
 
     // ---------- Administrador ----------
     if (action === "adminSetup") {
-      const { data: cfg } = await supa.from("admin_config").select("*").eq("id", 1).single();
+      const cfg = await adminConfig(supa);
       if (cfg?.password_hash) return err("Senha do administrador já definida. Entre com ela.");
       if (!process.env.ADMIN_SETUP_CODE || normCode(p.setupCode || "") !== normCode(process.env.ADMIN_SETUP_CODE))
         return err("Código de posse inválido. Ele fica nas variáveis de ambiente do servidor (ADMIN_SETUP_CODE).", 403);
       if ((p.password || "").length < 6) return err("Senha do administrador: mínimo 6 caracteres.");
-      await supa.from("admin_config").update({ password_hash: hashPassword(p.password), updated_at: new Date().toISOString() }).eq("id", 1);
-      const token = newToken();
-      await supa.from("admin_sessions").insert({ token_hash: sha(token), expires_at: new Date(Date.now() + 30 * 864e5).toISOString() });
-      const res = ok();
+      const { data: saved, error: saveErr } = await supa.from("admin_config")
+        .upsert({ id: 1, password_hash: hashPassword(p.password), updated_at: new Date().toISOString() }, { onConflict: "id" })
+        .select().single();
+      check(saveErr, "Não consegui gravar a senha do administrador");
+      if (!saved?.password_hash) throw new Error("A senha do administrador não foi gravada no banco. Confira a chave secreta do Supabase nas variáveis da Vercel.");
+      const token = await startAdminSession(supa);
+      const res = ok({ isAdmin: true, adminConfigured: true });
       res.cookies.set("lav_admin", token, cookieOpts);
       return res;
     }
     if (action === "adminLogin") {
-      const { data: cfg } = await supa.from("admin_config").select("*").eq("id", 1).single();
+      const cfg = await adminConfig(supa);
       if (!cfg?.password_hash) return err("Administrador ainda não configurado neste link.");
       if (!checkPassword(p.password || "", cfg.password_hash)) return err("Senha incorreta.", 401);
-      const token = newToken();
-      await supa.from("admin_sessions").insert({ token_hash: sha(token), expires_at: new Date(Date.now() + 30 * 864e5).toISOString() });
-      const res = ok();
+      const token = await startAdminSession(supa);
+      const res = ok({ isAdmin: true, adminConfigured: true });
       res.cookies.set("lav_admin", token, cookieOpts);
       return res;
     }
@@ -164,13 +193,17 @@ export async function POST(req: NextRequest) {
       if (!(await isAdmin(req))) return err("Acesso de administrador necessário.", 403);
 
       if (action === "adminData") {
-        const [{ data: accounts }, { data: sheets }, { data: history }, { data: online }] = await Promise.all([
+        const [accountsR, sheetsR, historyR, onlineR] = await Promise.all([
           supa.from("accounts").select("id,name,username,approved,created_at").order("created_at", { ascending: false }),
           supa.from("sheets").select("*, accounts(name,username)").order("updated_at", { ascending: false }),
           supa.from("submissions").select("*").order("created_at", { ascending: false }).limit(50),
           supa.from("presence").select("*").gte("last_seen", new Date(Date.now() - 20000).toISOString()),
         ]);
-        return ok({ accounts: accounts || [], sheets: sheets || [], history: history || [], online: online || [] });
+        check(accountsR.error, "Não consegui ler as contas");
+        check(sheetsR.error, "Não consegui ler as fichas");
+        check(historyR.error, "Não consegui ler o histórico");
+        check(onlineR.error, "Não consegui ler a presença");
+        return ok({ accounts: accountsR.data || [], sheets: sheetsR.data || [], history: historyR.data || [], online: onlineR.data || [] });
       }
       if (action === "adminAccept" || action === "adminReject" || action === "adminEditSheet") {
         const { data: sheet } = await supa.from("sheets").select("*").eq("id", p.sheetId).single();
@@ -201,9 +234,12 @@ export async function POST(req: NextRequest) {
       }
       if (action === "adminChangePassword") {
         if ((p.password || "").length < 6) return err("Senha: mínimo 6 caracteres.");
-        await supa.from("admin_config").update({ password_hash: hashPassword(p.password), updated_at: new Date().toISOString() }).eq("id", 1);
-        await supa.from("admin_sessions").delete().neq("id", "00000000-0000-0000-0000-000000000000");
-        return ok();
+        const { error: pwErr } = await supa.from("admin_config")
+          .upsert({ id: 1, password_hash: hashPassword(p.password), updated_at: new Date().toISOString() }, { onConflict: "id" });
+        check(pwErr, "Não consegui trocar a senha do administrador");
+        const { error: delErr } = await supa.from("admin_sessions").delete().neq("id", "00000000-0000-0000-0000-000000000000");
+        check(delErr, "Não consegui encerrar as sessões do administrador");
+        return ok({ isAdmin: false, adminConfigured: true });
       }
     }
 
