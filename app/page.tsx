@@ -63,7 +63,9 @@ export default function Home() {
   const [account, setAccount] = useState<any>(null);
   const [sheetRow, setSheetRow] = useState<any>(null);
   const [isAdmin, setIsAdmin] = useState(false);
-  const [adminConfigured, setAdminConfigured] = useState(true);
+  // null = ainda não sabemos (não mostrar nem primeiro acesso nem login)
+  const [adminConfigured, setAdminConfigured] = useState<boolean | null>(null);
+  const [connError, setConnError] = useState("");
   const [msg, setMsg] = useState("");
   const [online, setOnline] = useState<any[]>([]);
   const [liveAt, setLiveAt] = useState<number>(0);
@@ -80,23 +82,36 @@ export default function Home() {
   async function refresh() {
     try {
       const me = await rpc("me");
-      setAccount(me.account); setIsAdmin(me.isAdmin); setAdminConfigured(me.adminConfigured);
+      setAccount(me.account); setIsAdmin(!!me.isAdmin); setAdminConfigured(!!me.adminConfigured);
+      setLiveAt(Date.now()); setConnError("");
       if (me.sheet) { setSheetRow(me.sheet); }
-      if (me.isAdmin) setAdminData(await rpc("adminData"));
-    } catch {}
+      if (me.isAdmin) setAdminData(await rpc("adminData")); else setAdminData(null);
+      return me;
+    } catch (e: any) {
+      setConnError(e.message || "Falha ao falar com o servidor.");
+      return null;
+    }
   }
   useEffect(() => { refresh(); }, []);
   // Tempo real: pulso curto (2s) + indicador. O servidor confirma estado/presença.
   useEffect(() => {
-    const id = setInterval(async () => {
+    let alive = true;
+    const tick = async () => {
       try {
         const p = await rpc("pulse");
-        setOnline(p.online); setLiveAt(Date.now());
+        if (!alive) return;
+        setOnline(p.online); setLiveAt(Date.now()); setConnError("");
+        if (typeof p.adminConfigured === "boolean") setAdminConfigured(p.adminConfigured);
+        if (typeof p.isAdmin === "boolean" && p.isAdmin !== isAdmin) { refresh(); return; }
         if (sheetRow && p.sheetVersion && p.sheetVersion !== sheetRow.version) refresh();
         if (isAdmin && adminData && p.pendingCount !== adminData.sheets.filter((s: any) => s.status === "aguardando_aceite").length) refresh();
-      } catch {}
-    }, 2000);
-    return () => clearInterval(id);
+      } catch (e: any) {
+        if (alive) setConnError(e.message || "Falha ao falar com o servidor.");
+      }
+    };
+    tick();
+    const id = setInterval(tick, 2000);
+    return () => { alive = false; clearInterval(id); };
   }, [sheetRow, isAdmin, adminData]);
 
   function update(patch: any, autosave = true) {
@@ -142,8 +157,9 @@ export default function Home() {
         <div className="sub">CINCO PORTÕES, UM PACTO</div>
         <div><span className="seal">✦ Lançamento oficial · 08/01/2027</span></div>
         <div className="muted" style={{ marginTop: 8 }}>
-          <span style={{ color: liveAt && Date.now() - liveAt < 6000 ? "#8fe3a8" : "#f2cf5a" }}>●</span>{" "}
-          {liveAt ? "Ao vivo · verificado agora mesmo" : "Conectando…"}
+          <span style={{ color: connError ? "#ff8f8f" : liveAt && Date.now() - liveAt < 6000 ? "#8fe3a8" : "#f2cf5a" }}>●</span>{" "}
+          {connError ? `Sem conexão com o servidor — ${connError} (tentando de novo…)`
+            : liveAt ? "Ao vivo · verificado agora mesmo" : "Conectando…"}
           {online.length > 0 && ` · ${online.map((o: any) => o.label).join(", ")} online agora`}
         </div>
         <nav className="tabs">
@@ -244,7 +260,7 @@ export default function Home() {
                   }}>Liberar minha conta</button>
                   <p className="muted">Sem código? Seu pedido já está na área do administrador. Enquanto isso, monte o rascunho livremente.</p>
                 </>}
-                <button onClick={async () => { await rpc("logout"); setAccount(null); setIsAdmin(false); }}>Sair</button>
+                <button onClick={async () => { await rpc("logout"); setAccount(null); setIsAdmin(false); setAdminData(null); }}>Sair</button>
               </div>
             )}
           </section>
@@ -382,24 +398,35 @@ export default function Home() {
             {!isAdmin ? (
               <div className="card">
                 <p className="muted">Área do Mestre. Entre por este mesmo link que os jogadores usam — é aqui que as fichas chegam.</p>
-                {!adminConfigured ? <>
+                {adminConfigured === null ? <>
+                  <h3>{connError ? "Não consegui verificar o acesso" : "Verificando acesso…"}</h3>
+                  {connError && <p className="muted">{connError}</p>}
+                  <button className="gold" style={{ marginTop: 12 }} onClick={() => refresh()}>Tentar de novo</button>
+                </> : !adminConfigured ? <>
                   <h3>Primeiro acesso do dono</h3>
                   <p className="muted">Digite o código de posse (variável ADMIN_SETUP_CODE do servidor) e defina sua senha de administrador. Visitante sem o código não vira admin.</p>
                   <label>Código de posse</label><input onChange={(e) => setForm({ ...form, setupCode: e.target.value })} />
                   <label>Nova senha do administrador</label><input type="password" onChange={(e) => setForm({ ...form, adminPassword: e.target.value })} />
                   <button className="gold" style={{ marginTop: 12 }} onClick={async () => {
-                    try { await rpc("adminSetup", { setupCode: form.setupCode, password: form.adminPassword }); flash("Senha definida. Bem-vindo, Mestre!"); refresh(); }
+                    try { const r = await rpc("adminSetup", { setupCode: form.setupCode, password: form.adminPassword });
+                      setAdminConfigured(true); setIsAdmin(true); flash("Senha definida. Bem-vindo, Mestre!"); await refresh(); }
                     catch (e: any) { flash(e.message); }
                   }}>Definir senha e entrar</button>
                 </> : <>
                   <label>Senha do administrador</label><input type="password" onChange={(e) => setForm({ ...form, adminPassword: e.target.value })} />
                   <button className="gold" style={{ marginTop: 12 }} onClick={async () => {
-                    try { await rpc("adminLogin", { password: form.adminPassword }); flash("Bem-vindo, Mestre!"); refresh(); }
+                    try { const r = await rpc("adminLogin", { password: form.adminPassword });
+                      setAdminConfigured(true); setIsAdmin(true); flash("Bem-vindo, Mestre!"); await refresh(); }
                     catch (e: any) { flash(e.message); }
                   }}>Entrar</button>
                 </>}
               </div>
-            ) : !adminData ? <p className="muted">Carregando…</p> : (
+            ) : !adminData ? (
+              <div className="card">
+                <p className="muted">{connError ? `Você está logado como Mestre, mas o painel não carregou: ${connError}` : "Carregando painel do Mestre…"}</p>
+                <button className="gold" onClick={() => refresh()}>Carregar painel</button>
+              </div>
+            ) : (
               <>
                 <p className="muted">{adminData.sheets.filter((s: any) => s.status === "aguardando_aceite").length} ficha(s) aguardando Aceite · {adminData.accounts.filter((a: any) => !a.approved).length} pedido(s) de acesso · online: {adminData.online.map((o: any) => o.label).join(", ") || "ninguém"}</p>
                 <div className="card"><h2>Pedidos de acesso e contas</h2>
@@ -453,7 +480,7 @@ export default function Home() {
                 <div className="card"><h2>Trocar senha do administrador</h2>
                   <label>Nova senha</label><input type="password" onChange={(e) => setForm({ ...form, newAdminPassword: e.target.value })} />
                   <button style={{ marginTop: 12 }} onClick={async () => {
-                    try { await rpc("adminChangePassword", { password: form.newAdminPassword }); setIsAdmin(false); flash("Senha trocada. Entre de novo."); }
+                    try { await rpc("adminChangePassword", { password: form.newAdminPassword }); setIsAdmin(false); setAdminConfigured(true); setAdminData(null); flash("Senha trocada. Entre de novo."); }
                     catch (e: any) { flash(e.message); }
                   }}>Trocar senha do administrador</button>
                 </div>
