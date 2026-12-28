@@ -15,6 +15,17 @@ const TABS = ["Criar personagem", "Vocações", "Minha conta", "Minha ficha", "E
 const capFor = (level: number) => (level <= 4 ? 3 : level <= 7 ? 4 : 5);
 const clamp = (v: any, min: number, max: number) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min; };
 // Criação v2.1: distribuir +2/+1/+1/0/0/−1 (soma +3); 40+ anos soma +2. Depois, 1 ponto por nível.
+// Entrada numérica: texto intermediário ("-", "-5", "") NÃO vira valor.
+// Sem isso, digitar "-" caía no mínimo (0 ou 1) e o dígito seguinte colava
+// nele: pacto -5 virava 5, quantidade -3 virava 13. Retorna null para
+// rejeitar a entrada e manter o valor válido anterior.
+function parseNumInput(raw: string, min: number): number | null {
+  const t = String(raw).trim();
+  if (t === "" || t === "-" || t === "+") return null;
+  const n = Number(t.replace(",", "."));
+  if (!Number.isFinite(n) || n < min) return null;
+  return n;
+}
 const attrBudget = (sh: any) => (Number(sh.age) >= 40 ? 2 : 3) + (clamp(sh.level, 1, 10) - 1);
 const attrUsed = (sh: any) => ATTRS.reduce((t, [k]: any) => t + (sh.attrs?.[k] || 0), 0);
 const attrFloor = (sh: any) => (Number(sh.age) >= 40 ? -2 : -1);
@@ -74,6 +85,35 @@ function diff(official: any, pending: any, path = ""): string[] {
     else out.push(`${path}${k}: ${JSON.stringify(a) ?? "—"} → ${JSON.stringify(b) ?? "—"}`);
   });
   return out.slice(0, 60);
+}
+
+// Campo numérico com texto próprio enquanto focado: o que a pessoa digita
+// (inclusive "-5") fica na tela sem ser convertido; só número válido dentro
+// do mínimo entra na ficha. Ao sair do campo, volta a mostrar o valor válido.
+function NumInput({ value, min = 0, max, onChange }: any) {
+  const [text, setText] = useState(String(value ?? ""));
+  const [focused, setFocused] = useState(false);
+  useEffect(() => { if (!focused) setText(String(value ?? "")); }, [value, focused]);
+  // type="text" + inputMode: em type="number" o navegador esconde o "-"
+  // intermediário e o sinal se perderia antes do dígito seguinte.
+  return (
+    <input
+      type="text"
+      inputMode={min < 0 ? "text" : "decimal"}
+      value={text}
+      onFocus={() => setFocused(true)}
+      onBlur={() => { setFocused(false); setText(String(value ?? "")); }}
+      onChange={(e) => {
+        const raw = e.target.value;
+        if (!/^-?\d*([.,]\d*)?$/.test(raw)) return; // só dígitos, sinal e decimal
+        setText(raw);
+        const n = parseNumInput(raw, min);
+        if (n === null) return; // entrada negativa/incompleta: mantém o valor válido anterior
+        if (max != null && n > max) { onChange(max); setText(String(max)); return; }
+        onChange(n);
+      }}
+    />
+  );
 }
 
 export default function Home() {
@@ -219,7 +259,7 @@ export default function Home() {
               {step === 1 && <><h2>Quem atravessa o portão?</h2><div className="grid">
                 <div><label>Nome do personagem</label><input value={sheet.name} onChange={(e) => update({ name: e.target.value })} /></div>
                 <div><label>Jogador/a</label><input value={sheet.player} onChange={(e) => update({ player: e.target.value })} /></div>
-                <div><label>Idade</label><input type="number" min={1} max={999} value={sheet.age} onChange={(e) => update({ age: e.target.value })} /></div>
+                <div><label>Idade</label><NumInput min={1} max={999} value={sheet.age} onChange={(n: number) => update({ age: String(n) })} /></div>
                 <div><label>Conceito</label><input value={sheet.concept} onChange={(e) => update({ concept: e.target.value })} /></div></div></>}
               {step === 2 && <><h2>Raça e origem</h2><div className="grid">
                 <div><label>Raça/Povo</label><select value={sheet.race} onChange={(e) => update({ race: e.target.value })}>{C.races.map((r: any) => <option key={r.name}>{r.name}</option>)}</select>
@@ -238,7 +278,7 @@ export default function Home() {
               {step === 7 && <><h2>Pacto</h2><div className="grid">
                 <div><label>Guardião do pacto</label><select value={sheet.pactGuardian} onChange={(e) => update({ pactGuardian: e.target.value })}>{C.pactGuardians.map((g: any) => <option key={g.name}>{g.name}</option>)}</select>
                 <p className="muted">{C.pactGuardians.find((g: any) => g.name === sheet.pactGuardian)?.description}</p></div>
-                <div><label>Nível do pacto</label><input type="number" min={0} max={10} value={sheet.pactLevel} onChange={(e) => update({ pactLevel: +e.target.value })} /></div></div></>}
+                <div><label>Nível do pacto</label><NumInput min={0} max={10} value={sheet.pactLevel} onChange={(n: number) => update({ pactLevel: n })} /></div></div></>}
               {step === 8 && <><h2>História e resumo</h2>
                 <label>História</label><textarea rows={6} value={sheet.story} onChange={(e) => update({ story: e.target.value })} />
                 <p className="muted">{summary}<br />Perícias: {sheet.skills.join(", ") || "nenhuma"} · Vocações: {sheet.vocations.map((v: any) => `${v.name} (${v.grade})`).join(", ") || "nenhuma"} · Pacto: {sheet.pactGuardian}, nível {sheet.pactLevel} · Carteira inicial: 60 prata.</p></>}
@@ -314,10 +354,10 @@ export default function Home() {
               ))}
             </div>
             <div className="card"><div className="grid">
-              <div><label>Vida atual</label><input type="number" min={0} max={d.vida} value={sheet.vidaAtual ?? d.vida} onChange={(e) => update({ vidaAtual: +e.target.value })} /></div>
-              <div><label>Mana atual</label><input type="number" min={0} max={d.mana} value={sheet.manaAtual ?? d.mana} onChange={(e) => update({ manaAtual: +e.target.value })} /></div>
-              <div><label>Corrupção</label><input type="number" min={0} value={sheet.corrupcao} onChange={(e) => update({ corrupcao: +e.target.value })} /></div>
-              <div><label>Fadiga (máx. {d.fadigaMax})</label><input type="number" min={0} max={d.fadigaMax} value={sheet.fadiga} onChange={(e) => update({ fadiga: Math.min(+e.target.value, d.fadigaMax) })} /></div>
+              <div><label>Vida atual</label><NumInput min={0} max={d.vida} value={sheet.vidaAtual ?? d.vida} onChange={(n: number) => update({ vidaAtual: n })} /></div>
+              <div><label>Mana atual</label><NumInput min={0} max={d.mana} value={sheet.manaAtual ?? d.mana} onChange={(n: number) => update({ manaAtual: n })} /></div>
+              <div><label>Corrupção</label><NumInput min={0} max={99} value={sheet.corrupcao} onChange={(n: number) => update({ corrupcao: n })} /></div>
+              <div><label>Fadiga (máx. {d.fadigaMax})</label><NumInput min={0} max={d.fadigaMax} value={sheet.fadiga} onChange={(n: number) => update({ fadiga: n })} /></div>
             </div>
             {d.carga > d.cargaMax && <p className="badge">⚠ Sobrecarga: carga {d.carga} acima do limite {d.cargaMax} — alivie a mochila.</p>}
             <p className="muted">Magias preparadas: {d.preparadas}/dia · Especial da classe: 1× por descanso curto · Toque em 2d10 num atributo para rolar o teste.</p>
@@ -331,11 +371,11 @@ export default function Home() {
             <div className="card"><h2>Identidade</h2><div className="grid">
               <div><label>Nome</label><input value={sheet.name} onChange={(e) => update({ name: e.target.value })} /></div>
               <div><label>Jogador/a</label><input value={sheet.player} onChange={(e) => update({ player: e.target.value })} /></div>
-              <div><label>Nível</label><input type="number" min={1} max={10} value={sheet.level} onChange={(e) => update({ level: +e.target.value })} /></div>
+              <div><label>Nível</label><NumInput min={1} max={10} value={sheet.level} onChange={(n: number) => update({ level: n })} /></div>
               <div><label>Raça/Povo</label><select value={sheet.race} onChange={(e) => update({ race: e.target.value })}>{C.races.map((r: any) => <option key={r.name}>{r.name}</option>)}</select></div>
               <div><label>Classe</label><select value={sheet.className} onChange={(e) => update({ className: e.target.value })}>{C.classes.map((c: any) => <option key={c.name}>{c.name}</option>)}</select></div>
               <div><label>Conceito</label><input value={sheet.concept} onChange={(e) => update({ concept: e.target.value })} /></div>
-              <div><label>Idade</label><input type="number" min={1} max={999} value={sheet.age} onChange={(e) => update({ age: e.target.value })} /></div>
+              <div><label>Idade</label><NumInput min={1} max={999} value={sheet.age} onChange={(n: number) => update({ age: String(n) })} /></div>
               <div><label>Continente de origem</label><select value={sheet.continent} onChange={(e) => update({ continent: e.target.value })}>{["Lavender — Cidadela dos Começos", "Baberyon", "Glacital", "Ucrias", "Pompex"].map((c) => <option key={c}>{c}</option>)}</select></div>
               <div><label>Facção</label><input value={sheet.faction} onChange={(e) => update({ faction: e.target.value })} /></div>
             </div></div>
@@ -345,8 +385,8 @@ export default function Home() {
               {attrUsed(sheet) > attrBudget(sheet) && <p className="badge">⚠ Atributos acima do orçamento ({attrUsed(sheet)}/{attrBudget(sheet)}) — o Mestre pode ajustar, mas o Aceite pode pedir correção.</p>}
               <AttrEditor sheet={sheet} update={update} rollTest={rollTest} />
               <div className="grid" style={{ marginTop: 12 }}>
-                <div><label>Bônus de Vida máxima</label><input type="number" value={sheet.bonusVida} onChange={(e) => update({ bonusVida: +e.target.value })} /></div>
-                <div><label>Bônus de Mana máxima</label><input type="number" value={sheet.bonusMana} onChange={(e) => update({ bonusMana: +e.target.value })} /></div>
+                <div><label>Bônus de Vida máxima</label><NumInput min={-99} max={999} value={sheet.bonusVida} onChange={(n: number) => update({ bonusVida: n })} /></div>
+                <div><label>Bônus de Mana máxima</label><NumInput min={-99} max={999} value={sheet.bonusMana} onChange={(n: number) => update({ bonusMana: n })} /></div>
               </div></div>
 
             <div className="card"><h2>Perícias</h2><SkillPicker sheet={sheet} update={update} /></div>
@@ -355,16 +395,16 @@ export default function Home() {
 
             <div className="card"><h2>Inventário e carteira</h2>
               <div className="grid">
-                <div><label>Prata</label><input type="number" min={0} value={sheet.silver} onChange={(e) => update({ silver: +e.target.value })} /></div>
-                <div><label>Ouro (10 prata = 1 ouro)</label><input type="number" min={0} value={sheet.gold} onChange={(e) => update({ gold: +e.target.value })} /></div>
+                <div><label>Prata</label><NumInput min={0} max={999999} value={sheet.silver} onChange={(n: number) => update({ silver: n })} /></div>
+                <div><label>Ouro (10 prata = 1 ouro)</label><NumInput min={0} max={999999} value={sheet.gold} onChange={(n: number) => update({ gold: n })} /></div>
               </div>
               <p className="muted">Dinheiro inicial de exploração: 60 prata — igual para todos.</p>
               <table><thead><tr><th>Item</th><th>Qtd.</th><th>Peso</th><th>Equipado</th><th></th></tr></thead>
               <tbody>{sheet.inventory.map((it: any, i: number) => (
                 <tr key={i}>
                   <td><input value={it.name} onChange={(e) => { const inv = [...sheet.inventory]; inv[i] = { ...it, name: e.target.value }; update({ inventory: inv }); }} /></td>
-                  <td><input type="number" min={1} value={it.qty} onChange={(e) => { const inv = [...sheet.inventory]; inv[i] = { ...it, qty: +e.target.value }; update({ inventory: inv }); }} /></td>
-                  <td><input type="number" min={0} value={it.weight} onChange={(e) => { const inv = [...sheet.inventory]; inv[i] = { ...it, weight: +e.target.value }; update({ inventory: inv }); }} /></td>
+                  <td><NumInput min={1} max={9999} value={it.qty} onChange={(n: number) => { const inv = [...sheet.inventory]; inv[i] = { ...it, qty: n }; update({ inventory: inv }); }} /></td>
+                  <td><NumInput min={0} max={9999} value={it.weight} onChange={(n: number) => { const inv = [...sheet.inventory]; inv[i] = { ...it, weight: n }; update({ inventory: inv }); }} /></td>
                   <td><input type="checkbox" checked={!!it.equipped} onChange={(e) => { const inv = [...sheet.inventory]; inv[i] = { ...it, equipped: e.target.checked }; update({ inventory: inv }); }} /></td>
                   <td><button onClick={() => update({ inventory: sheet.inventory.filter((_: any, j: number) => j !== i) })}>Remover</button></td>
                 </tr>))}</tbody></table>
@@ -395,7 +435,7 @@ export default function Home() {
 
             <div className="card"><h2>Pacto e história</h2><div className="grid">
               <div><label>Guardião</label><select value={sheet.pactGuardian} onChange={(e) => update({ pactGuardian: e.target.value })}>{C.pactGuardians.map((g: any) => <option key={g.name}>{g.name}</option>)}</select></div>
-              <div><label>Nível do pacto</label><input type="number" min={0} max={10} value={sheet.pactLevel} onChange={(e) => update({ pactLevel: +e.target.value })} /></div>
+              <div><label>Nível do pacto</label><NumInput min={0} max={10} value={sheet.pactLevel} onChange={(n: number) => update({ pactLevel: n })} /></div>
             </div>
             <label style={{ marginTop: 12 }}>História</label>
             <textarea rows={6} value={sheet.story} onChange={(e) => update({ story: e.target.value })} /></div>
