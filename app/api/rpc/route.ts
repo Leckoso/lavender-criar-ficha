@@ -1,9 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db, sha, hashPassword, checkPassword, newToken, normCode, shortCode, cookieOpts } from "@/lib/server";
+import { db, sha, hashPassword, checkPassword, newToken, normCode, shortCode, cookieOpts, safeEqual } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
 const ok = (data: any = {}) => NextResponse.json({ ok: true, ...data });
 const err = (msg: string, status = 400) => NextResponse.json({ ok: false, error: msg }, { status });
+
+// Limite de tentativas por IP/ação (memória da instância). Freia força
+// bruta em login, senha do admin, código de liberação e código da ficha.
+const attempts = new Map<string, { n: number; until: number }>();
+function rateLimited(key: string, max: number, windowMs: number) {
+  const now = Date.now();
+  if (attempts.size > 5000) for (const [k, v] of attempts) if (v.until < now) attempts.delete(k);
+  const cur = attempts.get(key);
+  if (!cur || cur.until < now) { attempts.set(key, { n: 1, until: now + windowMs }); return false; }
+  cur.n++;
+  return cur.n > max;
+}
+const ipOf = (req: NextRequest) =>
+  (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "sem-ip";
+const tooMany = () => err("Muitas tentativas. Espere alguns minutos e tente de novo.", 429);
 
 function check(error: any, contexto: string) {
   if (error) throw new Error(`${contexto}: ${error.message || "erro no banco de dados"}`);
@@ -50,10 +65,13 @@ async function sheetOf(accountId: string) {
   check(error, "Não consegui ler a ficha");
   return data;
 }
+const DUMMY_HASH = hashPassword("usuario-inexistente");
 const publicAccount = (a: any) => a && ({ id: a.id, name: a.name, username: a.username, approved: a.approved });
 
 export async function POST(req: NextRequest) {
   try {
+    const len = Number(req.headers.get("content-length") || 0);
+    if (len > 512 * 1024) return err("Dados grandes demais.", 413);
     const { action, ...p } = await req.json();
     const supa = db();
 
@@ -68,8 +86,11 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === "register") {
-      const username = (p.username || "").trim().toLowerCase();
-      if (!p.name || !username || (p.password || "").length < 6) return err("Preencha nome, usuário e senha (mínimo 6 caracteres).");
+      if (rateLimited("register:" + ipOf(req), 10, 3600e3)) return tooMany();
+      const username = String(p.username || "").trim().toLowerCase();
+      if (!String(p.name || "").trim() || String(p.name).length > 80 || !/^[a-z0-9._-]{3,30}$/.test(username)
+        || typeof p.password !== "string" || p.password.length < 6 || p.password.length > 200)
+        return err("Preencha nome, usuário (3–30 letras/números) e senha (mínimo 6 caracteres).");
       const { data: acc, error } = await supa.from("accounts")
         .insert({ name: p.name.trim(), username, password_hash: hashPassword(p.password) }).select().single();
       if (error) return err("Usuário já existe ou dados inválidos.");
@@ -81,8 +102,12 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === "login") {
-      const { data: acc } = await supa.from("accounts").select("*").eq("username", (p.username || "").trim().toLowerCase()).maybeSingle();
-      if (!acc || !checkPassword(p.password || "", acc.password_hash)) return err("Usuário ou senha incorretos.", 401);
+      const uname = String(p.username || "").trim().toLowerCase().slice(0, 30);
+      if (rateLimited("login:" + ipOf(req) + ":" + uname, 10, 600e3)) return tooMany();
+      const { data: acc } = await supa.from("accounts").select("*").eq("username", uname).maybeSingle();
+      // Roda o hash mesmo sem usuário, para o tempo não revelar quem existe.
+      const passOk = checkPassword(String(p.password || "").slice(0, 200), acc?.password_hash || DUMMY_HASH);
+      if (!acc || !passOk) return err("Usuário ou senha incorretos.", 401);
       const token = newToken();
       await supa.from("sessions").insert({ account_id: acc.id, token_hash: sha(token), expires_at: new Date(Date.now() + 30 * 864e5).toISOString() });
       const res = ok({ account: publicAccount(acc), sheet: await sheetOf(acc.id) });
@@ -91,6 +116,10 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === "logout") {
+      const st = req.cookies.get("lav_session")?.value;
+      const at = req.cookies.get("lav_admin")?.value;
+      if (st) await supa.from("sessions").delete().eq("token_hash", sha(st));
+      if (at) await supa.from("admin_sessions").delete().eq("token_hash", sha(at));
       const res = ok();
       res.cookies.set("lav_session", "", { ...cookieOpts, maxAge: 0 });
       res.cookies.set("lav_admin", "", { ...cookieOpts, maxAge: 0 });
@@ -100,9 +129,10 @@ export async function POST(req: NextRequest) {
     if (action === "unlock") {
       const acc = await accountFrom(req);
       if (!acc) return err("Entre na conta primeiro.", 401);
-      const code = normCode(p.code || "");
+      if (rateLimited("unlock:" + acc.id + ":" + ipOf(req), 10, 600e3)) return tooMany();
+      const code = normCode(String(p.code || "").slice(0, 64));
       const universal = normCode(process.env.UNIVERSAL_UNLOCK_CODE || "");
-      let valid = !!universal && code === universal;
+      let valid = !!universal && safeEqual(code, universal);
       if (!valid) {
         const { data: row } = await supa.from("unlock_codes").select("*").eq("code_hash", sha(code)).maybeSingle();
         if (row && !row.used_at) {
@@ -119,6 +149,9 @@ export async function POST(req: NextRequest) {
       const acc = await accountFrom(req);
       if (!acc) return err("Entre na conta para salvar a ficha.", 401);
       if (action === "submitSheet" && !acc.approved) return err("Conta ainda não liberada pelo administrador.");
+      if (rateLimited("save:" + acc.id, 240, 600e3)) return tooMany();
+      if (!p.sheet || typeof p.sheet !== "object" || JSON.stringify(p.sheet).length > 256 * 1024)
+        return err("Ficha inválida ou grande demais.");
       const existing = await sheetOf(acc.id);
       if (existing && p.baseVersion && existing.version !== p.baseVersion && existing.status === "aceita")
         return err("A ficha oficial mudou (o Mestre mexeu). Recarregue para ver a versão atual antes de alterar.", 409);
@@ -131,15 +164,16 @@ export async function POST(req: NextRequest) {
       const { data: sheet, error } = existing
         ? await supa.from("sheets").update(row).eq("id", existing.id).select().single()
         : await supa.from("sheets").insert(row).select().single();
-      if (error) return err(error.message);
+      if (error) { console.error(error); return err("Não consegui salvar a ficha. Tente de novo."); }
       if (action === "submitSheet")
         await supa.from("submissions").insert({ sheet_id: sheet.id, account_id: acc.id, kind: "envio", snapshot: p.sheet, short_code: code });
       return ok({ sheet });
     }
 
     if (action === "openCode") {
-      const { data: sheet } = await supa.from("sheets").select("*, accounts(name,username)")
-        .eq("short_code", (p.code || "").trim().toUpperCase()).maybeSingle();
+      if (rateLimited("open:" + ipOf(req), 20, 600e3)) return tooMany();
+      const { data: sheet } = await supa.from("sheets").select("pending,official,status,short_code, accounts(name,username)")
+        .eq("short_code", String(p.code || "").trim().toUpperCase().slice(0, 32)).maybeSingle();
       if (!sheet) return err("Código não encontrado.");
       return ok({ sheet });
     }
@@ -159,16 +193,17 @@ export async function POST(req: NextRequest) {
         pendingCount = count || 0;
       }
       const cfg = await adminConfig(supa);
-      return ok({ online: online || [], sheetStatus: sheet?.status, sheetVersion: sheet?.version, pendingCount, isAdmin: admin, adminConfigured: !!cfg?.password_hash, at: Date.now() });
+      return ok({ online: (online || []).map((o: any) => ({ label: o.label })), sheetStatus: sheet?.status, sheetVersion: sheet?.version, pendingCount, isAdmin: admin, adminConfigured: !!cfg?.password_hash, at: Date.now() });
     }
 
     // ---------- Administrador ----------
     if (action === "adminSetup") {
+      if (rateLimited("adminsetup:" + ipOf(req), 10, 600e3)) return tooMany();
       const cfg = await adminConfig(supa);
       if (cfg?.password_hash) return err("Senha do administrador já definida. Entre com ela.");
-      if (!process.env.ADMIN_SETUP_CODE || normCode(p.setupCode || "") !== normCode(process.env.ADMIN_SETUP_CODE))
+      if (!process.env.ADMIN_SETUP_CODE || !safeEqual(normCode(String(p.setupCode || "").slice(0, 128)), normCode(process.env.ADMIN_SETUP_CODE)))
         return err("Código de posse inválido. Ele fica nas variáveis de ambiente do servidor (ADMIN_SETUP_CODE).", 403);
-      if ((p.password || "").length < 6) return err("Senha do administrador: mínimo 6 caracteres.");
+      if (typeof p.password !== "string" || p.password.length < 6 || p.password.length > 200) return err("Senha do administrador: mínimo 6 caracteres.");
       const { data: saved, error: saveErr } = await supa.from("admin_config")
         .upsert({ id: 1, password_hash: hashPassword(p.password), updated_at: new Date().toISOString() }, { onConflict: "id" })
         .select().single();
@@ -180,9 +215,10 @@ export async function POST(req: NextRequest) {
       return res;
     }
     if (action === "adminLogin") {
+      if (rateLimited("adminlogin:" + ipOf(req), 10, 600e3)) return tooMany();
       const cfg = await adminConfig(supa);
       if (!cfg?.password_hash) return err("Administrador ainda não configurado neste link.");
-      if (!checkPassword(p.password || "", cfg.password_hash)) return err("Senha incorreta.", 401);
+      if (!checkPassword(String(p.password || "").slice(0, 200), cfg.password_hash)) return err("Senha incorreta.", 401);
       const token = await startAdminSession(supa);
       const res = ok({ isAdmin: true, adminConfigured: true });
       res.cookies.set("lav_admin", token, cookieOpts);
@@ -203,7 +239,7 @@ export async function POST(req: NextRequest) {
         check(sheetsR.error, "Não consegui ler as fichas");
         check(historyR.error, "Não consegui ler o histórico");
         check(onlineR.error, "Não consegui ler a presença");
-        return ok({ accounts: accountsR.data || [], sheets: sheetsR.data || [], history: historyR.data || [], online: onlineR.data || [] });
+        return ok({ accounts: accountsR.data || [], sheets: sheetsR.data || [], history: historyR.data || [], online: (onlineR.data || []).map((o: any) => ({ label: o.label })) });
       }
       if (action === "adminAccept" || action === "adminReject" || action === "adminEditSheet") {
         const { data: sheet } = await supa.from("sheets").select("*").eq("id", p.sheetId).single();
@@ -213,9 +249,12 @@ export async function POST(req: NextRequest) {
         const patch: any = { version: sheet.version + 1, updated_at: new Date().toISOString() };
         if (action === "adminAccept") { patch.official = sheet.pending; patch.status = "aceita"; }
         if (action === "adminReject") { patch.pending = sheet.official; patch.status = sheet.official ? "aceita" : "recusada"; }
-        if (action === "adminEditSheet") { patch.official = p.sheet; patch.pending = p.sheet; patch.status = "aceita"; }
+        if (action === "adminEditSheet") {
+          if (!p.sheet || typeof p.sheet !== "object" || JSON.stringify(p.sheet).length > 256 * 1024) return err("Ficha inválida ou grande demais.");
+          patch.official = p.sheet; patch.pending = p.sheet; patch.status = "aceita";
+        }
         const { data: updated, error } = await supa.from("sheets").update(patch).eq("id", sheet.id).select().single();
-        if (error) return err(error.message);
+        if (error) { console.error(error); return err("Não consegui atualizar a ficha. Tente de novo."); }
         await supa.from("submissions").insert({
           sheet_id: sheet.id, account_id: sheet.account_id,
           kind: action === "adminAccept" ? "aceite" : action === "adminReject" ? "recusa" : "edicao_mestre",
@@ -233,7 +272,7 @@ export async function POST(req: NextRequest) {
         return ok({ code });
       }
       if (action === "adminChangePassword") {
-        if ((p.password || "").length < 6) return err("Senha: mínimo 6 caracteres.");
+        if (typeof p.password !== "string" || p.password.length < 6 || p.password.length > 200) return err("Senha: mínimo 6 caracteres.");
         const { error: pwErr } = await supa.from("admin_config")
           .upsert({ id: 1, password_hash: hashPassword(p.password), updated_at: new Date().toISOString() }, { onConflict: "id" });
         check(pwErr, "Não consegui trocar a senha do administrador");
@@ -245,6 +284,11 @@ export async function POST(req: NextRequest) {
 
     return err("Ação desconhecida.");
   } catch (e: any) {
-    return err(e.message || "Erro no servidor.", 500);
+    console.error(e);
+    // Só mensagens de configuração conhecidas chegam à tela; o resto é genérico.
+    const known = ["Supabase não configurado", "chave publicável"];
+    const msg = known.some((k) => String(e?.message || "").includes(k))
+      ? e.message : "Erro no servidor. Tente de novo em instantes.";
+    return err(msg, 500);
   }
 }
