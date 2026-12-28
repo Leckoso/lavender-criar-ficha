@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
 
     if (action === "register") {
       const username = (p.username || "").trim().toLowerCase();
-      if (!p.name || !username || (p.password || "").length < 4) return err("Preencha nome, usuário e senha (mín. 4).");
+      if (!p.name || !username || (p.password || "").length < 6) return err("Preencha nome, usuário e senha (mínimo 6 caracteres).");
       const { data: acc, error } = await supa.from("accounts")
         .insert({ name: p.name.trim(), username, password_hash: hashPassword(p.password) }).select().single();
       if (error) return err("Usuário já existe ou dados inválidos.");
