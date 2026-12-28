@@ -23,7 +23,8 @@ export function checkPassword(pw: string, stored: string) {
   if (!stored?.includes(":")) return false;
   const [salt, hash] = stored.split(":");
   const test = crypto.scryptSync(pw, salt, 64).toString("hex");
-  return crypto.timingSafeEqual(Buffer.from(hash), Buffer.from(test));
+  const a = Buffer.from(hash), b = Buffer.from(test);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 export const newToken = () => crypto.randomBytes(32).toString("hex");
 export const normCode = (s: string) => (s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -37,3 +38,10 @@ export const cookieOpts = {
   httpOnly: true, sameSite: "lax" as const, path: "/",
   secure: process.env.NODE_ENV === "production", maxAge: 60 * 60 * 24 * 30,
 };
+
+// Comparação de códigos sem vazar tempo de resposta.
+export function safeEqual(a: string, b: string) {
+  const ha = crypto.createHash("sha256").update(a).digest();
+  const hb = crypto.createHash("sha256").update(b).digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
