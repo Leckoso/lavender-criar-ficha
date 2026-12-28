@@ -4,7 +4,7 @@ button{cursor:pointer;border-radius:999px;border:1px solid #3b3566;background:#1
 button.gold{background:#c9a227;color:#14100a;border-color:#c9a227;font-weight:bold}
 button:disabled{opacity:.5;cursor:default}
 .wrap{max-width:1080px;margin:0 auto;padding:16px}
-header{position:sticky;top:0;background:rgba(7,13,31,.96);border-bottom:1px solid #2b2750;z-index:5}
+header{position:sticky;top:0;background:#070d1f;box-shadow:0 8px 24px rgba(0,0,0,.45);border-bottom:1px solid #2b2750;z-index:5}
 .logo{letter-spacing:4px;font-size:26px;color:#f4e9c8}.sub{letter-spacing:3px;font-size:11px;color:#9fb4dd}
 .seal{display:inline-block;margin-top:8px;padding:6px 14px;border:1px solid #c9a227;border-radius:999px;color:#f2cf5a;background:rgba(201,162,39,.12);letter-spacing:2px;font-size:12px;text-transform:uppercase}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}

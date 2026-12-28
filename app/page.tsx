@@ -13,6 +13,26 @@ const ATTRS = [
 ] as const;
 const TABS = ["Criar personagem", "Vocações", "Minha conta", "Minha ficha", "Enviar ao Mestre", "Regras", "Administrador"];
 const capFor = (level: number) => (level <= 4 ? 3 : level <= 7 ? 4 : 5);
+const clamp = (v: any, min: number, max: number) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min; };
+// Criação v2.1: distribuir +2/+1/+1/0/0/−1 (soma +3); 40+ anos soma +2. Depois, 1 ponto por nível.
+const attrBudget = (sh: any) => (Number(sh.age) >= 40 ? 2 : 3) + (clamp(sh.level, 1, 10) - 1);
+const attrUsed = (sh: any) => ATTRS.reduce((t, [k]: any) => t + (sh.attrs?.[k] || 0), 0);
+const attrFloor = (sh: any) => (Number(sh.age) >= 40 ? -2 : -1);
+const skillAllowance = (sh: any) => { const a = Number(sh.age) || 20; return (a < 15 ? 2 : a <= 25 ? 3 : a <= 39 ? 4 : 5) + (/humano/i.test(sh.race || "") ? 1 : 0); };
+function sanitize(sh: any) {
+  const out = { ...defaultSheet(), ...sh, attrs: { ...defaultSheet().attrs, ...(sh?.attrs || {}) } };
+  out.level = clamp(out.level, 1, 10); out.pactLevel = clamp(out.pactLevel, 0, 10);
+  out.age = out.age === "" || out.age == null ? "" : String(clamp(out.age, 1, 999));
+  out.corrupcao = clamp(out.corrupcao, 0, 99); out.silver = clamp(out.silver, 0, 999999); out.gold = clamp(out.gold, 0, 999999);
+  out.bonusVida = clamp(out.bonusVida, -99, 999); out.bonusMana = clamp(out.bonusMana, -99, 999);
+  const d = derived(out);
+  out.fadiga = clamp(out.fadiga, 0, Math.max(d.fadigaMax, 0));
+  if (out.vidaAtual != null) out.vidaAtual = clamp(out.vidaAtual, 0, Math.max(d.vida, 0));
+  if (out.manaAtual != null) out.manaAtual = clamp(out.manaAtual, 0, Math.max(d.mana, 0));
+  out.inventory = (out.inventory || []).map((i: any) => ({ ...i, qty: clamp(i.qty, 1, 9999), weight: clamp(i.weight, 0, 9999) }));
+  ATTRS.forEach(([k]: any) => { out.attrs[k] = clamp(out.attrs[k], attrFloor(out), capFor(out.level)); });
+  return out;
+}
 
 const defaultSheet = () => ({
   name: "", player: "", age: "", race: C.races[0]?.name || "Humano", faction: "",
@@ -92,7 +112,17 @@ export default function Home() {
       return null;
     }
   }
-  useEffect(() => { refresh(); }, []);
+  const [draftRestored, setDraftRestored] = useState(false);
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("lavender-rascunho-v1");
+      if (raw) { const saved = JSON.parse(raw); if (saved?.sheet) { setSheet(sanitize(saved.sheet)); if (saved.step) setStep(clamp(saved.step, 1, 8)); setDraftRestored(true); } }
+    } catch {}
+    refresh();
+  }, []);
+  useEffect(() => {
+    try { localStorage.setItem("lavender-rascunho-v1", JSON.stringify({ sheet, step })); } catch {}
+  }, [sheet, step]);
   // Tempo real: pulso curto (2s) + indicador. O servidor confirma estado/presença.
   useEffect(() => {
     let alive = true;
@@ -115,7 +145,7 @@ export default function Home() {
   }, [sheetRow, isAdmin, adminData]);
 
   function update(patch: any, autosave = true) {
-    const next = { ...sheet, ...patch };
+    const next = sanitize({ ...sheet, ...patch });
     setSheet(next);
     if (autosave && account) {
       clearTimeout(saveTimer.current);
@@ -164,7 +194,7 @@ export default function Home() {
         </div>
         <nav className="tabs">
           {TABS.map((t) => (
-            <button key={t} className={tab === t ? "on" : ""} onClick={() => { setTab(t); if (t === "Administrador") refresh(); }}>
+            <button key={t} className={tab === t ? "on" : ""} onClick={() => { setTab(t); setRoll(""); setSearch(""); if (t === "Administrador") refresh(); }}>
               {t === "Administrador" ? "★ Administrador" : t}
               {t === "Administrador" && adminData?.sheets?.some((s: any) => s.status === "aguardando_aceite") &&
                 ` (${adminData.sheets.filter((s: any) => s.status === "aguardando_aceite").length})`}
@@ -178,7 +208,7 @@ export default function Home() {
         {tab === "Criar personagem" && (
           <section>
             <h1>CRIE SEU PERSONAGEM E ATRAVESSE <span className="gold">O PORTÃO</span></h1>
-            <p className="muted">Monte a ficha do seu herói de Lavender aqui, no celular ou no PC. Você pode montar o rascunho livremente — para enviar a ficha ao Mestre, sua conta precisa estar liberada pelo administrador. Dinheiro inicial de exploração: <b>60 prata, igual para todos</b>, sem bônus de linhagem.</p>
+            <p className="muted">Monte a ficha do seu herói de Lavender aqui, no celular ou no PC. Você pode montar o rascunho livremente — para enviar a ficha ao Mestre, sua conta precisa estar liberada pelo administrador. Dinheiro inicial de exploração: <b>60 prata, igual para todos</b>, sem bônus de linhagem. <span className="badge">Rascunho salvo automaticamente neste aparelho</span>{draftRestored && " — restauramos o rascunho que você tinha começado."}</p>
             <div className="grid">
               <div className="card"><h3>1 · Crie sua conta</h3><p className="muted">Nome, usuário e senha. Pessoas seletas liberam na hora com o código universal.</p></div>
               <div className="card"><h3>2 · Monte o personagem</h3><p className="muted">Raça, classe, vocação, atributos, perícias, pacto e história. Vida/Mana calculados sozinhos.</p></div>
@@ -189,7 +219,7 @@ export default function Home() {
               {step === 1 && <><h2>Quem atravessa o portão?</h2><div className="grid">
                 <div><label>Nome do personagem</label><input value={sheet.name} onChange={(e) => update({ name: e.target.value })} /></div>
                 <div><label>Jogador/a</label><input value={sheet.player} onChange={(e) => update({ player: e.target.value })} /></div>
-                <div><label>Idade</label><input value={sheet.age} onChange={(e) => update({ age: e.target.value })} /></div>
+                <div><label>Idade</label><input type="number" min={1} max={999} value={sheet.age} onChange={(e) => update({ age: e.target.value })} /></div>
                 <div><label>Conceito</label><input value={sheet.concept} onChange={(e) => update({ concept: e.target.value })} /></div></div></>}
               {step === 2 && <><h2>Raça e origem</h2><div className="grid">
                 <div><label>Raça/Povo</label><select value={sheet.race} onChange={(e) => update({ race: e.target.value })}>{C.races.map((r: any) => <option key={r.name}>{r.name}</option>)}</select>
@@ -200,20 +230,25 @@ export default function Home() {
               {step === 3 && <><h2>Classe</h2><label>Classe (30 classes)</label>
                 <select value={sheet.className} onChange={(e) => update({ className: e.target.value })}>{C.classes.map((c: any) => <option key={c.name}>{c.name}</option>)}</select>
                 <p className="muted">{d.cls.description}<br /><b>Especial:</b> {d.cls.special} (1× por descanso curto)</p></>}
-              {step === 4 && <><h2>Atributos</h2><p className="muted">1 ponto por nível (v2.1). Teto atual: +{capFor(sheet.level)}.</p>
-                <AttrEditor sheet={sheet} update={update} rollTest={rollTest} /></>}
+              {step === 4 && <><h2>Atributos</h2><p className="muted">Criação: distribua +2, +1, +1, 0, 0, −1 (soma {attrBudget(sheet)} no nível {sheet.level}; 1 ponto por nível depois). Pontos usados: <b>{attrUsed(sheet)}/{attrBudget(sheet)}</b> · disponíveis: <b>{Math.max(attrBudget(sheet) - attrUsed(sheet), 0)}</b>. Teto atual: +{capFor(sheet.level)}, piso {attrFloor(sheet)}.</p>
+                {attrUsed(sheet) > attrBudget(sheet) && <p className="badge">⚠ Acima do orçamento de pontos — tire {attrUsed(sheet) - attrBudget(sheet)} ponto(s).</p>}
+                <AttrEditor sheet={sheet} update={update} rollTest={rollTest} enforceBudget /></>}
               {step === 5 && <><h2>Perícias</h2><SkillPicker sheet={sheet} update={update} /></>}
               {step === 6 && <><h2>Vocações</h2><VocationPicker sheet={sheet} update={update} search={search} setSearch={setSearch} list={vocationsFiltered} /></>}
               {step === 7 && <><h2>Pacto</h2><div className="grid">
                 <div><label>Guardião do pacto</label><select value={sheet.pactGuardian} onChange={(e) => update({ pactGuardian: e.target.value })}>{C.pactGuardians.map((g: any) => <option key={g.name}>{g.name}</option>)}</select>
                 <p className="muted">{C.pactGuardians.find((g: any) => g.name === sheet.pactGuardian)?.description}</p></div>
-                <div><label>Nível do pacto</label><input type="number" min={1} max={10} value={sheet.pactLevel} onChange={(e) => update({ pactLevel: +e.target.value })} /></div></div></>}
+                <div><label>Nível do pacto</label><input type="number" min={0} max={10} value={sheet.pactLevel} onChange={(e) => update({ pactLevel: +e.target.value })} /></div></div></>}
               {step === 8 && <><h2>História e resumo</h2>
                 <label>História</label><textarea rows={6} value={sheet.story} onChange={(e) => update({ story: e.target.value })} />
-                <p className="muted">{summary} · Carteira inicial: 60 prata.</p></>}
+                <p className="muted">{summary}<br />Perícias: {sheet.skills.join(", ") || "nenhuma"} · Vocações: {sheet.vocations.map((v: any) => `${v.name} (${v.grade})`).join(", ") || "nenhuma"} · Pacto: {sheet.pactGuardian}, nível {sheet.pactLevel} · Carteira inicial: 60 prata.</p></>}
               <div style={{ display: "flex", gap: 8, marginTop: 16 }}>
-                <button disabled={step === 1} onClick={() => setStep(step - 1)}>← Voltar</button>
-                {step < 8 ? <button className="gold" onClick={() => setStep(step + 1)}>Continuar →</button>
+                <button disabled={step === 1} onClick={() => { setStep(step - 1); setRoll(""); }}>← Voltar</button>
+                {step < 8 ? <button className="gold" onClick={() => {
+                  if (step === 1 && !sheet.name.trim()) { flash("Dê um nome ao personagem para continuar."); return; }
+                  if (step === 1 && sheet.age && (Number(sheet.age) < 1 || Number(sheet.age) > 999)) { flash("Idade precisa ser um número plausível."); return; }
+                  setStep(step + 1); setRoll("");
+                }}>Continuar →</button>
                   : <button className="gold" onClick={() => setTab("Minha ficha")}>Ver minha ficha →</button>}
               </div>
               {roll && <p className="badge" style={{ marginTop: 12 }}>{roll}</p>}
@@ -235,8 +270,10 @@ export default function Home() {
                 <div className="card"><h3>Criar conta</h3>
                   <label>Seu nome</label><input onChange={(e) => setForm({ ...form, name: e.target.value })} />
                   <label>Usuário</label><input onChange={(e) => setForm({ ...form, username: e.target.value })} />
-                  <label>Senha</label><input type="password" onChange={(e) => setForm({ ...form, password: e.target.value })} />
+                  <label>Senha (mínimo 6 caracteres)</label><input type="password" onChange={(e) => setForm({ ...form, password: e.target.value })} />
                   <button className="gold" style={{ marginTop: 12 }} onClick={async () => {
+                    if (!form.name?.trim() || !form.username?.trim()) { flash("Preencha seu nome e um usuário."); return; }
+                    if ((form.password || "").length < 6) { flash("A senha precisa ter pelo menos 6 caracteres."); return; }
                     try { const r = await rpc("register", form); setAccount(r.account); flash("Conta criada. Use o código de liberação ou aguarde o administrador."); }
                     catch (e: any) { flash(e.message); }
                   }}>Criar conta e gerar pedido</button></div>
@@ -244,7 +281,7 @@ export default function Home() {
                   <label>Usuário</label><input onChange={(e) => setForm({ ...form, username: e.target.value })} />
                   <label>Senha</label><input type="password" onChange={(e) => setForm({ ...form, password: e.target.value })} />
                   <button className="gold" style={{ marginTop: 12 }} onClick={async () => {
-                    try { const r = await rpc("login", form); setAccount(r.account); if (r.sheet) { setSheetRow(r.sheet); setSheet(r.sheet.pending || r.sheet.official || sheet); } flash("Bem-vindo de volta!"); }
+                    try { const r = await rpc("login", form); setAccount(r.account); if (r.sheet) { setSheetRow(r.sheet); setSheet(sanitize(r.sheet.pending || r.sheet.official || sheet)); } flash("Bem-vindo de volta!"); }
                     catch (e: any) { flash(e.message); }
                   }}>Entrar</button></div>
               </div>
@@ -277,14 +314,15 @@ export default function Home() {
               ))}
             </div>
             <div className="card"><div className="grid">
-              <div><label>Vida atual</label><input type="number" value={sheet.vidaAtual ?? d.vida} onChange={(e) => update({ vidaAtual: +e.target.value })} /></div>
-              <div><label>Mana atual</label><input type="number" value={sheet.manaAtual ?? d.mana} onChange={(e) => update({ manaAtual: +e.target.value })} /></div>
-              <div><label>Corrupção</label><input type="number" value={sheet.corrupcao} onChange={(e) => update({ corrupcao: +e.target.value })} /></div>
-              <div><label>Fadiga (máx. {d.fadigaMax})</label><input type="number" value={sheet.fadiga} onChange={(e) => update({ fadiga: Math.min(+e.target.value, d.fadigaMax) })} /></div>
+              <div><label>Vida atual</label><input type="number" min={0} max={d.vida} value={sheet.vidaAtual ?? d.vida} onChange={(e) => update({ vidaAtual: +e.target.value })} /></div>
+              <div><label>Mana atual</label><input type="number" min={0} max={d.mana} value={sheet.manaAtual ?? d.mana} onChange={(e) => update({ manaAtual: +e.target.value })} /></div>
+              <div><label>Corrupção</label><input type="number" min={0} value={sheet.corrupcao} onChange={(e) => update({ corrupcao: +e.target.value })} /></div>
+              <div><label>Fadiga (máx. {d.fadigaMax})</label><input type="number" min={0} max={d.fadigaMax} value={sheet.fadiga} onChange={(e) => update({ fadiga: Math.min(+e.target.value, d.fadigaMax) })} /></div>
             </div>
+            {d.carga > d.cargaMax && <p className="badge">⚠ Sobrecarga: carga {d.carga} acima do limite {d.cargaMax} — alivie a mochila.</p>}
             <p className="muted">Magias preparadas: {d.preparadas}/dia · Especial da classe: 1× por descanso curto · Toque em 2d10 num atributo para rolar o teste.</p>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <button onClick={() => update({ manaAtual: Math.min(d.mana, (sheet.manaAtual ?? d.mana) + Math.ceil(d.mana / 2)), fadiga: 0 })}>Descanso curto (+½ Mana)</button>
+              <button onClick={() => update({ manaAtual: Math.min(d.mana, (sheet.manaAtual ?? d.mana) + Math.ceil(d.mana / 2)), fadiga: Math.floor((sheet.fadiga || 0) / 2) })}>Descanso curto (+½ Mana, apaga metade da Fadiga)</button>
               <button onClick={() => update({ vidaAtual: d.vida, manaAtual: d.mana, fadiga: 0 })}>Descanso longo (Vida e Mana cheias)</button>
               <button className="gold" onClick={() => setTab("Enviar ao Mestre")}>Enviar para o Mestre →</button>
             </div>
@@ -297,10 +335,14 @@ export default function Home() {
               <div><label>Raça/Povo</label><select value={sheet.race} onChange={(e) => update({ race: e.target.value })}>{C.races.map((r: any) => <option key={r.name}>{r.name}</option>)}</select></div>
               <div><label>Classe</label><select value={sheet.className} onChange={(e) => update({ className: e.target.value })}>{C.classes.map((c: any) => <option key={c.name}>{c.name}</option>)}</select></div>
               <div><label>Conceito</label><input value={sheet.concept} onChange={(e) => update({ concept: e.target.value })} /></div>
+              <div><label>Idade</label><input type="number" min={1} max={999} value={sheet.age} onChange={(e) => update({ age: e.target.value })} /></div>
+              <div><label>Continente de origem</label><select value={sheet.continent} onChange={(e) => update({ continent: e.target.value })}>{["Lavender — Cidadela dos Começos", "Baberyon", "Glacital", "Ucrias", "Pompex"].map((c) => <option key={c}>{c}</option>)}</select></div>
+              <div><label>Facção</label><input value={sheet.faction} onChange={(e) => update({ faction: e.target.value })} /></div>
             </div></div>
 
             <div className="card"><h2>Atributos</h2>
-              <p className="muted">1 ponto por nível (v2.1), teto +{capFor(sheet.level)} no nível {sheet.level}. Subir Vigor/Espírito recalcula Vida/Mana na hora.</p>
+              <p className="muted">1 ponto por nível (v2.1), teto +{capFor(sheet.level)} no nível {sheet.level}. Pontos usados: <b>{attrUsed(sheet)}/{attrBudget(sheet)}</b>. Subir Vigor/Espírito recalcula Vida/Mana na hora.</p>
+              {attrUsed(sheet) > attrBudget(sheet) && <p className="badge">⚠ Atributos acima do orçamento ({attrUsed(sheet)}/{attrBudget(sheet)}) — o Mestre pode ajustar, mas o Aceite pode pedir correção.</p>}
               <AttrEditor sheet={sheet} update={update} rollTest={rollTest} />
               <div className="grid" style={{ marginTop: 12 }}>
                 <div><label>Bônus de Vida máxima</label><input type="number" value={sheet.bonusVida} onChange={(e) => update({ bonusVida: +e.target.value })} /></div>
@@ -313,16 +355,16 @@ export default function Home() {
 
             <div className="card"><h2>Inventário e carteira</h2>
               <div className="grid">
-                <div><label>Prata</label><input type="number" value={sheet.silver} onChange={(e) => update({ silver: +e.target.value })} /></div>
-                <div><label>Ouro (10 prata = 1 ouro)</label><input type="number" value={sheet.gold} onChange={(e) => update({ gold: +e.target.value })} /></div>
+                <div><label>Prata</label><input type="number" min={0} value={sheet.silver} onChange={(e) => update({ silver: +e.target.value })} /></div>
+                <div><label>Ouro (10 prata = 1 ouro)</label><input type="number" min={0} value={sheet.gold} onChange={(e) => update({ gold: +e.target.value })} /></div>
               </div>
               <p className="muted">Dinheiro inicial de exploração: 60 prata — igual para todos.</p>
               <table><thead><tr><th>Item</th><th>Qtd.</th><th>Peso</th><th>Equipado</th><th></th></tr></thead>
               <tbody>{sheet.inventory.map((it: any, i: number) => (
                 <tr key={i}>
                   <td><input value={it.name} onChange={(e) => { const inv = [...sheet.inventory]; inv[i] = { ...it, name: e.target.value }; update({ inventory: inv }); }} /></td>
-                  <td><input type="number" value={it.qty} onChange={(e) => { const inv = [...sheet.inventory]; inv[i] = { ...it, qty: +e.target.value }; update({ inventory: inv }); }} /></td>
-                  <td><input type="number" value={it.weight} onChange={(e) => { const inv = [...sheet.inventory]; inv[i] = { ...it, weight: +e.target.value }; update({ inventory: inv }); }} /></td>
+                  <td><input type="number" min={1} value={it.qty} onChange={(e) => { const inv = [...sheet.inventory]; inv[i] = { ...it, qty: +e.target.value }; update({ inventory: inv }); }} /></td>
+                  <td><input type="number" min={0} value={it.weight} onChange={(e) => { const inv = [...sheet.inventory]; inv[i] = { ...it, weight: +e.target.value }; update({ inventory: inv }); }} /></td>
                   <td><input type="checkbox" checked={!!it.equipped} onChange={(e) => { const inv = [...sheet.inventory]; inv[i] = { ...it, equipped: e.target.checked }; update({ inventory: inv }); }} /></td>
                   <td><button onClick={() => update({ inventory: sheet.inventory.filter((_: any, j: number) => j !== i) })}>Remover</button></td>
                 </tr>))}</tbody></table>
@@ -331,22 +373,29 @@ export default function Home() {
 
             <div className="card"><h2>Habilidades</h2>
               <p className="muted">Especial da classe: <b>{d.cls.special || "—"}</b></p>
+              <p className="muted">Magias na ficha: {sheet.abilities.filter((a: any) => a.kind === "Magia").length} · limite de preparadas: {d.preparadas}/dia.</p>
               {sheet.abilities.map((a: any, i: number) => (
-                <p key={i}><span className="pill">{a.kind}</span> <b>{a.name}</b> <span className="muted">{a.description}</span>{" "}
+                <p key={i}><span className="pill">{a.kind}{a.rank !== undefined ? ` R${a.rank}` : ""}</span> <b>{a.name}</b>{a.kind === "Magia" && a.rank > sheet.level && <span className="badge">† acima do teto do nível — só com ritual/feito ou aval do Mestre</span>} <span className="muted">{a.description}</span>{" "}
                   <button onClick={() => update({ abilities: sheet.abilities.filter((_: any, j: number) => j !== i) })}>Remover</button></p>
               ))}
               <label>Buscar magia ou técnica (306 magias · 224 técnicas)</label>
               <input placeholder="Ex.: chama, sombra, lâmina…" value={abilitySearch} onChange={(e) => setAbilitySearch(e.target.value)} />
+              {abilitySearch.trim().length >= 2 && abilitiesFound.length === 0 && <p className="muted">Nenhum resultado para “{abilitySearch}”.</p>}
               {abilitiesFound.map((a: any, i: number) => (
                 <p key={i}><span className="pill">{a.kind}{a.rank !== undefined ? ` R${a.rank}` : ""}</span> <b>{a.name}</b>{" "}
                   <span className="muted">{a.description}</span>{" "}
-                  <button onClick={() => update({ abilities: [...sheet.abilities, a] })}>Adicionar</button></p>
+                  <button onClick={() => {
+                    if (sheet.abilities.some((x: any) => x.kind === a.kind && x.name === a.name)) { flash(`${a.name} já está na ficha.`); return; }
+                    if (a.kind === "Magia" && sheet.abilities.filter((x: any) => x.kind === "Magia").length >= d.preparadas) { flash(`Limite de magias preparadas atingido (${d.preparadas}/dia). Tire uma antes de adicionar outra.`); return; }
+                    if (a.kind === "Magia" && a.rank > sheet.level) flash(`† ${a.name} é Rank ${a.rank}, acima do teto do nível ${sheet.level} — só com ritual/feito ou aval do Mestre.`);
+                    update({ abilities: [...sheet.abilities, a] });
+                  }}>Adicionar</button></p>
               ))}
             </div>
 
             <div className="card"><h2>Pacto e história</h2><div className="grid">
               <div><label>Guardião</label><select value={sheet.pactGuardian} onChange={(e) => update({ pactGuardian: e.target.value })}>{C.pactGuardians.map((g: any) => <option key={g.name}>{g.name}</option>)}</select></div>
-              <div><label>Nível do pacto</label><input type="number" min={1} max={10} value={sheet.pactLevel} onChange={(e) => update({ pactLevel: +e.target.value })} /></div>
+              <div><label>Nível do pacto</label><input type="number" min={0} max={10} value={sheet.pactLevel} onChange={(e) => update({ pactLevel: +e.target.value })} /></div>
             </div>
             <label style={{ marginTop: 12 }}>História</label>
             <textarea rows={6} value={sheet.story} onChange={(e) => update({ story: e.target.value })} /></div>
@@ -359,8 +408,14 @@ export default function Home() {
               <h3>{(sheet.name || "Personagem sem nome").toUpperCase()}</h3>
               <p className="muted">{summary}<br />
                 Perícias: {sheet.skills.join(", ") || "nenhuma escolhida ainda"}<br />
+                Vocações: {sheet.vocations.map((v: any) => `${v.name} (${v.grade})`).join(", ") || "nenhuma"} · Pacto: {sheet.pactGuardian}, nível {sheet.pactLevel}<br />
+                Atributos: {ATTRS.map(([k]: any) => `${k} ${sheet.attrs[k] >= 0 ? "+" : ""}${sheet.attrs[k]}`).join(" · ")}<br />
+                História: {sheet.story || "ainda não escrita"}<br />
                 Inventário: {sheet.inventory.length ? sheet.inventory.map((i: any) => i.name).join(", ") : "vazio"} · Carteira: {sheet.silver} prata{sheet.gold ? `, ${sheet.gold} ouro` : ""}<br />
                 Habilidades: {sheet.abilities.map((a: any) => a.name).join(", ") || "nenhuma ainda"}</p>
+              {!account?.approved ? (
+                <p className="badge">🔒 Para enviar ao Mestre, sua conta precisa estar liberada. Vá em “Minha conta”, use o código de liberação ou aguarde o administrador — seu rascunho continua salvo e editável neste aparelho.</p>
+              ) : (<>
               {sheetRow?.short_code && <p>Ficha enviada — aguardando o Aceite do Mestre! Código curto: <b className="gold">{sheetRow.short_code}</b></p>}
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <button className="gold" onClick={async () => {
@@ -377,7 +432,7 @@ export default function Home() {
                 }}>Baixar arquivo da ficha</button>
               </div>
               <label style={{ marginTop: 16 }}>Código completo da ficha</label>
-              <textarea rows={4} readOnly value={fullCode} />
+              <textarea rows={4} readOnly value={fullCode} /></>)}
             </div>
           </section>
         )}
@@ -388,7 +443,7 @@ export default function Home() {
             <h3>Teste 2d10</h3><p className="muted">2d10 + atributo: 15+ sucesso completo, 10–14 sucesso com custo, 9 ou menos falha com complicação. Dois 10s: crítico. Dois 1s: falha crítica. Vantagem: 3d10, fique com os dois maiores; desvantagem: os dois menores.</p>
             <h3>Atributos</h3><p className="muted">1 ponto por nível, teto +3 (níveis 1–4), +4 (5–7), +5 (8–10). Dinheiro inicial de exploração: 60 prata para todos, sem bônus de linhagem.</p>
             <h3>Vida, Mana e Defesa</h3><p className="muted">Vida = 15 + Vigor×2 + 3 por nível acima do 1 + bônus da classe. Mana = 20 + Espírito×4 + 5 por nível acima do 1 + 15 por nível de pacto acima do 1 + bônus da classe. Defesa = 10 + Agilidade.</p>
-            <h3>Magia, fadiga e corrupção</h3><p className="muted">Magias preparadas por dia conforme Espírito e Mente. Fadiga tem limite duro de 3 + Vigor: no limite, técnica não sai. Corrupção remove no máximo 1 por semana, por qualquer caminho. Especial da classe: 1× por descanso curto.</p>
+            <h3>Magia, fadiga e corrupção</h3><p className="muted">Magias preparadas por dia conforme Espírito e Mente. Fadiga tem limite duro de 3 + Vigor: no limite, técnica não sai. Descanso curto apaga metade da Fadiga e recupera metade da Mana; descanso longo (noite) apaga a Fadiga toda e enche Vida e Mana. Perícias iniciais por idade: menos de 15 anos até 2; 15–25 anos 3; 26–39 anos 4; 40+ anos 5 (humano +1; origem e vocação principal somam por cima). Corrupção remove no máximo 1 por semana, por qualquer caminho. Especial da classe: 1× por descanso curto.</p>
             <h3>Aceite do Mestre</h3><p className="muted">Alterou a ficha? A alteração fica aguardando o Aceite do Mestre e só vira oficial quando ele aprova.</p></div>
           </section>
         )}
@@ -457,7 +512,7 @@ export default function Home() {
                             <button className="gold" onClick={async () => { try { await rpc("adminAccept", { sheetId: row.id, baseVersion: row.version }); flash("Aceite dado!"); refresh(); } catch (e: any) { flash(e.message); } }}>Aceite</button>
                             <button onClick={async () => { try { await rpc("adminReject", { sheetId: row.id, baseVersion: row.version }); flash("Atualização recusada."); refresh(); } catch (e: any) { flash(e.message); } }}>Recusar atualização</button>
                           </>}
-                          <button onClick={() => { setSheet(s); setTab("Minha ficha"); flash("Ficha aberta para edição como Mestre — salve pelo botão abaixo na ficha."); }}>Abrir / editar como Mestre</button>
+                          <button onClick={() => { setSheet(sanitize(s)); setTab("Minha ficha"); flash("Ficha aberta para edição como Mestre — salve pelo botão abaixo na ficha."); }}>Abrir / editar como Mestre</button>
                           <button onClick={async () => { try { await rpc("adminEditSheet", { sheetId: row.id, sheet, baseVersion: row.version }); flash("Ficha atualizada pelo Mestre e aceita."); refresh(); } catch (e: any) { flash(e.message); } }}>Salvar edição atual como oficial</button>
                         </div>
                       </div>
@@ -469,7 +524,7 @@ export default function Home() {
                   <div style={{ display: "flex", gap: 8 }}>
                     <input placeholder="FICHA-XXXXXX" onChange={(e) => setForm({ ...form, openCode: e.target.value })} />
                     <button className="gold" onClick={async () => {
-                      try { const r = await rpc("openCode", { code: form.openCode }); setSheet(r.sheet.pending || r.sheet.official); setTab("Minha ficha"); }
+                      try { const r = await rpc("openCode", { code: form.openCode }); setSheet(sanitize(r.sheet.pending || r.sheet.official)); setTab("Minha ficha"); }
                       catch (e: any) { flash(e.message); }
                     }}>Abrir ficha</button>
                   </div>
@@ -496,7 +551,8 @@ export default function Home() {
   );
 }
 
-function AttrEditor({ sheet, update, rollTest }: any) {
+function AttrEditor({ sheet, update, rollTest, enforceBudget }: any) {
+  const budgetFull = attrUsed(sheet) >= attrBudget(sheet);
   return (
     <div className="grid">
       {ATTRS.map(([sigla, nome, desc]: any) => (
@@ -505,9 +561,9 @@ function AttrEditor({ sheet, update, rollTest }: any) {
           <div className="stat">{sheet.attrs[sigla] >= 0 ? "+" : ""}{sheet.attrs[sigla]}</div>
           <p className="muted">{desc}</p>
           <div style={{ display: "flex", gap: 6, justifyContent: "center" }}>
-            <button onClick={() => update({ attrs: { ...sheet.attrs, [sigla]: sheet.attrs[sigla] - 1 } })}>−</button>
+            <button disabled={sheet.attrs[sigla] <= attrFloor(sheet)} title={`Piso ${attrFloor(sheet)}`} onClick={() => update({ attrs: { ...sheet.attrs, [sigla]: Math.max(sheet.attrs[sigla] - 1, attrFloor(sheet)) } })}>−</button>
             <button onClick={() => rollTest(sigla)}>2d10 {sheet.attrs[sigla] >= 0 ? "+" : ""}{sheet.attrs[sigla]}</button>
-            <button onClick={() => update({ attrs: { ...sheet.attrs, [sigla]: Math.min(sheet.attrs[sigla] + 1, capFor(sheet.level)) } })}>+</button>
+            <button disabled={sheet.attrs[sigla] >= capFor(sheet.level) || (enforceBudget && budgetFull)} title={enforceBudget && budgetFull ? "Orçamento de pontos cheio — tire um ponto de outro atributo" : `Teto +${capFor(sheet.level)}`} onClick={() => update({ attrs: { ...sheet.attrs, [sigla]: Math.min(sheet.attrs[sigla] + 1, capFor(sheet.level)) } })}>+</button>
           </div>
         </div>
       ))}
@@ -520,9 +576,11 @@ function SkillPicker({ sheet, update }: any) {
   const list = C.skills.filter((s: any) => s.name.toLowerCase().includes(q.toLowerCase()));
   return (
     <div>
-      <p className="muted">{C.skills.length} perícias no catálogo · {sheet.skills.length} escolhida(s)</p>
+      <p className="muted">{C.skills.length} perícias no catálogo · {sheet.skills.length} escolhida(s) · iniciais pela idade{ /humano/i.test(sheet.race || "") ? " (+1 humano)" : ""}: <b>{skillAllowance(sheet)}</b> (origem +1 e vocação principal +2 somam por cima)</p>
+      {sheet.skills.length > skillAllowance(sheet) + 3 && <p className="badge">⚠ Perícias acima do inicial esperado ({skillAllowance(sheet)} + origem/vocação) — confira com o Mestre.</p>}
       <input placeholder="Buscar perícia…" value={q} onChange={(e) => setQ(e.target.value)} />
       <div style={{ marginTop: 10 }}>
+        {q.trim() && list.length === 0 && <p className="muted">Nenhum resultado para “{q}”.</p>}
         {list.map((s: any) => {
           const on = sheet.skills.includes(s.name);
           return (
@@ -539,12 +597,15 @@ function SkillPicker({ sheet, update }: any) {
 
 function VocationPicker({ sheet, update, search, setSearch, list }: any) {
   const grades = ["Aprendiz", "Praticante", "Mestre"];
+  const chosenNames = sheet.vocations.map((x: any) => x.name);
+  const ordered = [...C.vocations.filter((v: any) => chosenNames.includes(v.name)), ...list.filter((v: any) => !chosenNames.includes(v.name))];
   return (
     <div>
       <input placeholder="Ex.: forja, mar, livros, cozinha…" value={search} onChange={(e) => setSearch(e.target.value)} />
       <p className="muted">{C.vocations.length} vocações no catálogo · {sheet.vocations.length} escolhida(s) · sem limite</p>
+      {search.trim() && list.length === 0 && <p className="muted">Nenhum resultado para “{search}”{chosenNames.length ? " — suas vocações escolhidas continuam no topo" : ""}.</p>}
       <div className="grid">
-        {list.map((v: any) => {
+        {ordered.map((v: any) => {
           const chosen = sheet.vocations.find((x: any) => x.name === v.name);
           return (
             <div className="card" key={v.name} style={{ margin: 0 }}>
